@@ -33,38 +33,38 @@ import { pageUrl, serverPageUrl, SITE_ORIGIN, SITE_REPO } from "./seo";
 import { pageDatesOf } from "./sitemap-lastmod";
 
 /**
- * Markdown twins: every page of this site, as the markdown behind it.
- *
- * WHY A TWIN AND NOT JUST `llms.txt`
- * `llms.txt` is one document describing the whole site; a twin is the page
- * itself, at a URL an agent can DERIVE instead of discover. Holding
- * `https://mcp.jmrp.io/internals/`, appending `index.md` is the convention it
- * will try, and until now that returned the site's 404. The index tells a
- * crawler this site exists; the twins let it read one page without parsing
- * the HTML around it, or fetching the 25 KB corpus to quote three sentences.
- *
- * WHERE THE TEXT COMES FROM
- * The same i18n objects the Astro components render, never the built HTML.
- * Scraping the output would make the twins a second rendering of the same
- * prose that can silently drift; reading the source means a corrected
- * sentence is corrected in both, and a page that gains a section gains it
- * here the moment someone adds the renderer line — a diff, not a mystery.
- *
- * WHAT IS DELIBERATELY NOT MIRRORED
- * The inspector is an interactive island: its twin describes what the page
- * offers and points at the endpoints, because a transcript of a form nobody
- * can submit from a text file would be noise. The server cards do not
- * repeat their whole tool catalog either — `llms-full.txt` already carries
- * it, in one place, and the twin links there rather than shipping a second
- * copy that can disagree with the first. What a server twin DOES carry is
- * every passage its page nominates for quotation: the notices under "Before
- * you rely on this" (the page's FAQPage entries), and the name and one-line
- * description of each tool and prompt — GEO audit #4 (2026-09-22) found the
- * twins answering "what can it do?" with "2 tools" and carrying none of the
- * three FAQ answers, while `llms.txt` promised the same prose as the page.
- *
- * @module
- */
+Markdown twins: every page of this site, as the markdown behind it.
+
+WHY A TWIN AND NOT JUST `llms.txt`
+`llms.txt` is one document describing the whole site; a twin is the page
+itself, at a URL an agent can DERIVE instead of discover. Holding
+`https://mcp.jmrp.io/internals/`, appending `index.md` is the convention it
+will try, and until now that returned the site's 404. The index tells a
+crawler this site exists; the twins let it read one page without parsing
+the HTML around it, or fetching the 25 KB corpus to quote three sentences.
+
+WHERE THE TEXT COMES FROM
+The same i18n objects the Astro components render, never the built HTML.
+Scraping the output would make the twins a second rendering of the same
+prose that can silently drift; reading the source means a corrected
+sentence is corrected in both, and a page that gains a section gains it
+here the moment someone adds the renderer line — a diff, not a mystery.
+
+WHAT IS DELIBERATELY NOT MIRRORED
+The inspector is an interactive island: its twin describes what the page
+offers and points at the endpoints, because a transcript of a form nobody
+can submit from a text file would be noise. The server cards do not
+repeat their whole tool catalog either — `llms-full.txt` already carries
+it, in one place, and the twin links there rather than shipping a second
+copy that can disagree with the first. What a server twin DOES carry is
+every passage its page nominates for quotation: the notices under "Before
+you rely on this" (the page's FAQPage entries), and the name and one-line
+description of each tool and prompt — GEO audit #4 (2026-09-22) found the
+twins answering "what can it do?" with "2 tools" and carrying none of the
+three FAQ answers, while `llms.txt` promised the same prose as the page.
+
+@module
+*/
 
 /** The one content type a twin is ever served as. */
 export const MARKDOWN_HEADERS = {
@@ -76,26 +76,26 @@ export type TwinPage =
   "home" | "inspector" | "internals" | "license" | "policies" | "servers";
 
 /**
- * Wraps a rendered body in the response every twin route returns.
- *
- * @param body The markdown.
- * @returns The response, with the markdown content type.
- */
+Wraps a rendered body in the response every twin route returns.
+
+@param body The markdown.
+@returns The response, with the markdown content type.
+*/
 export function markdownResponse(body: string): Response {
   return new Response(body, { headers: MARKDOWN_HEADERS });
 }
 
 /**
- * The header every twin opens with: title, one-line summary, and the page it
- * mirrors. The canonical line is not decoration — a twin quoted out of
- * context is otherwise a document with no address.
- *
- * @param title Page title.
- * @param summary One-line description.
- * @param url The HTML page this mirrors.
- * @param lang Locale of the label.
- * @returns The opening block.
- */
+The header every twin opens with: title, one-line summary, and the page it
+mirrors. The canonical line is not decoration — a twin quoted out of
+context is otherwise a document with no address.
+
+@param title Page title.
+@param summary One-line description.
+@param url The HTML page this mirrors.
+@param lang Locale of the label.
+@returns The opening block.
+*/
 function head(title: string, summary: string, url: string, lang: Lang): string {
   const pathname = new URL(url).pathname;
   const { dateModified } = pageDatesOf(pathname);
@@ -127,16 +127,16 @@ function head(title: string, summary: string, url: string, lang: Lang): string {
 }
 
 /**
- * The same page's twin in the other language.
- *
- * A twin quoted on its own is a document with no address and no siblings; the
- * `Alternate:` line is what lets a reader find the version they can actually
- * read. Derived from the URL rather than passed in, so no caller can forget
- * it — the home pages are the only pair where the path is not a prefix swap.
- *
- * @param url The canonical URL of the page this twin mirrors.
- * @returns The other language's twin URL.
- */
+The same page's twin in the other language.
+
+A twin quoted on its own is a document with no address and no siblings; the
+`Alternate:` line is what lets a reader find the version they can actually
+read. Derived from the URL rather than passed in, so no caller can forget
+it — the home pages are the only pair where the path is not a prefix swap.
+
+@param url The canonical URL of the page this twin mirrors.
+@returns The other language's twin URL.
+*/
 function otherLanguageTwin(url: string): string {
   const { pathname } = new URL(url);
   const other = pathname.startsWith("/es/")
@@ -156,11 +156,11 @@ function section(heading: string, paragraphs: readonly string[]): string {
 }
 
 /**
- * The home page: what this host is, and the servers on it.
- *
- * @param lang Locale to render.
- * @returns The markdown.
- */
+The home page: what this host is, and the servers on it.
+
+@param lang Locale to render.
+@returns The markdown.
+*/
 export function homeMarkdown(lang: Lang): string {
   const t = ui[lang];
   const list = servers
@@ -203,12 +203,12 @@ export function homeMarkdown(lang: Lang): string {
 }
 
 /**
- * The inspector page. Describes the tool rather than transcribing its form —
- * see this module's header for why.
- *
- * @param lang Locale to render.
- * @returns The markdown.
- */
+The inspector page. Describes the tool rather than transcribing its form —
+see this module's header for why.
+
+@param lang Locale to render.
+@returns The markdown.
+*/
 export function inspectorMarkdown(lang: Lang): string {
   const t = ui[lang];
   // The page's <noscript> block, which is the most useful thing on it for a
@@ -242,14 +242,14 @@ export function inspectorMarkdown(lang: Lang): string {
 }
 
 /**
- * One endpoint line for the inspector twin, with its credential when it needs
- * one. Extracted so the template does not nest — three levels of backticks in
- * one expression is where a quoting bug hides.
- *
- * @param server The server.
- * @param lang Locale to render.
- * @returns The bullet.
- */
+One endpoint line for the inspector twin, with its credential when it needs
+one. Extracted so the template does not nest — three levels of backticks in
+one expression is where a quoting bug hides.
+
+@param server The server.
+@param lang Locale to render.
+@returns The bullet.
+*/
 function requiresLine(server: McpServer, lang: Lang): string {
   const names = server.requiredHeaders
     .map((h) => "`" + h.name + "`")
@@ -259,12 +259,12 @@ function requiresLine(server: McpServer, lang: Lang): string {
 }
 
 /**
- * The internals page: the whole request path, in the same order the page
- * tells it.
- *
- * @param lang Locale to render.
- * @returns The markdown.
- */
+The internals page: the whole request path, in the same order the page
+tells it.
+
+@param lang Locale to render.
+@returns The markdown.
+*/
 export function internalsMarkdown(lang: Lang): string {
   const t = internals[lang];
   const steps = [
@@ -319,11 +319,11 @@ export function internalsMarkdown(lang: Lang): string {
 }
 
 /**
- * The policies page.
- *
- * @param lang Locale to render.
- * @returns The markdown.
- */
+The policies page.
+
+@param lang Locale to render.
+@returns The markdown.
+*/
 export function policiesMarkdown(lang: Lang): string {
   const t = policies[lang];
   // Every section the page renders, pointers included, and in the same
@@ -365,12 +365,12 @@ export function policiesMarkdown(lang: Lang): string {
 }
 
 /**
- * The license page: what may be reused and how, section by section, with
- * every link as an absolute URL after its sentence.
- *
- * @param lang Locale to render.
- * @returns The markdown.
- */
+The license page: what may be reused and how, section by section, with
+every link as an absolute URL after its sentence.
+
+@param lang Locale to render.
+@returns The markdown.
+*/
 export function licenseMarkdown(lang: Lang): string {
   const t = license[lang];
   const repos = servers.map((s) => `- ${s.name}: ${s.repo}`).join("\n");
@@ -403,11 +403,11 @@ export function licenseMarkdown(lang: Lang): string {
 }
 
 /**
- * The servers index.
- *
- * @param lang Locale to render.
- * @returns The markdown.
- */
+The servers index.
+
+@param lang Locale to render.
+@returns The markdown.
+*/
 export function serversIndexMarkdown(lang: Lang): string {
   const t = serversPage[lang];
   const list = servers
@@ -424,14 +424,14 @@ export function serversIndexMarkdown(lang: Lang): string {
 }
 
 /**
- * One server's card. Counts come from the committed Server Card, so they
- * cannot claim a surface the snapshot does not have; the catalog itself
- * stays in `llms-full.txt` rather than being copied here.
- *
- * @param server The server.
- * @param lang Locale to render.
- * @returns The markdown.
- */
+One server's card. Counts come from the committed Server Card, so they
+cannot claim a surface the snapshot does not have; the catalog itself
+stays in `llms-full.txt` rather than being copied here.
+
+@param server The server.
+@param lang Locale to render.
+@returns The markdown.
+*/
 export function serverMarkdown(server: McpServer, lang: Lang): string {
   const t = serversPage[lang];
   const card = serverCards[server.id];
@@ -567,7 +567,7 @@ export function serverMarkdown(server: McpServer, lang: Lang): string {
 }
 
 /** Wraps a string in backticks without nesting templates: three levels of
- * backtick in one expression is where a quoting bug hides. */
+backtick in one expression is where a quoting bug hides. */
 function code(text: string): string {
   return "`" + text + "`";
 }
@@ -578,14 +578,14 @@ function paramLabel(param: GitlabActionParam): string {
 }
 
 /**
- * An action's fine-grained lines in the twin: what a token needs and, when
- * GitLab serves part of the answer empty to one, which parts. None without
- * an entry.
- *
- * @param grant The action's entry in the fine-grained snapshot, if any.
- * @param t The page's strings.
- * @returns The lines, already labelled.
- */
+An action's fine-grained lines in the twin: what a token needs and, when
+GitLab serves part of the answer empty to one, which parts. None without
+an entry.
+
+@param grant The action's entry in the fine-grained snapshot, if any.
+@param t The page's strings.
+@returns The lines, already labelled.
+*/
 function fineGrainedLines(
   grant: FineGrainedEntry | undefined,
   t: (typeof serversPage)[Lang],
@@ -604,31 +604,31 @@ function fineGrainedLines(
 }
 
 /**
- * One action-domain page as markdown.
- *
- * These are the twins worth having most, and the reason is volume: the domain
- * pages carry the whole action catalog — one page per domain — reference an
- * agent would otherwise have to read through the HTML of a filter island. No
- * figure here on purpose: the catalog is scoped to the asking token, so its
- * size moves with the tier, which is what `catalogTokenNote` says. The
- * prose pages describe the service; these ARE the data.
- *
- * Every field the page paints is here — behaviour, description, required
- * parameters with their types, the any-of groups, and where an alias points —
- * because a reader that cannot see the page has no second place to look for
- * them. The alias target names its domain when it lives in another one, the
- * same as on the page: `issue.list_group` resolves into `group`, and a bare
- * id would send a reader to the wrong file.
- *
- * @param server The server that owns the catalog.
- * @param domain The domain being rendered.
- * @param actions Its actions, in catalog order.
- * @param domainOf Domain of each id an `alias_of` in this page points at.
- * @param lang Locale to render.
- * @param fineGrained What a fine-grained token needs per action, when the
- *   route has it for the catalog's release.
- * @returns The markdown.
- */
+One action-domain page as markdown.
+
+These are the twins worth having most, and the reason is volume: the domain
+pages carry the whole action catalog — one page per domain — reference an
+agent would otherwise have to read through the HTML of a filter island. No
+figure here on purpose: the catalog is scoped to the asking token, so its
+size moves with the tier, which is what `catalogTokenNote` says. The
+prose pages describe the service; these ARE the data.
+
+Every field the page paints is here — behaviour, description, required
+parameters with their types, the any-of groups, and where an alias points —
+because a reader that cannot see the page has no second place to look for
+them. The alias target names its domain when it lives in another one, the
+same as on the page: `issue.list_group` resolves into `group`, and a bare
+id would send a reader to the wrong file.
+
+@param server The server that owns the catalog.
+@param domain The domain being rendered.
+@param actions Its actions, in catalog order.
+@param domainOf Domain of each id an `alias_of` in this page points at.
+@param lang Locale to render.
+@param fineGrained What a fine-grained token needs per action, when the
+  route has it for the catalog's release.
+@returns The markdown.
+*/
 export function domainMarkdown(
   server: string,
   domain: string,

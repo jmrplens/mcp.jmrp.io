@@ -1,30 +1,30 @@
 /**
- * The inspector's reader view, for EVERY response, from any MCP server.
- *
- * It used to lay out one shape only: the `result.content` text of a
- * `tools/call`. libgen writes Markdown there, so its searches rendered as a
- * table; everything else fell back to raw JSON — a prompt rendered with
- * `prompts/get` (its text lives in `result.messages`), a resource read with
- * `resources/read` (in `result.contents`), every `…/list`, `initialize`
- * with the server's instructions, and every error. gitlab mostly answers in
- * those other shapes, so for gitlab the reader was nearly never there.
- *
- * The old rule was "no reader view when the JSON IS the answer", because an
- * EMPTY reader would have hidden the only answer there was. This never
- * produces an empty one: a list becomes a list, an error states its code and
- * message, and anything it does not recognize is shown as formatted JSON —
- * with the raw JSON view one tap away in every case.
- *
- * It keys on the SHAPE of the result, never on the server or the method, so a
- * third MCP server added to `servers.ts` gets the same treatment unchanged.
- *
- * SAFETY. All of this is text a third party wrote, and libgen's own tool
- * description calls its results untrusted. The output is Markdown source for
- * `md.ts`, which never builds HTML — Preact escapes every text node, and
- * links pass a scheme allowlist — so nothing here can inject markup. What
- * this module does guard is the SYNTAX: a value cannot close a code fence
- * early or break out of an inline code span.
- */
+The inspector's reader view, for EVERY response, from any MCP server.
+
+It used to lay out one shape only: the `result.content` text of a
+`tools/call`. libgen writes Markdown there, so its searches rendered as a
+table; everything else fell back to raw JSON — a prompt rendered with
+`prompts/get` (its text lives in `result.messages`), a resource read with
+`resources/read` (in `result.contents`), every `…/list`, `initialize`
+with the server's instructions, and every error. gitlab mostly answers in
+those other shapes, so for gitlab the reader was nearly never there.
+
+The old rule was "no reader view when the JSON IS the answer", because an
+EMPTY reader would have hidden the only answer there was. This never
+produces an empty one: a list becomes a list, an error states its code and
+message, and anything it does not recognize is shown as formatted JSON —
+with the raw JSON view one tap away in every case.
+
+It keys on the SHAPE of the result, never on the server or the method, so a
+third MCP server added to `servers.ts` gets the same treatment unchanged.
+
+SAFETY. All of this is text a third party wrote, and libgen's own tool
+description calls its results untrusted. The output is Markdown source for
+`md.ts`, which never builds HTML — Preact escapes every text node, and
+links pass a scheme allowlist — so nothing here can inject markup. What
+this module does guard is the SYNTAX: a value cannot close a code fence
+early or break out of an inline code span.
+*/
 
 /** A plain object, not null, not an array. */
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -41,16 +41,16 @@ function text(
 }
 
 /**
- * A fenced code block that its own content cannot close.
- *
- * `md.ts` closes a fence on any line that STARTS with three backticks, after
- * trimming, so such a line inside the value is broken with a zero-width space
- * between the first two backticks. It looks the same and no longer matches.
- */
+A fenced code block that its own content cannot close.
+
+`md.ts` closes a fence on any line that STARTS with three backticks, after
+trimming, so such a line inside the value is broken with a zero-width space
+between the first two backticks. It looks the same and no longer matches.
+*/
 function fence(body: string, lang = ""): string {
   const safe = body
     .split("\n")
-    .map((line) => line.replace(/^(\s*)```/, "$1`​``"))
+    .map((line) => line.replace(/^(\s*)```/, "$1`\u{200B}``"))
     .join("\n");
   return `\`\`\`${lang}\n${safe}\n\`\`\``;
 }
@@ -71,13 +71,13 @@ function json(value: unknown): string {
 }
 
 /**
- * Text as the reader should show it.
- *
- * A text block that is really a JSON document — gitlab answers most calls that
- * way — is shown as formatted JSON rather than as one enormous paragraph.
- * Anything else is taken to be Markdown, which is what servers that bother to
- * format write, and what plain text degrades to harmlessly.
- */
+Text as the reader should show it.
+
+A text block that is really a JSON document — gitlab answers most calls that
+way — is shown as formatted JSON rather than as one enormous paragraph.
+Anything else is taken to be Markdown, which is what servers that bother to
+format write, and what plain text degrades to harmlessly.
+*/
 function prose(value: string): string {
   const trimmed = value.trim();
   if (
@@ -101,12 +101,12 @@ function sizeOf(base64: unknown): string {
 }
 
 /**
- * What a resource body says, by its media type.
- *
- * Markdown is rendered; JSON is formatted; any other text is shown verbatim
- * in a block, since prose layout would reflow a CSV or a log into nonsense.
- * A binary `blob` is described, not dumped.
- */
+What a resource body says, by its media type.
+
+Markdown is rendered; JSON is formatted; any other text is shown verbatim
+in a block, since prose layout would reflow a CSV or a log into nonsense.
+A binary `blob` is described, not dumped.
+*/
 function resourceBody(item: Record<string, unknown>): string {
   const mime = text(item, "mimeType") ?? "";
   const body = text(item, "text");
@@ -122,12 +122,12 @@ function resourceBody(item: Record<string, unknown>): string {
 }
 
 /**
- * One content block of a tool result or a prompt message.
- *
- * Images and audio are described rather than drawn: `md.ts` has no image
- * node on purpose, and a picture from a third party is not something this
- * page should render unasked.
- */
+One content block of a tool result or a prompt message.
+
+Images and audio are described rather than drawn: `md.ts` has no image
+node on purpose, and a picture from a third party is not something this
+page should render unasked.
+*/
 function block(entry: unknown): string {
   if (!isRecord(entry)) return "";
   switch (entry.type) {
@@ -177,13 +177,13 @@ const CATALOGS: [key: string, noun: string, id: string][] = [
 ];
 
 /**
- * A `…/list` answer, as a list.
- *
- * A list and not a table: descriptions run long, a narrow screen squeezes a
- * table into a column of single words, and a `|` inside a description would
- * split its row. One item per entry — its identifier in code, its human name
- * if it has a different one, and its description on the same line.
- */
+A `…/list` answer, as a list.
+
+A list and not a table: descriptions run long, a narrow screen squeezes a
+table into a column of single words, and a `|` inside a description would
+split its row. One item per entry — its identifier in code, its human name
+if it has a different one, and its description on the same line.
+*/
 function catalog(items: unknown[], noun: string, id: string): string {
   const rows = items.filter((x) => isRecord(x));
   if (rows.length === 0) return `*No ${noun}.*`;
@@ -292,12 +292,12 @@ function completionResult(values: unknown[]): string {
 }
 
 /**
- * The Markdown for a `result`, by its shape.
- *
- * The order matters where shapes could overlap: a result is recognized by the
- * FIRST field it carries from this list, and a tool result is checked before
- * anything else because it is by far the most common answer.
- */
+The Markdown for a `result`, by its shape.
+
+The order matters where shapes could overlap: a result is recognized by the
+FIRST field it carries from this list, and a tool result is checked before
+anything else because it is by far the most common answer.
+*/
 function resultMarkdown(result: Record<string, unknown>): string {
   if (Array.isArray(result.content)) return toolResult(result, result.content);
   if (Array.isArray(result.messages))
@@ -324,12 +324,12 @@ function resultMarkdown(result: Record<string, unknown>): string {
 }
 
 /**
- * The Markdown for one response.
- *
- * @param body The JSON-RPC body the server answered with.
- * @returns Markdown source for the reader view, or `undefined` only when
- *   there is no body at all — nothing has been sent yet.
- */
+The Markdown for one response.
+
+@param body The JSON-RPC body the server answered with.
+@returns Markdown source for the reader view, or `undefined` only when
+  there is no body at all — nothing has been sent yet.
+*/
 export function readerMarkdown(body: unknown): string | undefined {
   if (body === undefined || body === null) return undefined;
   if (!isRecord(body)) return json(body);

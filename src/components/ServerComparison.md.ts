@@ -1,20 +1,20 @@
 /**
- * Markdown twin of `ServerComparison.astro`, and the rows both render.
- *
- * The comparison exists because the home page had no table: it answered
- * "which server does what, and what does each one need from me" in prose
- * spread over two cards, and the AI surfaces that prefer a table (Google AI
- * Overviews, Bing Copilot) extracted nothing structured from the page that is
- * the site's front door (GEO audits #3 and #4). One row per server, the same
- * facts the cards already print, from the same data: `servers.ts` for what
- * the server needs, the committed SEP-1649 card for what it offers, and the
- * action catalog registry for the figure behind gitlab's two tools.
- *
- * The data shaping lives here, not in the component, so the page and the twin
- * cannot disagree on a cell: the component only lays the rows out.
- *
- * @module
- */
+Markdown twin of `ServerComparison.astro`, and the rows both render.
+
+The comparison exists because the home page had no table: it answered
+"which server does what, and what does each one need from me" in prose
+spread over two cards, and the AI surfaces that prefer a table (Google AI
+Overviews, Bing Copilot) extracted nothing structured from the page that is
+the site's front door (GEO audits #3 and #4). One row per server, the same
+facts the cards already print, from the same data: `servers.ts` for what
+the server needs, the committed SEP-1649 card for what it offers, and the
+action catalog registry for the figure behind gitlab's two tools.
+
+The data shaping lives here, not in the component, so the page and the twin
+cannot disagree on a cell: the component only lays the rows out.
+
+@module
+*/
 
 import { getServerCard } from "../data/server-cards";
 import { servers } from "../data/servers";
@@ -43,11 +43,11 @@ export interface ComparisonRow {
 }
 
 /**
- * The rows, in `servers.ts` order.
- *
- * @param lang Locale to render.
- * @returns One row per server.
- */
+The rows, in `servers.ts` order.
+
+@param lang Locale to render.
+@returns One row per server.
+*/
 export function comparisonRows(lang: Lang): ComparisonRow[] {
   const t = ui[lang];
   return servers.map((server) => {
@@ -74,11 +74,11 @@ export function comparisonRows(lang: Lang): ComparisonRow[] {
 }
 
 /**
- * The comparison as a GFM table, for the home twin.
- *
- * @param lang Locale to render.
- * @returns A markdown block, without a trailing newline.
- */
+The comparison as a GFM table, for the home twin.
+
+@param lang Locale to render.
+@returns A markdown block, without a trailing newline.
+*/
 export function serverComparisonMarkdown(lang: Lang): string {
   const t = ui[lang];
   const header = [

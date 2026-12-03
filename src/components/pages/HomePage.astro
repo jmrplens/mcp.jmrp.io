@@ -1,20 +1,20 @@
 ---
 /**
- * Home page — the canonical entry point.
- *
- * Keeps what makes the site citable: the MCP definition with the brand in the
- * first extractable sentence, the comparison table, and both server cards WITH
- * their notices (the FAQPage and speakable nodes hang off these). The
- * inspector and the policies page live on their own pages now.
- *
- * Used to delegate to `PageBody.astro`, kept as a separate file because the
- * mirrored `src/pages/es/` route needed the SAME markup with different
- * strings. That reason no longer applies: the language now comes from the
- * URL (`getLangFromUrl`), not a prop, so the split bought nothing but an extra
- * file to open — this component was one `<PageBody lang={lang} />` line.
- * Content absorbed here in its own commit, separate from Task 6's actual
- * content change, so that diff reads as what it is.
- */
+Home page — the canonical entry point.
+
+Keeps what makes the site citable: the MCP definition with the brand in the
+first extractable sentence, the comparison table, and both server cards WITH
+their notices (the FAQPage and speakable nodes hang off these). The
+inspector and the policies page live on their own pages now.
+
+Used to delegate to `PageBody.astro`, kept as a separate file because the
+mirrored `src/pages/es/` route needed the SAME markup with different
+strings. That reason no longer applies: the language now comes from the
+URL (`getLangFromUrl`), not a prop, so the split bought nothing but an extra
+file to open — this component was one `<PageBody lang={lang} />` line.
+Content absorbed here in its own commit, separate from Task 6's actual
+content change, so that diff reads as what it is.
+*/
 import { servers } from "../../data/servers";
 import { ui } from "../../i18n/ui";
 import { getLangFromUrl } from "../../i18n/utils";

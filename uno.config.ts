@@ -1,20 +1,20 @@
 /**
- * UnoCSS Configuration — mcp.jmrp.io
- *
- * A trimmed copy of jmrp.io's. The changes from the original:
- *
- * - `iconCollections` is reduced to the collections this site could use. The
- *   original listed eight because the main site uses them; here every extra
- *   collection only adds false positives to the extractor.
- * - `safelist` is emptied: its entries were icons belonging to jmrp.io
- *   components (Footer, Timeline, BrowserSupport, FileDownload…) that do not
- *   exist in this repo. The safelist IS resolved at build time as well, so
- *   keeping it would force installing the matching `@iconify-json/*` packages
- *   for nothing.
- *
- * When the first icon is used, install its collection:
- *   pnpm add -D @iconify-json/<collection>
- */
+UnoCSS Configuration — mcp.jmrp.io
+
+A trimmed copy of jmrp.io's. The changes from the original:
+
+- `iconCollections` is reduced to the collections this site could use. The
+  original listed eight because the main site uses them; here every extra
+  collection only adds false positives to the extractor.
+- `safelist` is emptied: its entries were icons belonging to jmrp.io
+  components (Footer, Timeline, BrowserSupport, FileDownload…) that do not
+  exist in this repo. The safelist IS resolved at build time as well, so
+  keeping it would force installing the matching `@iconify-json/*` packages
+  for nothing.
+
+When the first icon is used, install its collection:
+  pnpm add -D @iconify-json/<collection>
+*/
 import { defineConfig, presetIcons, presetWind4 } from "unocss";
 
 const iconCollections = ["mdi", "simple-icons"];

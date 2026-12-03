@@ -7,21 +7,21 @@ import { NGINX_CSP_NONCE_VARIABLE } from "./constants.js";
 import type { CspData } from "./types.js";
 
 /**
- * Generates the final Nginx security headers configuration file.
- *
- * This function uses a nonce-first CSP strategy. All inline scripts and styles
- * are authorized via per-request nonces injected by Nginx (sub_filter replacing
- * NGINX_CSP_NONCE with $cspNonce). External same-origin resources are covered
- * by 'self'. This approach dramatically reduces the CSP header size compared
- * to hash-based policies.
- *
- * Hashes are NOT included in the CSP header because every script and style
- * element already receives a nonce attribute during the HTML post-build pass.
- *
- * @param {string} distDir - The absolute path to the production build output.
- * @param {CspData} cspData - The data object containing domains collected during HTML processing.
- * @param {AstroIntegrationLogger} logger - The Astro logger instance.
- */
+Generates the final Nginx security headers configuration file.
+
+This function uses a nonce-first CSP strategy. All inline scripts and styles
+are authorized via per-request nonces injected by Nginx (sub_filter replacing
+NGINX_CSP_NONCE with $cspNonce). External same-origin resources are covered
+by 'self'. This approach dramatically reduces the CSP header size compared
+to hash-based policies.
+
+Hashes are NOT included in the CSP header because every script and style
+element already receives a nonce attribute during the HTML post-build pass.
+
+@param {string} distDir - The absolute path to the production build output.
+@param {CspData} cspData - The data object containing domains collected during HTML processing.
+@param {AstroIntegrationLogger} logger - The Astro logger instance.
+*/
 export async function finalizeCspConfig(
   distDir: string,
   cspData: CspData,

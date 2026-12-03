@@ -1,19 +1,19 @@
 /**
- * The fine-grained line of an action, as the domain pages and their Markdown
- * twins print it.
- *
- * The cases are the shapes the committed snapshot holds (3.3.0, GitLab
- * 19.5.0) — one permission at one boundary, two on one line, one at any of
- * several boundaries, two lines at the same boundary, the same line published
- * as one alternative per boundary (the search actions), an alternative the
- * grant does not judge, the empty alternative `repository.archive` has, a
- * denial, and since 3.3.0 what some calls also need, an input no token
- * passes and the parts served empty — plus the ones that pin where the
- * folding must stop. The reading is
- * the upstream table's: a line holds all its permissions at one of its
- * boundaries, an alternative holds all its lines, any one alternative is
- * enough; folding may shorten the sentence, never change what it requires.
- */
+The fine-grained line of an action, as the domain pages and their Markdown
+twins print it.
+
+The cases are the shapes the committed snapshot holds (3.3.0, GitLab
+19.5.0) — one permission at one boundary, two on one line, one at any of
+several boundaries, two lines at the same boundary, the same line published
+as one alternative per boundary (the search actions), an alternative the
+grant does not judge, the empty alternative `repository.archive` has, a
+denial, and since 3.3.0 what some calls also need, an input no token
+passes and the parts served empty — plus the ones that pin where the
+folding must stop. The reading is
+the upstream table's: a line holds all its permissions at one of its
+boundaries, an alternative holds all its lines, any one alternative is
+enough; folding may shorten the sentence, never change what it requires.
+*/
 import assert from "node:assert/strict";
 import { test } from "node:test";
 

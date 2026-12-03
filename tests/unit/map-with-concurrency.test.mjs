@@ -4,10 +4,10 @@ import { test } from "node:test";
 import { mapWithConcurrency } from "../../src/integrations/post-build/utils.ts";
 
 /**
- * The post-build passes (compression, HTML) run through this window. What
- * matters to them: every file is processed once, results come back in input
- * order whatever finishes first, and no more than `limit` run at once.
- */
+The post-build passes (compression, HTML) run through this window. What
+matters to them: every file is processed once, results come back in input
+order whatever finishes first, and no more than `limit` run at once.
+*/
 test("keeps input order and never exceeds the limit", async () => {
   let running = 0;
   let peak = 0;

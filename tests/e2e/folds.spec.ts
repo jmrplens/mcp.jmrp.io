@@ -3,17 +3,17 @@ import { expect, test } from "@playwright/test";
 import { serverCards } from "../../src/data/server-cards";
 
 /**
- * The cards' folds, and what replaced them.
- *
- * tools/prompts STOPPED being folded here: that content moved to its own page,
- * `/servers/<id>/` (see `.superpowers/sdd/servers-section-spec.md`), unfolded —
- * the explicit goal of the move is more citable content, not less. What is
- * still folded on this page (per-client config, notices) is still folded
- * because the scrolling problem that motivated the folds remained real for that
- * content. What must NOT happen is folding hiding content from crawlers: the
- * native `<details>` keeps it in the HTML, and that is exactly what is pinned
- * here.
- */
+The cards' folds, and what replaced them.
+
+tools/prompts STOPPED being folded here: that content moved to its own page,
+`/servers/<id>/` (see `.superpowers/sdd/servers-section-spec.md`), unfolded —
+the explicit goal of the move is more citable content, not less. What is
+still folded on this page (per-client config, notices) is still folded
+because the scrolling problem that motivated the folds remained real for that
+content. What must NOT happen is folding hiding content from crawlers: the
+native `<details>` keeps it in the HTML, and that is exactly what is pinned
+here.
+*/
 
 test("a server's card links to /servers/<id>/ with the real counts, folding nothing", async ({
   page,

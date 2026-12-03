@@ -1,39 +1,39 @@
 /**
- * The site's JSON-LD graph.
- *
- * One `@graph` per page. These are its main nodes; the rest (`FAQPage`,
- * `SoftwareSourceCode`) are documented at their own builder:
- *
- *   - `WebSite`: the whole site, once for both language versions.
- *   - `WebPage`: this particular page (one `@id` per language).
- *   - `WebAPI`: ONE server's node, and ONLY on the page that describes
- *     it: its own card at `/servers/<id>/` (in both languages). Any other
- *     page that needs to mention it (the home page, `/servers/`) does not
- *     restate its data: it REFERENCES it by `@id` (the FAQ's `about`) or
- *     identifies it with a PARTIAL four-key description (`mainEntity`, see
- *     `partialApi`). That description is still not a redefinition: its four
- *     keys come from the SAME `servers.ts` entry as the full node's, so they
- *     cannot contradict it, and any fact that decides something (license,
- *     tools, actions) is still asserted in exactly one place. It used to be
- *     redefined in full on the home page AND on `/servers/`, and did not
- *     exist at all on the card that describes it: the entity split into two
- *     copies that could drift, on the wrong page. See `buildApiNode` below
- *     and `servers-section-spec.md`, under what it drags along.
- *   - `BreadcrumbList`: the path from the root down to this page, on every
- *     page but the home one. See `breadcrumbSteps`.
- *   - `Person`: jmrp.io's canonical node, spliced in verbatim.
- *
- * Every node of ours points at the person by `@id`
- * (`publisher`/`author`/`provider`), never by restating their data: the
- * identity document is the single source of truth for who the author is, and
- * duplicating it here would guarantee the two copies drift apart. The same
- * principle (reference without redefining) now governs the `WebAPI` node
- * too.
- *
- * The `person.jsonld` document is NOT published on this domain: the vhost
- * serves by a `location =` allowlist and adding an entry would mean editing
- * /etc/nginx by hand. Its dereferenceable URL is still jmrp.io's.
- */
+The site's JSON-LD graph.
+
+One `@graph` per page. These are its main nodes; the rest (`FAQPage`,
+`SoftwareSourceCode`) are documented at their own builder:
+
+  - `WebSite`: the whole site, once for both language versions.
+  - `WebPage`: this particular page (one `@id` per language).
+  - `WebAPI`: ONE server's node, and ONLY on the page that describes
+    it: its own card at `/servers/<id>/` (in both languages). Any other
+    page that needs to mention it (the home page, `/servers/`) does not
+    restate its data: it REFERENCES it by `@id` (the FAQ's `about`) or
+    identifies it with a PARTIAL four-key description (`mainEntity`, see
+    `partialApi`). That description is still not a redefinition: its four
+    keys come from the SAME `servers.ts` entry as the full node's, so they
+    cannot contradict it, and any fact that decides something (license,
+    tools, actions) is still asserted in exactly one place. It used to be
+    redefined in full on the home page AND on `/servers/`, and did not
+    exist at all on the card that describes it: the entity split into two
+    copies that could drift, on the wrong page. See `buildApiNode` below
+    and `servers-section-spec.md`, under what it drags along.
+  - `BreadcrumbList`: the path from the root down to this page, on every
+    page but the home one. See `breadcrumbSteps`.
+  - `Person`: jmrp.io's canonical node, spliced in verbatim.
+
+Every node of ours points at the person by `@id`
+(`publisher`/`author`/`provider`), never by restating their data: the
+identity document is the single source of truth for who the author is, and
+duplicating it here would guarantee the two copies drift apart. The same
+principle (reference without redefining) now governs the `WebAPI` node
+too.
+
+The `person.jsonld` document is NOT published on this domain: the vhost
+serves by a `location =` allowlist and adding an entry would mean editing
+/etc/nginx by hand. Its dereferenceable URL is still jmrp.io's.
+*/
 import { serverCards } from "../data/server-cards";
 import type { McpNotice, McpServer } from "../data/servers";
 import { servers } from "../data/servers";
@@ -72,25 +72,25 @@ import { pageDatesOf } from "./sitemap-lastmod";
 const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
 /**
- * Letters that take "an" rather than "a" before a header name.
- *
- * The only required header today is `Authorization`, and the article used to
- * be hardcoded, so the graph published "Requires a Authorization header",
- * a sentence an assistant quotes verbatim.
- */
+Letters that take "an" rather than "a" before a header name.
+
+The only required header today is `Authorization`, and the article used to
+be hardcoded, so the graph published "Requires a Authorization header",
+a sentence an assistant quotes verbatim.
+*/
 const VOWELS = new Set(["a", "e", "i", "o", "u"]);
 
 /** One literal per language, for nodes that share an `@id`. */
 type LocalizedValue = { "@value": string; "@language": Lang };
 
 /**
- * Turns an EN/ES pair into language-tagged literals.
- *
- * The `WebSite` and `WebAPI` nodes are emitted with the SAME `@id` from both
- * pages; if their `description` were a bare string, each language would
- * assert a different value for the same property of the same node. Tagging
- * the language turns that collision into what it actually is: bilingual text.
- */
+Turns an EN/ES pair into language-tagged literals.
+
+The `WebSite` and `WebAPI` nodes are emitted with the SAME `@id` from both
+pages; if their `description` were a bare string, each language would
+assert a different value for the same property of the same node. Tagging
+the language turns that collision into what it actually is: bilingual text.
+*/
 function localized(values: { en: string; es: string }): LocalizedValue[] {
   return [
     { "@value": values.en, "@language": "en" },
@@ -99,15 +99,15 @@ function localized(values: { en: string; es: string }): LocalizedValue[] {
 }
 
 /**
- * A node's `dateModified`/`datePublished` pair, ready to spread.
- *
- * Each is omitted rather than emitted empty when git cannot answer: a missing
- * date is a gap, an invented one is a false claim, and this file already
- * carries the rule that it does not assert what it cannot verify.
- *
- * @param pathname The page whose sources date the node.
- * @returns The keys to spread into the node.
- */
+A node's `dateModified`/`datePublished` pair, ready to spread.
+
+Each is omitted rather than emitted empty when git cannot answer: a missing
+date is a gap, an invented one is a false claim, and this file already
+carries the rule that it does not assert what it cannot verify.
+
+@param pathname The page whose sources date the node.
+@returns The keys to spread into the node.
+*/
 function datesOf(pathname: string): Record<string, string> {
   const { dateModified, datePublished } = pageDatesOf(pathname);
   return {
@@ -122,15 +122,15 @@ function apiDates(server: McpServer): Record<string, string> {
 }
 
 /**
- * The `TechArticle` a prose page IS, or null when the page is not one.
- *
- * `mainEntity` and not `hasPart` at the call site: on these three pages
- * nothing else claims that slot (see `selectMainEntity`), and the document is
- * the page's primary entity rather than a part of it.
- *
- * @param context The page's identity, dates and the servers it is about.
- * @returns The node, or null.
- */
+The `TechArticle` a prose page IS, or null when the page is not one.
+
+`mainEntity` and not `hasPart` at the call site: on these three pages
+nothing else claims that slot (see `selectMainEntity`), and the document is
+the page's primary entity rather than a part of it.
+
+@param context The page's identity, dates and the servers it is about.
+@returns The node, or null.
+*/
 function buildArticleNode(context: {
   page: PageId;
   lang: Lang;
@@ -173,17 +173,17 @@ function buildArticleNode(context: {
 }
 
 /**
- * Pages that are a written document rather than an interface.
- *
- * /internals/ is ~2,700 words in nine authored sections; /policies/ and
- * /license/ are the same shape. They were typed `WebPage` and nothing else,
- * so nothing in the graph said they were articles with a thesis, and they
- * were ineligible for the one rich result that still applies to them.
- *
- * The home page, `/servers/`, the server cards, the action pages and
- * /inspector/ are deliberately absent: those are indexes and interfaces, and
- * calling them articles would be the kind of stretch this file avoids.
- */
+Pages that are a written document rather than an interface.
+
+/internals/ is ~2,700 words in nine authored sections; /policies/ and
+/license/ are the same shape. They were typed `WebPage` and nothing else,
+so nothing in the graph said they were articles with a thesis, and they
+were ineligible for the one rich result that still applies to them.
+
+The home page, `/servers/`, the server cards, the action pages and
+/inspector/ are deliberately absent: those are indexes and interfaces, and
+calling them articles would be the kind of stretch this file avoids.
+*/
 const PROSE_PAGES = new Set<PageId>(["internals", "license", "policies"]);
 
 /** A reference to a node declared elsewhere (here or in the identity doc). */
@@ -197,43 +197,43 @@ function apiId(server: McpServer): string {
 }
 
 /**
- * `@id` of a server's `SoftwareSourceCode` node.
- *
- * `#source-code`, NEVER `#software`: jmrp.io/projects already defines that
- * IRI as a `SoftwareApplication` with a different name and license, and
- * describing the same `@id` with contradictory data from two pages makes the
- * merged entity contradict itself, the regression this file already suffered
- * and that `#source-code` exists to avoid repeating. See the long comment in
- * {@link buildSourceNode}.
- */
+`@id` of a server's `SoftwareSourceCode` node.
+
+`#source-code`, NEVER `#software`: jmrp.io/projects already defines that
+IRI as a `SoftwareApplication` with a different name and license, and
+describing the same `@id` with contradictory data from two pages makes the
+merged entity contradict itself, the regression this file already suffered
+and that `#source-code` exists to avoid repeating. See the long comment in
+{@link buildSourceNode}.
+*/
 function sourceId(server: McpServer): string {
   return `${server.repo}#source-code`;
 }
 
 /**
- * The license IRI of both MCPs, shared by the endpoint node and the code one.
- *
- * The same one jmrp.io/projects uses, not SPDX's: in RDF they are different
- * resources, and this domain's entities have to tell the same story as the
- * canonical ones. One constant and not two literals because both nodes
- * describe the same software: were they to diverge, the graph would say the
- * endpoint and its code are under different licenses.
- *
- * It is a FIXED value, not server data. A third MCP under another license
- * would turn it into a silent lie, so that day the field has to move down to
- * `src/data/servers.ts` (where `repo` and `docs` already live) rather than
- * a second literal being added here.
- */
+The license IRI of both MCPs, shared by the endpoint node and the code one.
+
+The same one jmrp.io/projects uses, not SPDX's: in RDF they are different
+resources, and this domain's entities have to tell the same story as the
+canonical ones. One constant and not two literals because both nodes
+describe the same software: were they to diverge, the graph would say the
+endpoint and its code are under different licenses.
+
+It is a FIXED value, not server data. A third MCP under another license
+would turn it into a silent lie, so that day the field has to move down to
+`src/data/servers.ts` (where `repo` and `docs` already live) rather than
+a second literal being added here.
+*/
 const MIT_LICENSE = "https://opensource.org/license/MIT";
 
 /**
- * The license the site's own social cards carry, for `primaryImageOfPage`.
- *
- * The canonical URI and NOT the localized `deed.es` that `license.ts` gives
- * the Spanish page: that link exists for a human to read, this value is an
- * identifier a consumer matches, and the same image must not appear to be
- * under two licenses depending on which language rendered the page.
- */
+The license the site's own social cards carry, for `primaryImageOfPage`.
+
+The canonical URI and NOT the localized `deed.es` that `license.ts` gives
+the Spanish page: that link exists for a human to read, this value is an
+identifier a consumer matches, and the same image must not appear to be
+under two licenses depending on which language rendered the page.
+*/
 const CC_BY_4_0 = "https://creativecommons.org/licenses/by/4.0/";
 
 /** Repository facts this domain copies from the canonical publisher. */
@@ -243,23 +243,23 @@ interface SourceFacts {
 }
 
 /**
- * A VERBATIM copy of what each repo's documentation site publishes for its
- * `#source-code` `@id`. See {@link buildSourceNode} for why they have to match
- * letter for letter.
- *
- * `name` is NOT derivable: gitlab's canonical says "GitLab MCP Server source
- * code", and deriving it from the repo slug would give "gitlab-mcp-server
- * source code", a DIFFERENT value for the same `@id`, which is exactly the
- * entity split {@link sourceId} exists to avoid repeating.
- *
- * Their natural home is `src/data/servers.ts`, next to `repo`: they are
- * server data, not graph data. They are here because moving them there
- * changes the shape of the public `McpServer` type, which is a separate
- * decision. A server absent from this map goes without these two facts, and
- * that is correct: the canonical's values are checked, not guessed, and
- * asserting an invented `name` splits the entity in two, which is worse than
- * asserting none.
- */
+A VERBATIM copy of what each repo's documentation site publishes for its
+`#source-code` `@id`. See {@link buildSourceNode} for why they have to match
+letter for letter.
+
+`name` is NOT derivable: gitlab's canonical says "GitLab MCP Server source
+code", and deriving it from the repo slug would give "gitlab-mcp-server
+source code", a DIFFERENT value for the same `@id`, which is exactly the
+entity split {@link sourceId} exists to avoid repeating.
+
+Their natural home is `src/data/servers.ts`, next to `repo`: they are
+server data, not graph data. They are here because moving them there
+changes the shape of the public `McpServer` type, which is a separate
+decision. A server absent from this map goes without these two facts, and
+that is correct: the canonical's values are checked, not guessed, and
+asserting an invented `name` splits the entity in two, which is worse than
+asserting none.
+*/
 const SOURCE_FACTS: Record<string, SourceFacts | undefined> = {
   gitlab: {
     name: "GitLab MCP Server source code",
@@ -269,28 +269,28 @@ const SOURCE_FACTS: Record<string, SourceFacts | undefined> = {
 };
 
 /**
- * The two types of an endpoint's node.
- *
- * Shared, not repeated, between the FULL node ({@link buildApiNode}) and the
- * partial description ({@link partialApi}): a type added to only one would
- * leave the other describing the SAME entity with fewer types, which is the
- * silent drift this whole file is built against.
- */
+The two types of an endpoint's node.
+
+Shared, not repeated, between the FULL node ({@link buildApiNode}) and the
+partial description ({@link partialApi}): a type added to only one would
+leave the other describing the SAME entity with fewer types, which is the
+silent drift this whole file is built against.
+*/
 const API_TYPES = ["WebAPI", "SoftwareApplication"] as const;
 
 /**
- * Builds ONE server's full `WebAPI`/`SoftwareApplication` node.
- *
- * Only called from `buildSiteGraph` when the page being rendered IS that
- * server's card (`meta.serverId` matches): the entity lives where it is
- * described. Any other page that needs to mention it uses {@link partialApi}
- * (or a bare reference) instead of calling this again: that is what keeps a
- * single place holding the real data and stops two pages asserting different
- * things about the same `@id`.
- *
- * @param server A server from `src/data/servers.ts`.
- * @returns The node, ready for the `@graph`.
- */
+Builds ONE server's full `WebAPI`/`SoftwareApplication` node.
+
+Only called from `buildSiteGraph` when the page being rendered IS that
+server's card (`meta.serverId` matches): the entity lives where it is
+described. Any other page that needs to mention it uses {@link partialApi}
+(or a bare reference) instead of calling this again: that is what keeps a
+single place holding the real data and stops two pages asserting different
+things about the same `@id`.
+
+@param server A server from `src/data/servers.ts`.
+@returns The node, ready for the `@graph`.
+*/
 function buildApiNode(server: McpServer): Record<string, unknown> {
   return {
     // Multi-typed on purpose: `WebAPI` hangs off `Intangible`, so on its own
@@ -485,29 +485,29 @@ function buildApiNode(server: McpServer): Record<string, unknown> {
 }
 
 /**
- * A PARTIAL description of a server's endpoint: what it is and where it is,
- * nothing more. For the pages that MENTION it without being its card.
- *
- * It does not redefine the full node. Its four keys come from the SAME
- * `servers.ts` entry as {@link buildApiNode}'s, so they cannot contradict it,
- * and no fact that decides anything (license, tools, actions, dates) travels
- * outside the card.
- *
- * Nor is the bare reference that used to be here enough: the `@id` is
- * `<endpoint>#api` and a GET on that URL answers an error (405 on libgen, 401
- * on gitlab; correct by design, the endpoint only speaks POST), so someone
- * reading only the home page cannot tell what that entity is even by following
- * the link. It is the same pattern as `softwareHelp` in {@link buildApiNode}:
- * an inline typed node says WHAT a URL is without pretending to define another
- * node's `@id`.
- *
- * It goes NESTED in `mainEntity`, NEVER as a `@graph` entry: there it would be
- * a second top-level node for the same entity, which is exactly what the
- * 22 Aug correction removed.
- *
- * @param server A server from `src/data/servers.ts`.
- * @returns The four keys that identify the endpoint, and no others.
- */
+A PARTIAL description of a server's endpoint: what it is and where it is,
+nothing more. For the pages that MENTION it without being its card.
+
+It does not redefine the full node. Its four keys come from the SAME
+`servers.ts` entry as {@link buildApiNode}'s, so they cannot contradict it,
+and no fact that decides anything (license, tools, actions, dates) travels
+outside the card.
+
+Nor is the bare reference that used to be here enough: the `@id` is
+`<endpoint>#api` and a GET on that URL answers an error (405 on libgen, 401
+on gitlab; correct by design, the endpoint only speaks POST), so someone
+reading only the home page cannot tell what that entity is even by following
+the link. It is the same pattern as `softwareHelp` in {@link buildApiNode}:
+an inline typed node says WHAT a URL is without pretending to define another
+node's `@id`.
+
+It goes NESTED in `mainEntity`, NEVER as a `@graph` entry: there it would be
+a second top-level node for the same entity, which is exactly what the
+22 Aug correction removed.
+
+@param server A server from `src/data/servers.ts`.
+@returns The four keys that identify the endpoint, and no others.
+*/
 function partialApi(server: McpServer): Record<string, unknown> {
   return {
     "@id": apiId(server),
@@ -518,40 +518,40 @@ function partialApi(server: McpServer): Record<string, unknown> {
 }
 
 /**
- * Builds ONE server's `SoftwareSourceCode` node: the bridge between the
- * endpoint and the repository that produces it, the evidence behind "can I
- * trust this?". It lives on the SAME page as its `WebAPI` (see
- * {@link buildApiNode}): that server's card, never another.
- *
- * This `@id` is not only ours: each repo's documentation site
- * (`https://docs.jmrp.io/<repo>`, where `https://jmrp.io/docs/<repo>`
- * redirects) is the entity's home and publishes the SAME
- * `@id`. That is why the four facts asserted here (`name`,
- * `programmingLanguage`, `license` and `author`) have been checked one by one
- * against what that site publishes for that `@id`, and are only asserted
- * because they match: when the two graphs merge they cannot contradict each
- * other. The two that vary per server come from {@link SOURCE_FACTS}, which is
- * where the verbatim copy lives.
- *
- * The risk taken, written here so it is not discovered six months from now: if
- * the documentation site changes its `name`, its license or its language, this
- * repo goes out of sync and NO test sees it: the tests only look at what this
- * repo builds, not at what the other one publishes.
- *
- * What is left out (`creator`, `maintainer`, `isPartOf`, `runtimePlatform`,
- * `version`, `dateModified`) stays out for the usual reason: only the
- * documentation site can keep it true, and asserting it from here is signing
- * up for the day it says something else.
- *
- * The one thing this page contributes, and nobody else can, is which hosted
- * endpoint runs that code. It says so through `targetProduct`, towards the
- * `WebAPI` on this very page and, as an external reference without
- * redefining it, towards jmrp.io/projects' canonical `#software` (the same
- * principle as the identity document's `owns`).
- *
- * @param server A server from `src/data/servers.ts`.
- * @returns The node, ready for the `@graph`.
- */
+Builds ONE server's `SoftwareSourceCode` node: the bridge between the
+endpoint and the repository that produces it, the evidence behind "can I
+trust this?". It lives on the SAME page as its `WebAPI` (see
+{@link buildApiNode}): that server's card, never another.
+
+This `@id` is not only ours: each repo's documentation site
+(`https://docs.jmrp.io/<repo>`, where `https://jmrp.io/docs/<repo>`
+redirects) is the entity's home and publishes the SAME
+`@id`. That is why the four facts asserted here (`name`,
+`programmingLanguage`, `license` and `author`) have been checked one by one
+against what that site publishes for that `@id`, and are only asserted
+because they match: when the two graphs merge they cannot contradict each
+other. The two that vary per server come from {@link SOURCE_FACTS}, which is
+where the verbatim copy lives.
+
+The risk taken, written here so it is not discovered six months from now: if
+the documentation site changes its `name`, its license or its language, this
+repo goes out of sync and NO test sees it: the tests only look at what this
+repo builds, not at what the other one publishes.
+
+What is left out (`creator`, `maintainer`, `isPartOf`, `runtimePlatform`,
+`version`, `dateModified`) stays out for the usual reason: only the
+documentation site can keep it true, and asserting it from here is signing
+up for the day it says something else.
+
+The one thing this page contributes, and nobody else can, is which hosted
+endpoint runs that code. It says so through `targetProduct`, towards the
+`WebAPI` on this very page and, as an external reference without
+redefining it, towards jmrp.io/projects' canonical `#software` (the same
+principle as the identity document's `owns`).
+
+@param server A server from `src/data/servers.ts`.
+@returns The node, ready for the `@graph`.
+*/
 function buildSourceNode(server: McpServer): Record<string, unknown> {
   const facts = SOURCE_FACTS[server.id];
   return {
@@ -580,49 +580,49 @@ export interface PageMeta {
   title: string;
   description: string;
   /**
-   * Which page this is. Defaults to `"home"` for callers that predate this
-   * field (there are none left in `src/`, but the test helpers construct
-   * `PageMeta` literals directly).
-   */
+  Which page this is. Defaults to `"home"` for callers that predate this
+  field (there are none left in `src/`, but the test helpers construct
+  `PageMeta` literals directly).
+  */
   page?: PageId;
   /**
-   * Server id for a per-server detail page (`/servers/<id>/`).
-   *
-   * When set, this page IS that server's `WebAPI`/`SoftwareApplication` and
-   * `SoftwareSourceCode` nodes' home: `buildSiteGraph` builds them in full
-   * here (see `buildApiNode`/`buildSourceNode`) instead of the lightweight
-   * `ref()` every other page uses. It also drives the `WebPage`'s
-   * `url`/`@id`/translation pair via `serverPageUrl`, because
-   * `pageUrl(lang, "servers")` (the fixed path `PAGE_PATHS` knows) is the
-   * `/servers/` INDEX's URL, not any one server's; every detail page shares
-   * `page: "servers"` (for nav/breadcrumb) but NOT this `@id`.
-   */
+  Server id for a per-server detail page (`/servers/<id>/`).
+  
+  When set, this page IS that server's `WebAPI`/`SoftwareApplication` and
+  `SoftwareSourceCode` nodes' home: `buildSiteGraph` builds them in full
+  here (see `buildApiNode`/`buildSourceNode`) instead of the lightweight
+  `ref()` every other page uses. It also drives the `WebPage`'s
+  `url`/`@id`/translation pair via `serverPageUrl`, because
+  `pageUrl(lang, "servers")` (the fixed path `PAGE_PATHS` knows) is the
+  `/servers/` INDEX's URL, not any one server's; every detail page shares
+  `page: "servers"` (for nav/breadcrumb) but NOT this `@id`.
+  */
   serverId?: string;
   /**
-   * Action-domain page under a server's card
-   * (`/servers/<id>/actions/<domain>/`).
-   *
-   * Deliberately NOT `serverId`: that prop makes a page the HOME of the
-   * server's `WebAPI`/`SoftwareSourceCode` nodes, and those live on the card
-   * alone: define-once is the rule the 2026-08-22 audit restored. A domain
-   * page merely DESCRIBES a slice of that API, so it gets `partialApi` as its
-   * `mainEntity` (the same shape every other mentioning page uses) and its
-   * own URL/breadcrumb derived here.
-   */
+  Action-domain page under a server's card
+  (`/servers/<id>/actions/<domain>/`).
+  
+  Deliberately NOT `serverId`: that prop makes a page the HOME of the
+  server's `WebAPI`/`SoftwareSourceCode` nodes, and those live on the card
+  alone: define-once is the rule the 2026-08-22 audit restored. A domain
+  page merely DESCRIBES a slice of that API, so it gets `partialApi` as its
+  `mainEntity` (the same shape every other mentioning page uses) and its
+  own URL/breadcrumb derived here.
+  */
   actionsDomain?: { serverId: string; domain: string };
 }
 
 /**
- * Server this page IS the card of (`undefined` for every page except
- * `/servers/<id>/`). Throws rather than silently ignoring a mismatch: a
- * `serverId` that does not match any entry in `servers.ts` is a caller bug (a
- * stale id, a typo), and rendering the page as if it were a normal one would
- * hide it behind a graph that quietly stopped matching the URL.
- *
- * @param serverId `PageMeta.serverId`, unset for every page but a server
- *   card.
- * @returns The matching server, or `undefined` when `serverId` is unset.
- */
+Server this page IS the card of (`undefined` for every page except
+`/servers/<id>/`). Throws rather than silently ignoring a mismatch: a
+`serverId` that does not match any entry in `servers.ts` is a caller bug (a
+stale id, a typo), and rendering the page as if it were a normal one would
+hide it behind a graph that quietly stopped matching the URL.
+
+@param serverId `PageMeta.serverId`, unset for every page but a server
+  card.
+@returns The matching server, or `undefined` when `serverId` is unset.
+*/
 function resolveTargetServer(
   serverId: string | undefined,
 ): McpServer | undefined {
@@ -637,19 +637,19 @@ function resolveTargetServer(
 }
 
 /**
- * This page's URL and its translation's.
- *
- * `pageUrl(lang, page)` only knows the FIXED path per `PageId`: for
- * `page: "servers"` that is the `/servers/` INDEX, not any one server's
- * card. `serverPageUrl` is the per-server equivalent every detail page needs
- * instead. See the `serverId` doc on `PageMeta`.
- *
- * @param lang This page's language.
- * @param page This page's `PageId`, used for the fixed-path case.
- * @param targetServer The server this page is the card of, from
- *   {@link resolveTargetServer}.
- * @returns `url` for this page and `otherUrl` for its translation.
- */
+This page's URL and its translation's.
+
+`pageUrl(lang, page)` only knows the FIXED path per `PageId`: for
+`page: "servers"` that is the `/servers/` INDEX, not any one server's
+card. `serverPageUrl` is the per-server equivalent every detail page needs
+instead. See the `serverId` doc on `PageMeta`.
+
+@param lang This page's language.
+@param page This page's `PageId`, used for the fixed-path case.
+@param targetServer The server this page is the card of, from
+  {@link resolveTargetServer}.
+@returns `url` for this page and `otherUrl` for its translation.
+*/
 function resolvePageUrls(
   lang: Lang,
   page: PageId,
@@ -681,30 +681,30 @@ function resolvePageUrls(
 }
 
 /**
- * What THIS page's `mainEntity` should carry.
- *
- * schema.org defines `mainEntity` as "the primary entity described in this
- * page", so it can only point at server APIs on pages that actually describe
- * one. A server card's primary entity is SOLELY its own server, never the
- * other one. The home page and `/servers/` describe every server, so they
- * keep the full list. Every other page (`/inspector/`, `/internals/`,
- * `/policies/`) describes no server at all, so `mainEntity` is omitted
- * rather than claim a false subject: those pages used to inherit `apiRefs`
- * wholesale and claimed both server APIs as their primary entity despite
- * rendering no server description.
- *
- * The SHAPE differs by page, and deliberately so. A server's own card gets a
- * BARE reference, because the full node sits in this very document: a partial
- * description there would only repeat two of its keys. The pages that merely
- * mention the servers get {@link partialApi} instead: a bare `@id` there
- * names a node that lives on another page and answers an error when dereferenced,
- * so nothing on the page says what the entity even is.
- *
- * @param page This page's `PageId`.
- * @param targetServer The server this page is the card of, from
- *   {@link resolveTargetServer}.
- * @returns The nodes for `mainEntity`, or `undefined` to omit the property.
- */
+What THIS page's `mainEntity` should carry.
+
+schema.org defines `mainEntity` as "the primary entity described in this
+page", so it can only point at server APIs on pages that actually describe
+one. A server card's primary entity is SOLELY its own server, never the
+other one. The home page and `/servers/` describe every server, so they
+keep the full list. Every other page (`/inspector/`, `/internals/`,
+`/policies/`) describes no server at all, so `mainEntity` is omitted
+rather than claim a false subject: those pages used to inherit `apiRefs`
+wholesale and claimed both server APIs as their primary entity despite
+rendering no server description.
+
+The SHAPE differs by page, and deliberately so. A server's own card gets a
+BARE reference, because the full node sits in this very document: a partial
+description there would only repeat two of its keys. The pages that merely
+mention the servers get {@link partialApi} instead: a bare `@id` there
+names a node that lives on another page and answers an error when dereferenced,
+so nothing on the page says what the entity even is.
+
+@param page This page's `PageId`.
+@param targetServer The server this page is the card of, from
+  {@link resolveTargetServer}.
+@returns The nodes for `mainEntity`, or `undefined` to omit the property.
+*/
 function selectMainEntity(
   page: PageId,
   targetServer: McpServer | undefined,
@@ -730,23 +730,23 @@ function selectMainEntity(
 }
 
 /**
- * The visible label of every page, in one language.
- *
- * These are the SAME keys (`navHome`…`navServers`) the header navigation
- * renders from, on purpose: the breadcrumb and the menu have to call each page
- * the same thing, or the graph describes a site that is not the one on screen.
- * The `Record<PageId, string>` type means a sixth page cannot be added without
- * a label, the same guarantee `PAGE_PATHS` already gives for routes.
- *
- * `Base.astro` builds this very map for its `<nav>`. Duplicated knowingly:
- * hoisting it to `seo.ts` (next to `PAGE_PATHS`, which is where it belongs)
- * and having both consume it edits two files this change does not own. Until
- * then the drift is bounded: both halves read the same i18n keys, and neither
- * compiles with a page missing.
- *
- * @param lang Language of the page being built.
- * @returns One label per `PageId`.
- */
+The visible label of every page, in one language.
+
+These are the SAME keys (`navHome`…`navServers`) the header navigation
+renders from, on purpose: the breadcrumb and the menu have to call each page
+the same thing, or the graph describes a site that is not the one on screen.
+The `Record<PageId, string>` type means a sixth page cannot be added without
+a label, the same guarantee `PAGE_PATHS` already gives for routes.
+
+`Base.astro` builds this very map for its `<nav>`. Duplicated knowingly:
+hoisting it to `seo.ts` (next to `PAGE_PATHS`, which is where it belongs)
+and having both consume it edits two files this change does not own. Until
+then the drift is bounded: both halves read the same i18n keys, and neither
+compiles with a page missing.
+
+@param lang Language of the page being built.
+@returns One label per `PageId`.
+*/
 function pageLabels(lang: Lang): Record<PageId, string> {
   const t = ui[lang];
   return {
@@ -760,33 +760,33 @@ function pageLabels(lang: Lang): Record<PageId, string> {
 }
 
 /**
- * The path from the site root down to THIS page, one step per level.
- *
- * Three levels at most, because the site really is that flat: `/inspector/`,
- * `/internals/`, `/policies/` and `/servers/` all hang off the root, and only
- * a server card sits one level deeper (under the `/servers/` index).
- *
- * The `/es/` prefix needs no special case: every step is built with
- * `pageUrl`/`serverPageUrl`, which already carry it, so a Spanish crumb
- * cannot end up pointing at the English page, the failure a hand-built
- * `${SITE_ORIGIN}/servers/` would make invisible.
- *
- * The server's name is NOT translated: it is data, like the endpoints and the
- * MCP method names (see the header of `src/i18n/ui/servers-page.ts` and of
- * `src/data/servers.ts`). The page LABELS are, and they come from
- * {@link pageLabels}, the same i18n keys the visible navigation renders from,
- * so the crumb and the nav cannot call the same page two different things.
- *
- * The home page gets no crumb at all (it is the root, there is no path to
- * describe), by the same rule that keeps `FAQPage` and `speakable` on the one
- * page whose content backs them.
- *
- * @param lang This page's language.
- * @param page This page's `PageId`.
- * @param targetServer The server this page is the card of, from
- *   {@link resolveTargetServer}.
- * @returns The steps root-first, or `undefined` on the home page.
- */
+The path from the site root down to THIS page, one step per level.
+
+Three levels at most, because the site really is that flat: `/inspector/`,
+`/internals/`, `/policies/` and `/servers/` all hang off the root, and only
+a server card sits one level deeper (under the `/servers/` index).
+
+The `/es/` prefix needs no special case: every step is built with
+`pageUrl`/`serverPageUrl`, which already carry it, so a Spanish crumb
+cannot end up pointing at the English page, the failure a hand-built
+`${SITE_ORIGIN}/servers/` would make invisible.
+
+The server's name is NOT translated: it is data, like the endpoints and the
+MCP method names (see the header of `src/i18n/ui/servers-page.ts` and of
+`src/data/servers.ts`). The page LABELS are, and they come from
+{@link pageLabels}, the same i18n keys the visible navigation renders from,
+so the crumb and the nav cannot call the same page two different things.
+
+The home page gets no crumb at all (it is the root, there is no path to
+describe), by the same rule that keeps `FAQPage` and `speakable` on the one
+page whose content backs them.
+
+@param lang This page's language.
+@param page This page's `PageId`.
+@param targetServer The server this page is the card of, from
+  {@link resolveTargetServer}.
+@returns The steps root-first, or `undefined` on the home page.
+*/
 function breadcrumbSteps(
   lang: Lang,
   page: PageId,
@@ -829,12 +829,12 @@ function breadcrumbSteps(
 }
 
 /**
- * Builds a page's complete JSON-LD graph.
- *
- * @param meta Language, title, description, page and (for a server card)
- *   the `serverId` saying which one is being rendered.
- * @returns An object ready to serialize with {@link safeJsonLd}.
- */
+Builds a page's complete JSON-LD graph.
+
+@param meta Language, title, description, page and (for a server card)
+  the `serverId` saying which one is being rendered.
+@returns An object ready to serialize with {@link safeJsonLd}.
+*/
 export async function buildSiteGraph(
   meta: PageMeta,
 ): Promise<Record<string, unknown>> {
@@ -1165,34 +1165,34 @@ export async function buildSiteGraph(
 }
 
 /**
- * Whose notices a page renders, which is what lets it declare a `FAQPage`.
- *
- * The home page shows both servers'; a server's own card shows only its own;
- * every other page shows none and therefore claims none. It used to be
- * `isHome` alone, because the folds only existed on the home page; they
- * render on the server cards now, and the graph follows the DOM rather than
- * the other way round, since `speakable` nominates these exact ids and a page
- * may only nominate ids it carries.
- *
- * @param isHome Whether this is one of the two home pages.
- * @param targetServer The server whose card this page is, if it is one.
- * @returns The servers whose notices are on this page, possibly none.
- */
+Whose notices a page renders, which is what lets it declare a `FAQPage`.
+
+The home page shows both servers'; a server's own card shows only its own;
+every other page shows none and therefore claims none. It used to be
+`isHome` alone, because the folds only existed on the home page; they
+render on the server cards now, and the graph follows the DOM rather than
+the other way round, since `speakable` nominates these exact ids and a page
+may only nominate ids it carries.
+
+@param isHome Whether this is one of the two home pages.
+@param targetServer The server whose card this page is, if it is one.
+@returns The servers whose notices are on this page, possibly none.
+*/
 /**
- * The passages `speakable` nominates on a page.
- *
- * The notices, always: they are the page's FAQPage entries and their ids sit
- * on the `<details>` the cards render. On a server's own page, its connect
- * block too: the endpoint and the per-client snippets are the passage that
- * answers "how do I connect this", which is what a reader arrives asking
- * (GEO audit #4). The home page lists both servers' notices and no connect
- * block, since it has none.
- *
- * @param noticeServers The servers whose notices the page renders.
- * @param targetServer The server whose card this page is, if it is one.
- * @param isHome Whether this is one of the two home pages.
- * @returns CSS selectors, every one of them an id the page carries.
- */
+The passages `speakable` nominates on a page.
+
+The notices, always: they are the page's FAQPage entries and their ids sit
+on the `<details>` the cards render. On a server's own page, its connect
+block too: the endpoint and the per-client snippets are the passage that
+answers "how do I connect this", which is what a reader arrives asking
+(GEO audit #4). The home page lists both servers' notices and no connect
+block, since it has none.
+
+@param noticeServers The servers whose notices the page renders.
+@param targetServer The server whose card this page is, if it is one.
+@param isHome Whether this is one of the two home pages.
+@returns CSS selectors, every one of them an id the page carries.
+*/
 function speakableSelectors(
   noticeServers: McpServer[],
   targetServer: McpServer | undefined,
@@ -1216,24 +1216,24 @@ function serversWithNoticesOn(
 }
 
 /**
- * What may be done with one page, as the keys to spread into its `WebPage`.
- *
- * /license/ says "every page repeats those terms in its own structured data",
- * and only the social card did: 66 of the 72 `WebPage` nodes were silent, the
- * 56 action pages among them, precisely the ones an AI crawler is deciding
- * whether it may quote.
- *
- * The split is the one /license/ already draws. A page that is wholly this
- * site's prose states CC BY 4.0 outright. A page that renders a server's own
- * tool catalogue alongside it (the server cards and the action pages)
- * carries two regimes at once, so it points at the terms instead of picking
- * one: asserting a blanket license there would be claiming this site's terms
- * over the servers' MIT text.
- *
- * @param lang The page's language, so the link stays in it.
- * @param mixed Whether the page renders a server's own catalogue.
- * @returns `license` and `usageInfo`, or `usageInfo` alone.
- */
+What may be done with one page, as the keys to spread into its `WebPage`.
+
+/license/ says "every page repeats those terms in its own structured data",
+and only the social card did: 66 of the 72 `WebPage` nodes were silent, the
+56 action pages among them, precisely the ones an AI crawler is deciding
+whether it may quote.
+
+The split is the one /license/ already draws. A page that is wholly this
+site's prose states CC BY 4.0 outright. A page that renders a server's own
+tool catalogue alongside it (the server cards and the action pages)
+carries two regimes at once, so it points at the terms instead of picking
+one: asserting a blanket license there would be claiming this site's terms
+over the servers' MIT text.
+
+@param lang The page's language, so the link stays in it.
+@param mixed Whether the page renders a server's own catalogue.
+@returns `license` and `usageInfo`, or `usageInfo` alone.
+*/
 function pageTerms(lang: Lang, mixed: boolean): Record<string, string> {
   const terms = pageUrl(lang, "license");
   return mixed
@@ -1242,40 +1242,40 @@ function pageTerms(lang: Lang, mixed: boolean): Record<string, string> {
 }
 
 /**
- * The two nodes an action-domain page owes: what the document is, and what it
- * lists.
- *
- * These fifty-six pages are the largest thing this site publishes (747
- * operations, each with an id, a human title, a full description, its required
- * parameters and whether it destroys anything), and their graph was four nodes
- * of boilerplate: `WebSite`, `WebPage`, `BreadcrumbList`, `Person`. Diffing
- * /issue/ against /pipeline/ produced a difference of four strings. Nothing in
- * the graph said the pages held anything at all, let alone what.
- *
- * `APIReference` is the type, and it is not a stretch: schema.org defines it
- * as "reference documentation for application programming interfaces", under
- * `TechArticle`. `PROSE_PAGES` deliberately excludes these pages from
- * `TechArticle` because they are not essays, but `APIReference` is the
- * subtype that exists for exactly this, and it is the strongest single signal
- * available about what these pages are.
- *
- * The list items carry NO `description`, and that is measured rather than
- * assumed: including them adds 27.6 KB to the 59-action `issue` page and about
- * 58 KB to `project`, against 8.5 KB for the lean form. AGENTS.md's second
- * constraint is that HTML is never pre-compressed, so that lands on disk and
- * travels through `sub_filter` on every request. The descriptions are already
- * in the DOM and in the markdown twin; what the graph adds here is an
- * enumerable list with stable identifiers, not a second copy of the prose.
- *
- * Both are built from the same snapshot the page renders from, so they cannot
- * describe a page that does not exist.
- *
- * @param lang The page's language.
- * @param actionsDomain Which server and domain this page is.
- * @param url The page's canonical URL.
- * @param dates The page's `datePublished`/`dateModified`.
- * @returns The two nodes, or an empty array when the page is not one of these.
- */
+The two nodes an action-domain page owes: what the document is, and what it
+lists.
+
+These fifty-six pages are the largest thing this site publishes (747
+operations, each with an id, a human title, a full description, its required
+parameters and whether it destroys anything), and their graph was four nodes
+of boilerplate: `WebSite`, `WebPage`, `BreadcrumbList`, `Person`. Diffing
+/issue/ against /pipeline/ produced a difference of four strings. Nothing in
+the graph said the pages held anything at all, let alone what.
+
+`APIReference` is the type, and it is not a stretch: schema.org defines it
+as "reference documentation for application programming interfaces", under
+`TechArticle`. `PROSE_PAGES` deliberately excludes these pages from
+`TechArticle` because they are not essays, but `APIReference` is the
+subtype that exists for exactly this, and it is the strongest single signal
+available about what these pages are.
+
+The list items carry NO `description`, and that is measured rather than
+assumed: including them adds 27.6 KB to the 59-action `issue` page and about
+58 KB to `project`, against 8.5 KB for the lean form. AGENTS.md's second
+constraint is that HTML is never pre-compressed, so that lands on disk and
+travels through `sub_filter` on every request. The descriptions are already
+in the DOM and in the markdown twin; what the graph adds here is an
+enumerable list with stable identifiers, not a second copy of the prose.
+
+Both are built from the same snapshot the page renders from, so they cannot
+describe a page that does not exist.
+
+@param lang The page's language.
+@param actionsDomain Which server and domain this page is.
+@param url The page's canonical URL.
+@param dates The page's `datePublished`/`dateModified`.
+@returns The two nodes, or an empty array when the page is not one of these.
+*/
 function buildActionsNodes(
   lang: Lang,
   actionsDomain: PageMeta["actionsDomain"],
@@ -1338,16 +1338,16 @@ function buildActionsNodes(
 }
 
 /**
- * A notice's answer as plain text for `acceptedAnswer`.
- *
- * Paragraphs and bullets in order (the bullets are complete sentences), and
- * without the markup's backticks: in a JSON-LD text literal they would be
- * noise.
- *
- * @param notice A notice from `src/data/servers.ts`.
- * @param lang The page's language.
- * @returns The answer's text, in one piece.
- */
+A notice's answer as plain text for `acceptedAnswer`.
+
+Paragraphs and bullets in order (the bullets are complete sentences), and
+without the markup's backticks: in a JSON-LD text literal they would be
+noise.
+
+@param notice A notice from `src/data/servers.ts`.
+@param lang The page's language.
+@returns The answer's text, in one piece.
+*/
 function noticeAnswer(notice: McpNotice, lang: Lang): string {
   const parts =
     notice.answerParagraph === undefined
@@ -1360,16 +1360,16 @@ function noticeAnswer(notice: McpNotice, lang: Lang): string {
 }
 
 /**
- * Serializes an object for embedding in `<script type="application/ld+json">`.
- *
- * Escapes `<`, `>` and `&` so no value can close the tag or open another, plus
- * the U+2028/U+2029 line separators, which are valid in JSON but break parsing
- * in some consumers. Every sequence emitted is a legal `\uXXXX` escape, so the
- * result is still valid JSON and `JSON.parse` recovers it intact.
- *
- * @param data The object to serialize.
- * @returns A JSON string safe to insert into the HTML as-is.
- */
+Serializes an object for embedding in `<script type="application/ld+json">`.
+
+Escapes `<`, `>` and `&` so no value can close the tag or open another, plus
+the U+2028/U+2029 line separators, which are valid in JSON but break parsing
+in some consumers. Every sequence emitted is a legal `\uXXXX` escape, so the
+result is still valid JSON and `JSON.parse` recovers it intact.
+
+@param data The object to serialize.
+@returns A JSON string safe to insert into the HTML as-is.
+*/
 export function safeJsonLd(data: unknown): string {
   const json = JSON.stringify(data);
   if (!json) return "null";

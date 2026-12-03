@@ -1,33 +1,33 @@
 /**
- * MCP Server Card, one per server, at the location the spec reserves:
- * `GET <streamable-http-url>/server-card`.
- *
- * Discovery for a domain that hosts SEVERAL MCP servers works in two steps
- * (SEP-2127 + the AI Catalog it builds on): `/.well-known/ai-catalog.json`
- * lists the servers and points at one card each; every card then describes a
- * SINGLE server and how to connect to it. That is why this file exists per
- * server rather than as one document at the domain root — a card describing
- * two servers is not a thing the schema allows.
- *
- * Status: SEP-2127 is still an open draft (in review at the time of writing),
- * and its path has already moved twice. It is published anyway because the
- * shape is stable enough to be useful and the cost of being wrong is a stale
- * static file. Cards are explicitly "advisory rather than binding": clients
- * MUST verify against the live connection and prefer runtime values.
- *
- * Everything here comes from `src/data/servers.ts`, so a third MCP gets its
- * card for free.
- */
+MCP Server Card, one per server, at the location the spec reserves:
+`GET <streamable-http-url>/server-card`.
+
+Discovery for a domain that hosts SEVERAL MCP servers works in two steps
+(SEP-2127 + the AI Catalog it builds on): `/.well-known/ai-catalog.json`
+lists the servers and points at one card each; every card then describes a
+SINGLE server and how to connect to it. That is why this file exists per
+server rather than as one document at the domain root — a card describing
+two servers is not a thing the schema allows.
+
+Status: SEP-2127 is still an open draft (in review at the time of writing),
+and its path has already moved twice. It is published anyway because the
+shape is stable enough to be useful and the cost of being wrong is a stale
+static file. Cards are explicitly "advisory rather than binding": clients
+MUST verify against the live connection and prefer runtime values.
+
+Everything here comes from `src/data/servers.ts`, so a third MCP gets its
+card for free.
+*/
 import type { APIRoute, GetStaticPaths } from "astro";
 
 import { servers } from "../../data/servers";
 import { liveVersion } from "../../lib/live-version";
 
 /**
- * One route per server, so each gets its card at `<endpoint>/server-card`.
- *
- * @returns The static paths, with the server passed through as a prop.
- */
+One route per server, so each gets its card at `<endpoint>/server-card`.
+
+@returns The static paths, with the server passed through as a prop.
+*/
 export const getStaticPaths: GetStaticPaths = () =>
   // Only the servers whose card THIS SITE publishes. A server with
   // `ownServerCard` serves the SEP-2127 document itself at the same URL, and
@@ -43,12 +43,12 @@ export const getStaticPaths: GetStaticPaths = () =>
     }));
 
 /**
- * Builds the Server Card for one server.
- *
- * @param context Astro route context; `props.server` is the entry from
- *   `src/data/servers.ts` that {@link getStaticPaths} passed through.
- * @returns The card as `application/mcp-server-card+json`.
- */
+Builds the Server Card for one server.
+
+@param context Astro route context; `props.server` is the entry from
+  `src/data/servers.ts` that {@link getStaticPaths} passed through.
+@returns The card as `application/mcp-server-card+json`.
+*/
 export const GET: APIRoute = async ({ props }) => {
   const { server } = props as { server: (typeof servers)[number] };
   // Read from the running server so the card matches what a client will see;

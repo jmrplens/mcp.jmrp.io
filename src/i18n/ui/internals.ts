@@ -1,49 +1,49 @@
 /**
- * Internals page strings: how a request is actually routed, section by
- * section — the path, what the inspector keeps, what is encrypted where, the
- * three instances behind each server, the affinity that pins a client to
- * one of them, the exit that follows from it, what happens when any of that
- * fails, and the personal-service framing that closes the page.
- *
- * `metaTitle`/`title`/`lede` predate this file's Task 7 content (see the
- * header comment on `src/i18n/ui.ts` for why this module is imported
- * directly and never spread into the merged `ui` object).
- *
- * The nginx directive quoted in `affinityCodeIntro` is real and runs in
- * production; `affinityCodeComment` is the only translated piece of it. The
- * salt itself is never in this file, nor anywhere else in the repo — see the
- * placeholder in `InternalsPage.astro`.
- *
- * Every number in here — three instances, three exit nodes, the minutes in
- * "When something fails" — was checked against the running configuration
- * and the scripts in ops/ on 2026-09-01, not assumed. The figure's node and
- * exit counts come from `src/data/topology.json`, which the deploy path
- * regenerates from the census; the prose states the same numbers and must be
- * updated in the same commit if they ever change.
- */
+Internals page strings: how a request is actually routed, section by
+section — the path, what the inspector keeps, what is encrypted where, the
+three instances behind each server, the affinity that pins a client to
+one of them, the exit that follows from it, what happens when any of that
+fails, and the personal-service framing that closes the page.
+
+`metaTitle`/`title`/`lede` predate this file's Task 7 content (see the
+header comment on `src/i18n/ui.ts` for why this module is imported
+directly and never spread into the merged `ui` object).
+
+The nginx directive quoted in `affinityCodeIntro` is real and runs in
+production; `affinityCodeComment` is the only translated piece of it. The
+salt itself is never in this file, nor anywhere else in the repo — see the
+placeholder in `InternalsPage.astro`.
+
+Every number in here — three instances, three exit nodes, the minutes in
+"When something fails" — was checked against the running configuration
+and the scripts in ops/ on 2026-09-01, not assumed. The figure's node and
+exit counts come from `src/data/topology.json`, which the deploy path
+regenerates from the census; the prose states the same numbers and must be
+updated in the same commit if they ever change.
+*/
 export const internals = {
   en: {
     title: "Internals",
     metaTitle: "Internals — how a request reaches these servers · mcp.jmrp.io",
     /**
-     * Doubles as this page's meta description (`src/pages/internals.astro`
-     * passes it straight to `Base`), so it is written to the snippet ceiling
-     * rather than to taste: over ~155 characters a search engine cuts it and
-     * the last hop — the one that names what the request is actually for —
-     * is the half that disappears. Every hop of the six-step path survives
-     * the trim. "Your client", not "your browser": step 1 of the timeline
-     * says an MCP client sends the request, and the lede must not contradict
-     * its own timeline.
-     */
+    Doubles as this page's meta description (`src/pages/internals.astro`
+    passes it straight to `Base`), so it is written to the snippet ceiling
+    rather than to taste: over ~155 characters a search engine cuts it and
+    the last hop — the one that names what the request is actually for —
+    is the half that disappears. Every hop of the six-step path survives
+    the trim. "Your client", not "your browser": step 1 of the timeline
+    says an MCP client sends the request, and the lede must not contradict
+    its own timeline.
+    */
     lede: "How a request actually reaches these servers: your client, Cloudflare, nginx, one of three instances, its WireGuard exit, and the destination it asked for.",
 
     pathEyebrow: "The path of a request",
     /**
-     * Two sentences, no hop list. The six hops are told by the figure's
-     * bubbles and, in full, by the numbered timeline right under it; a third
-     * telling in an 85-word sentence added nothing and was the one place that
-     * kept calling the exit a "proxy" after it stopped being one.
-     */
+    Two sentences, no hop list. The six hops are told by the figure's
+    bubbles and, in full, by the numbered timeline right under it; a third
+    telling in an 85-word sentence added nothing and was the one place that
+    kept calling the exit a "proxy" after it stopped being one.
+    */
     pathBody: [
       "A call to either server crosses the same six steps before it comes back. The list below walks through each one, in order. The one thing the caller chooses is which server: pointing a client at /libgen or /gitlab happens before the request exists on the wire, and everything after that is the same pipeline.",
     ],
@@ -70,42 +70,42 @@ export const internals = {
     /** The one translated line inside the otherwise-untranslated snippet. */
     affinityCodeComment: "# the real value is never published",
     /**
-     * "Same address", not "same country": two of the three exit nodes are in
-     * Spain, so the country alone no longer identifies the exit. What is
-     * stable per instance is the node, hence the address a destination sees.
-     */
+    "Same address", not "same country": two of the three exit nodes are in
+    Spain, so the country alone no longer identifies the exit. What is
+    stable per instance is the node, hence the address a destination sees.
+    */
     affinityConsequence:
       "The practical effect: because each instance also has a fixed exit node (next section), landing on the same node means your calls keep appearing to come from the same address — stable, not alternating request to request.",
     /** Caption for the request-path figure. The diagram itself is decorative
-     * (its shapes carry no text of their own); the strip's stage names, the
-     * node numbers and the exits' country codes are real HTML, and the
-     * numbered timeline right below the figure carries the full detail —
-     * this caption is just a one-line frame for the figure, not the
-     * accessible equivalent on its own. Deliberately no branch by server
-     * here — see `InternalsPage.astro`'s header comment for why an earlier
-     * version of this diagram drew one and got rejected. One client, one
-     * nginx, one pool of nodes: libgen and gitlab differ only in which key
-     * nginx computes, never in the shape of the pipeline. */
+    (its shapes carry no text of their own); the strip's stage names, the
+    node numbers and the exits' country codes are real HTML, and the
+    numbered timeline right below the figure carries the full detail —
+    this caption is just a one-line frame for the figure, not the
+    accessible equivalent on its own. Deliberately no branch by server
+    here — see `InternalsPage.astro`'s header comment for why an earlier
+    version of this diagram drew one and got rejected. One client, one
+    nginx, one pool of nodes: libgen and gitlab differ only in which key
+    nginx computes, never in the shape of the pipeline. */
     diagramCaption:
       "The same six steps every request crosses, and why the same client always lands on the same node.",
     /** Stage labels along the strip. `Cloudflare`/`nginx` are proper
-     * nouns/product names, identical in both languages — see how the rest
-     * of this file already treats them (e.g. `affinityIntro`). */
+    nouns/product names, identical in both languages — see how the rest
+    of this file already treats them (e.g. `affinityIntro`). */
     diagramStageClient: "you",
     diagramStageNodes: "nodes",
     diagramStageEgress: "exits",
     diagramStageDestination: "destination",
     /** The six annotation bubbles, cycled one at a time beside the strip —
-     * short by design, the full detail lives in `diagramTimelineStep1..6`
-     * below. Order and substance follow the approved spec's bubble table
-     * (`.superpowers/sdd/internals-diagram-spec.md`), plus bubble 6 (the
-     * request leaving for its destination), added so the traveling
-     * highlight box has somewhere to go after "exits" instead of jumping
-     * straight back to "you" — see `InternalsPage.astro`'s header comment,
-     * "UPDATE 2026-08-23 (destination hop)". Bubble 5 says "its own fixed
-     * exit" rather than the spec's "fixed country": since 2026-09-01 the
-     * figure draws one exit per node, and two of those exits share a
-     * country. */
+    short by design, the full detail lives in `diagramTimelineStep1..6`
+    below. Order and substance follow the approved spec's bubble table
+    (`.superpowers/sdd/internals-diagram-spec.md`), plus bubble 6 (the
+    request leaving for its destination), added so the traveling
+    highlight box has somewhere to go after "exits" instead of jumping
+    straight back to "you" — see `InternalsPage.astro`'s header comment,
+    "UPDATE 2026-08-23 (destination hop)". Bubble 5 says "its own fixed
+    exit" rather than the spec's "fixed country": since 2026-09-01 the
+    figure draws one exit per node, and two of those exits share a
+    country. */
     diagramBubble1:
       "Your client opens the request, with a Bearer token or without one",
     diagramBubble2: "Cloudflare passes it through to the origin",
@@ -114,23 +114,23 @@ export const internals = {
     diagramBubble5: "That node leaves through its own fixed exit",
     diagramBubble6: "The request goes out to the server that answers it",
     /** Legend for the connector line, which is painted in one colour per
-     * transport: the strip draws five hops and said nothing about how any of
-     * them travels — the one thing a visitor asking "can anyone read my
-     * token?" needs from a picture of the path. A legend, not a label per
-     * joint: five labels riding on the wire were tried first and collided
-     * with an icon at every hop below 481px (the gap between two adjacent
-     * stage icons is ~30px there, a legible label ~27px), so the author
-     * asked for colour plus one horizontal legend instead. Colour is never
-     * the only carrier — these three words are real text, and the `wire*`
-     * section below states it all in prose. `https`/`WireGuard` are
-     * protocol and product names, identical in both languages.
-     *
-     * KEEP-IN-SYNC (nginx → instance transport): today that hop is plain
-     * HTTP on the loopback address, so it is "local" here and "nothing
-     * leaves this machine" in `wireBody[0]`. When TLS between nginx and the
-     * instances lands (planned alongside the next gitlab-mcp-server
-     * release), update BOTH strings in BOTH languages, and the `--local`
-     * swatch colour in `InternalsPage.astro` if the hop becomes TLS. */
+    transport: the strip draws five hops and said nothing about how any of
+    them travels — the one thing a visitor asking "can anyone read my
+    token?" needs from a picture of the path. A legend, not a label per
+    joint: five labels riding on the wire were tried first and collided
+    with an icon at every hop below 481px (the gap between two adjacent
+    stage icons is ~30px there, a legible label ~27px), so the author
+    asked for colour plus one horizontal legend instead. Colour is never
+    the only carrier — these three words are real text, and the `wire*`
+    section below states it all in prose. `https`/`WireGuard` are
+    protocol and product names, identical in both languages.
+    
+    KEEP-IN-SYNC (nginx → instance transport): today that hop is plain
+    HTTP on the loopback address, so it is "local" here and "nothing
+    leaves this machine" in `wireBody[0]`. When TLS between nginx and the
+    instances lands (planned alongside the next gitlab-mcp-server
+    release), update BOTH strings in BOTH languages, and the `--local`
+    swatch colour in `InternalsPage.astro` if the hop becomes TLS. */
     diagramLegendTls: "https",
     diagramLegendLocal: "local",
     diagramLegendWg: "WireGuard",
@@ -152,12 +152,12 @@ export const internals = {
       "That connection reaches the actual destination: a Library Genesis mirror if you called libgen, or gitlab.com if you called gitlab — fixed by this deployment, not a host the caller picks.",
 
     /**
-     * The inspector's storage, and how to check it rather than believe it.
-     *
-     * It lives on this page and not beside the button because a claim about
-     * what a site does NOT keep is worth only as much as the way to verify it,
-     * and that takes more room than a form allows.
-     */
+    The inspector's storage, and how to check it rather than believe it.
+    
+    It lives on this page and not beside the button because a claim about
+    what a site does NOT keep is worth only as much as the way to verify it,
+    and that takes more room than a form allows.
+    */
     storageEyebrow: "What the inspector keeps, and how to check",
     mdDirectiveNote:
       "The nginx directive itself is quoted in full on the page: {url}",
@@ -168,23 +168,23 @@ export const internals = {
       "Then look at where it goes. In the Network tab, run a call and open the request to /gitlab: the Authorization header is on that request and on no other. The only other place the token could appear is the sign-in exchange with gitlab.com, and only if you used that button — so there are exactly two destinations, and never a third. The browser itself enforces the boundary, because the inspector's Content-Security-Policy names those two and no others — it is the one page that does not load the site's analytics. Everything in this paragraph is visible in that panel, without taking anyone's word for it.",
     ],
     /**
-     * The transport section. It exists because the figure's legend labels
-     * each hop, and a label like `https` is a claim: this is where that
-     * claim is stated in full, INCLUDING the two points where TLS terminates
-     * by design. Saying "encrypted end to end" and stopping there would be
-     * the comfortable version and also the false one — a CDN and a reverse
-     * proxy both decrypt by definition, and this page's whole job is to say
-     * what actually happens. Every sentence here was checked against the
-     * running config, not assumed: the loopback upstreams and the
-     * http→https redirect in the vhost, TLSv1.3 on every origin hit in the
-     * access log, the WireGuard sidecars and their capability set in the
-     * compose file, and the absence of `$http_authorization` (and of the
-     * affinity hash) from every `log_format` on the box.
-     *
-     * KEEP-IN-SYNC (nginx → instance transport): see `diagramLegendLocal`.
-     * The "nothing leaves this machine" sentence in `wireBody[0]` describes
-     * plain HTTP on loopback and changes the day that hop gets TLS.
-     */
+    The transport section. It exists because the figure's legend labels
+    each hop, and a label like `https` is a claim: this is where that
+    claim is stated in full, INCLUDING the two points where TLS terminates
+    by design. Saying "encrypted end to end" and stopping there would be
+    the comfortable version and also the false one — a CDN and a reverse
+    proxy both decrypt by definition, and this page's whole job is to say
+    what actually happens. Every sentence here was checked against the
+    running config, not assumed: the loopback upstreams and the
+    http→https redirect in the vhost, TLSv1.3 on every origin hit in the
+    access log, the WireGuard sidecars and their capability set in the
+    compose file, and the absence of `$http_authorization` (and of the
+    affinity hash) from every `log_format` on the box.
+    
+    KEEP-IN-SYNC (nginx → instance transport): see `diagramLegendLocal`.
+    The "nothing leaves this machine" sentence in `wireBody[0]` describes
+    plain HTTP on loopback and changes the day that hop gets TLS.
+    */
     wireEyebrow: "On the wire: what is encrypted, and where it is not",
     wireBody: [
       "Every hop that crosses a network is encrypted. Your client reaches Cloudflare over HTTPS; Cloudflare reaches this server over HTTPS too — plain HTTP gets a redirect and the domain is on the HSTS preload list; and the call that finally leaves for its destination is HTTPS as well, negotiated by the instance itself and only forwarded, still sealed, through the WireGuard tunnel that gives it its exit. Between nginx and the instances nothing leaves this machine, though it is worth being exact about what that means: nginx dials 127.0.0.1 and the kernel hands the connection straight to the container, with no user-space proxy in between. That segment is not loopback, so the honest claim is not that there is no network but that nobody is on it — the six containers on that private bridge are the six WireGuard sidecars, one per instance; each instance lives inside its sidecar's network namespace with every Linux capability dropped and a read-only filesystem, and only the sidecar holds the one capability a tunnel needs.",
@@ -194,31 +194,31 @@ export const internals = {
 
     egressEyebrow: "Egress: which exit a request leaves from",
     /**
-     * Three nodes, named by what they are rather than by where: two are
-     * IONOS VPS (one in the United Kingdom, one in Spain) and the third is a
-     * home connection elsewhere in Spain with a dynamic address. The town is
-     * deliberately not named. "Never through the address of the network this
-     * server sits on" replaces the old "never through the home network's
-     * own address", which stopped being unambiguous the day one of the exits
-     * became a home connection too.
-     */
+    Three nodes, named by what they are rather than by where: two are
+    IONOS VPS (one in the United Kingdom, one in Spain) and the third is a
+    home connection elsewhere in Spain with a dynamic address. The town is
+    deliberately not named. "Never through the address of the network this
+    server sits on" replaces the old "never through the home network's
+    own address", which stopped being unambiguous the day one of the exits
+    became a home connection too.
+    */
     egressBody: [
       "Every outbound call, from any instance, leaves through a WireGuard tunnel to one of three exit nodes — a VPS run by IONOS in the United Kingdom, another in Spain, and a home connection elsewhere in Spain whose dynamic address is kept current by DDNS — never through the address of the network this server sits on.",
       "The assignment is fixed per instance and identical for both servers: each has one instance on each of the three exit nodes, so two of its three instances leave through Spain and one through the United Kingdom. Whichever it is, what the destination sees is that exit's address, never this network's.",
     ],
 
     /**
-     * What happens when any of the above stops working. One section, after
-     * "Egress" and before "A personal service", rather than a paragraph
-     * inside "Three instances" and another inside "Egress": both failures
-     * end in the same consequence for the client (the ring hands your arc to
-     * the next point), and that is worth saying once, in one place. Every
-     * number was read from the scripts and the nginx config that implement
-     * it — proxy_mcp.conf's retry policy, the upstreams' max_fails, the
-     * sidecar's healthcheck, egress-health.sh's thresholds, mcp_roll.sh's
-     * drain timeout — and the egress ladder was exercised end to end on the
-     * live system the day it shipped. No ports, as the spec requires.
-     */
+    What happens when any of the above stops working. One section, after
+    "Egress" and before "A personal service", rather than a paragraph
+    inside "Three instances" and another inside "Egress": both failures
+    end in the same consequence for the client (the ring hands your arc to
+    the next point), and that is worth saying once, in one place. Every
+    number was read from the scripts and the nginx config that implement
+    it — proxy_mcp.conf's retry policy, the upstreams' max_fails, the
+    sidecar's healthcheck, egress-health.sh's thresholds, mcp_roll.sh's
+    drain timeout — and the egress ladder was exercised end to end on the
+    live system the day it shipped. No ports, as the spec requires.
+    */
     failuresEyebrow: "When something fails",
     failuresBody: [
       "An instance can crash or hang. An update takes one out on purpose, but that is not a failure nginx ever sees: the instance is drained first, as the next paragraph describes. A request whose connection to a crashed instance never opened is retried on another one — up to three attempts in all, and transparently: the client sees one answer, not a failure. A request that had already been delivered is not retried, and that is deliberate: a tool call can have side effects — a write to GitLab, say — and repeating one blindly is worse than reporting that it failed. A hung instance is that case: it accepts the call and never answers, so the call times out rather than being replayed. Three failures in a row, refused or timed out, set the instance aside for ten seconds; after that it is tried again, and a success keeps it in.",
@@ -227,16 +227,16 @@ export const internals = {
       "What that means for you follows from the affinity section. Your key on the ring does not change when an instance is out: only the arc that instance owned is handed on, to the next point on the ring, so you land on one of the other two — the same one for as long as the outage lasts, not a different one per request — and everyone else stays where they were. Being handed on may change the country your calls appear to come from, since the substitute exits through its own; that comes back with your instance. Being moved is the reverse: after the couple of minutes the move itself takes, you are back on your instance, and its exit is that of its new node for as long as it is away from home. An instance that was only taken out of rotation still holds whatever it had for you when it returns; one that was recreated — for a move or an update — starts empty: for gitlab that is the one verification the affinity section already prices in, for libgen a cold read cache, which refills on use.",
     ],
     /**
-     * The two ladders drawn inside "When something fails" — `FailureLadder.astro`
-     * on the page, `FailureLadder.md.ts` in the twin — each placed right after
-     * the paragraph it condenses. `at` is the moment a rung applies, kept to a
-     * word or two because it is a column; `state` is the word the reader
-     * scans for; `note` is one line of how. Same numbers as the prose, from
-     * the same scripts and config (see `failuresEyebrow`'s comment): change
-     * one, change both. The exit ladder forks at rung 4: "Back" is what
-     * happens if the exit recovers, "Moved" what happens if it does not, and
-     * the note on each says so.
-     */
+    The two ladders drawn inside "When something fails" — `FailureLadder.astro`
+    on the page, `FailureLadder.md.ts` in the twin — each placed right after
+    the paragraph it condenses. `at` is the moment a rung applies, kept to a
+    word or two because it is a column; `state` is the word the reader
+    scans for; `note` is one line of how. Same numbers as the prose, from
+    the same scripts and config (see `failuresEyebrow`'s comment): change
+    one, change both. The exit ladder forks at rung 4: "Back" is what
+    happens if the exit recovers, "Moved" what happens if it does not, and
+    the note on each says so.
+    */
     failureLadderInstance: {
       title: "An instance fails",
       steps: [
@@ -268,13 +268,13 @@ export const internals = {
       ],
     },
     /**
-     * `at` reads two ways, on purpose: rungs 2 and 3 count from the cut
-     * ("about", because a reading takes up to a minute to come round and the
-     * watcher another), and a leading `+` counts from the rung before — the
-     * three minutes and the twenty both start when the instance was taken
-     * out, and rung 6's twenty when the sensor came back. Words, not `≈` or
-     * an en dash: "2–3 min" is read aloud as "2 3 min".
-     */
+    `at` reads two ways, on purpose: rungs 2 and 3 count from the cut
+    ("about", because a reading takes up to a minute to come round and the
+    watcher another), and a leading `+` counts from the rung before — the
+    three minutes and the twenty both start when the instance was taken
+    out, and rung 6's twenty when the sensor came back. Words, not `≈` or
+    an en dash: "2–3 min" is read aloud as "2 3 min".
+    */
     failureLadderEgress: {
       title: "An exit fails",
       steps: [
@@ -364,10 +364,10 @@ export const internals = {
     diagramStageEgress: "salidas",
     diagramStageDestination: "destino",
     /** Ver `en.diagramBubble1..6`: los seis globos, texto literal de la
-     * especificación aprobada (`.superpowers/sdd/internals-diagram-spec.md`),
-     * más el globo 6 (la petición saliendo hacia su destino); el 5 dice «su
-     * salida fija» y no «su país fijo» porque dos de las tres salidas
-     * comparten país. */
+    especificación aprobada (`.superpowers/sdd/internals-diagram-spec.md`),
+    más el globo 6 (la petición saliendo hacia su destino); el 5 dice «su
+    salida fija» y no «su país fijo» porque dos de las tres salidas
+    comparten país. */
     diagramBubble1: "Tu cliente abre la petición, con un token Bearer o sin él",
     diagramBubble2: "Cloudflare la pasa al origen",
     diagramBubble3: "Aquí se calcula la clave: tu IP, o el hash del token",

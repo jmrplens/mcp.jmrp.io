@@ -1,19 +1,19 @@
 /**
- * Reading the tool catalog `tools/list` returns, and each tool's
- * `inputSchema`.
- *
- * It lives apart from the component for two reasons. The first is that it can
- * be tested with `node --test`, no browser and no network. The second is that
- * what is here is the difference between guessing the arguments and knowing
- * them: the servers validate strictly (one extra property aborts the call with
- * `unexpected additional properties`), so the skeleton `skeletonFor` produces
- * is the only thing that stops a visitor's first attempt from always failing.
- *
- * The JSON Schema is NOT validated: only the part that can be rendered is read
- * (`properties`, `required`, `type`, `description`, `enum`, `default`). A
- * schema with `oneOf`, `$ref` or composition is still shown for whatever it
- * has of those keys, and the visitor fills the rest in by hand.
- */
+Reading the tool catalog `tools/list` returns, and each tool's
+`inputSchema`.
+
+It lives apart from the component for two reasons. The first is that it can
+be tested with `node --test`, no browser and no network. The second is that
+what is here is the difference between guessing the arguments and knowing
+them: the servers validate strictly (one extra property aborts the call with
+`unexpected additional properties`), so the skeleton `skeletonFor` produces
+is the only thing that stops a visitor's first attempt from always failing.
+
+The JSON Schema is NOT validated: only the part that can be rendered is read
+(`properties`, `required`, `type`, `description`, `enum`, `default`). A
+schema with `oneOf`, `$ref` or composition is still shown for whatever it
+has of those keys, and the visitor fills the rest in by hand.
+*/
 
 /** The slice of JSON Schema this module knows how to read. */
 export type JsonSchema = {
@@ -30,9 +30,9 @@ export type JsonSchema = {
   anyOf?: JsonSchema[];
   oneOf?: JsonSchema[];
   /**
-   * JSON Schema's own `examples`: on an `inputSchema`, whole argument objects
-   * the server offers as valid calls. libgen 2.0.1 declares one per tool.
-   */
+  JSON Schema's own `examples`: on an `inputSchema`, whole argument objects
+  the server offers as valid calls. libgen 2.0.1 declares one per tool.
+  */
   examples?: unknown[];
 };
 
@@ -54,20 +54,20 @@ export type SchemaField = {
 };
 
 /**
- * The schema's alternative requirement groups, when it declares any.
- *
- * libgen 1.7.1 (at this site's audit's request) encodes "at least one of
- * md5/isbn/doi" as an `anyOf` of `{required: [...]}` branches, and
- * get_details' "exactly one" as a `oneOf`. This reader extracts ONLY that
- * shape: branches whose `required` is a non-empty list of strings. Any other
- * composition returns undefined and the form says nothing — half a truth about
- * a schema is worse than showing it as it is (the module's rule: nothing is
- * validated, what is readable is rendered).
- *
- * @param schema The tool's `inputSchema`.
- * @returns The branches with their kind, or undefined when there are no
- *   readable groups.
- */
+The schema's alternative requirement groups, when it declares any.
+
+libgen 1.7.1 (at this site's audit's request) encodes "at least one of
+md5/isbn/doi" as an `anyOf` of `{required: [...]}` branches, and
+get_details' "exactly one" as a `oneOf`. This reader extracts ONLY that
+shape: branches whose `required` is a non-empty list of strings. Any other
+composition returns undefined and the form says nothing — half a truth about
+a schema is worse than showing it as it is (the module's rule: nothing is
+validated, what is readable is rendered).
+
+@param schema The tool's `inputSchema`.
+@returns The branches with their kind, or undefined when there are no
+  readable groups.
+*/
 export function requirementGroups(
   schema: JsonSchema | undefined,
 ): { kind: "anyOf" | "oneOf"; groups: string[][] } | undefined {
@@ -98,12 +98,12 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /**
- * The `inputSchema` of a `tools/list` entry.
- *
- * `input_schema` is accepted too: it is the spec's snake_case name and some
- * servers emit it that way. Accepting both costs one line; not accepting it
- * leaves the arguments table empty without saying why.
- */
+The `inputSchema` of a `tools/list` entry.
+
+`input_schema` is accepted too: it is the spec's snake_case name and some
+servers emit it that way. Accepting both costs one line; not accepting it
+leaves the arguments table empty without saying why.
+*/
 function inputSchemaOf(entry: Record<string, unknown>): JsonSchema | undefined {
   const raw = isRecord(entry.inputSchema)
     ? entry.inputSchema
@@ -112,15 +112,15 @@ function inputSchemaOf(entry: Record<string, unknown>): JsonSchema | undefined {
 }
 
 /**
- * Pulls the tool list out of a `tools/list` JSON-RPC body.
- *
- * Returns `[]` for any unexpected shape rather than throwing: this is called
- * on whatever an arbitrary server answers, and one odd response must not take
- * the whole island down.
- *
- * @param body The parsed JSON-RPC body.
- * @returns The named tools, in the order the server gave them.
- */
+Pulls the tool list out of a `tools/list` JSON-RPC body.
+
+Returns `[]` for any unexpected shape rather than throwing: this is called
+on whatever an arbitrary server answers, and one odd response must not take
+the whole island down.
+
+@param body The parsed JSON-RPC body.
+@returns The named tools, in the order the server gave them.
+*/
 export function toolsFrom(body: unknown): McpTool[] {
   if (!isRecord(body)) return [];
   const result = body.result;
@@ -146,14 +146,14 @@ export function toolsFrom(body: unknown): McpTool[] {
 
 /** A property type's readable name, arrays and enums included. */
 /**
- * The declared type, with `"null"` discarded.
- *
- * `type` can arrive as an array — `["null","array"]` marks an optional — and
- * rendering it as-is gave "nullarray", which is nothing's type.
- *
- * @param type The schema's `type`.
- * @returns The real type, or `undefined` when undeclared.
- */
+The declared type, with `"null"` discarded.
+
+`type` can arrive as an array — `["null","array"]` marks an optional — and
+rendering it as-is gave "nullarray", which is nothing's type.
+
+@param type The schema's `type`.
+@returns The real type, or `undefined` when undeclared.
+*/
 function baseType(type: string | string[] | undefined): string | undefined {
   return Array.isArray(type) ? type.find((x) => x !== "null") : type;
 }
@@ -171,15 +171,15 @@ function typeLabel(schema: JsonSchema): string {
 }
 
 /**
- * Flattens `inputSchema.properties` into a table of properties.
- *
- * The required ones come first: they are what the visitor has to fill in no
- * matter what, and in schemas with fifteen optional properties they were
- * buried.
- *
- * @param schema A tool's `inputSchema`.
- * @returns The properties, required first and otherwise in declaration order.
- */
+Flattens `inputSchema.properties` into a table of properties.
+
+The required ones come first: they are what the visitor has to fill in no
+matter what, and in schemas with fifteen optional properties they were
+buried.
+
+@param schema A tool's `inputSchema`.
+@returns The properties, required first and otherwise in declaration order.
+*/
 export function schemaFields(schema: JsonSchema | undefined): SchemaField[] {
   if (!schema?.properties) return [];
   const required = new Set(schema.required);
@@ -220,17 +220,17 @@ function placeholderFor(schema: JsonSchema): unknown {
 }
 
 /**
- * A tool's argument skeleton: JSON with ONLY the required properties.
- *
- * Only the required ones, and that is deliberate: sending every optional with
- * its default changes what the call means (a `page: 0` the visitor never asked
- * for), and some servers reject empty values they would not have rejected had
- * the property been absent. The optionals are shown in the table, not sent.
- *
- * @param schema The chosen tool's `inputSchema`.
- * @returns Indented JSON, ready for the textarea. `{}` when nothing is
- *   required.
- */
+A tool's argument skeleton: JSON with ONLY the required properties.
+
+Only the required ones, and that is deliberate: sending every optional with
+its default changes what the call means (a `page: 0` the visitor never asked
+for), and some servers reject empty values they would not have rejected had
+the property been absent. The optionals are shown in the table, not sent.
+
+@param schema The chosen tool's `inputSchema`.
+@returns Indented JSON, ready for the textarea. `{}` when nothing is
+  required.
+*/
 export function skeletonFor(schema: JsonSchema | undefined): string {
   const required = schema?.required ?? [];
   const properties = schema?.properties ?? {};
@@ -266,15 +266,15 @@ export type FormField = SchemaField & {
 };
 
 /**
- * Picks a property's control.
- *
- * `enum` beats the type: if the server enumerates the valid values, a dropdown
- * prevents the mistake before it is made. Everything else follows `type`, and
- * whatever is not recognized falls back to JSON, which always works.
- *
- * @param schema The property's schema.
- * @returns The control to ask for it with.
- */
+Picks a property's control.
+
+`enum` beats the type: if the server enumerates the valid values, a dropdown
+prevents the mistake before it is made. Everything else follows `type`, and
+whatever is not recognized falls back to JSON, which always works.
+
+@param schema The property's schema.
+@returns The control to ask for it with.
+*/
 function controlFor(schema: JsonSchema): FieldControl {
   if (Array.isArray(schema.enum) && schema.enum.length > 0) return "select";
   switch (baseType(schema.type)) {
@@ -311,23 +311,23 @@ function controlFor(schema: JsonSchema): FieldControl {
 }
 
 /**
- * A field's initial value, as text.
- *
- * @param value The `default` the schema declares.
- * @returns The value as-is when it is already text, its JSON when not, or
- *   empty.
- */
+A field's initial value, as text.
+
+@param value The `default` the schema declares.
+@returns The value as-is when it is already text, its JSON when not, or
+  empty.
+*/
 function initialValue(value: unknown): string {
   if (value === undefined) return "";
   return typeof value === "string" ? value : JSON.stringify(value);
 }
 
 /**
- * Describes a tool's or a prompt's form.
- *
- * @param schema The tool's `inputSchema`.
- * @returns One field per property, required ones first.
- */
+Describes a tool's or a prompt's form.
+
+@param schema The tool's `inputSchema`.
+@returns One field per property, required ones first.
+*/
 export function formFields(schema: JsonSchema | undefined): FormField[] {
   if (!schema?.properties) return [];
   return schemaFields(schema).map((field) => {
@@ -352,24 +352,24 @@ export interface ArgErrors {
 }
 
 /**
- * Turns what was typed into the call's arguments.
- *
- * Empty strings are OMITTED rather than sent: the servers validate strictly and
- * an empty optional is rejected just like a malformed one. It is the difference
- * between "I am not filling this in" and "I am filling it in with nothing".
- *
- * The error texts are passed in rather than written here. They used to be
- * hardcoded in one language while the panel appends them to a localized
- * prefix, so a reader in the other language was shown a message that was
- * half translated. This module has no locale of its own, so the caller
- * supplies both.
- *
- * @param fields The form's fields.
- * @param values What was typed, by property name.
- * @param errors The messages to throw, in the page's language.
- * @returns The arguments, ready for `tools/call`.
- * @throws When a JSON or number field cannot be converted.
- */
+Turns what was typed into the call's arguments.
+
+Empty strings are OMITTED rather than sent: the servers validate strictly and
+an empty optional is rejected just like a malformed one. It is the difference
+between "I am not filling this in" and "I am filling it in with nothing".
+
+The error texts are passed in rather than written here. They used to be
+hardcoded in one language while the panel appends them to a localized
+prefix, so a reader in the other language was shown a message that was
+half translated. This module has no locale of its own, so the caller
+supplies both.
+
+@param fields The form's fields.
+@param values What was typed, by property name.
+@param errors The messages to throw, in the page's language.
+@returns The arguments, ready for `tools/call`.
+@throws When a JSON or number field cannot be converted.
+*/
 export function valuesToArgs(
   fields: FormField[],
   values: Record<string, string>,
@@ -427,15 +427,15 @@ export function valuesToArgs(
 }
 
 /**
- * The argument objects a tool's `inputSchema` offers as examples.
- *
- * Only plain, non-empty objects are kept: an `inputSchema` describes an
- * object, so anything else in `examples` cannot be a call, and an empty one
- * would fill nothing.
- *
- * @param schema The tool's `inputSchema`.
- * @returns The usable examples, in the order the server gave them.
- */
+The argument objects a tool's `inputSchema` offers as examples.
+
+Only plain, non-empty objects are kept: an `inputSchema` describes an
+object, so anything else in `examples` cannot be a call, and an empty one
+would fill nothing.
+
+@param schema The tool's `inputSchema`.
+@returns The usable examples, in the order the server gave them.
+*/
 export function schemaExamples(
   schema: JsonSchema | undefined,
 ): Record<string, unknown>[] {
@@ -447,17 +447,17 @@ export function schemaExamples(
 }
 
 /**
- * Turns call arguments into what the form holds: the inverse of
- * `valuesToArgs`, so an example filled in and then run sends exactly the
- * example.
- *
- * Keys the form has no field for are dropped rather than smuggled into it:
- * the form can only send what it shows.
- *
- * @param fields The form's fields.
- * @param args The arguments, e.g. one of `schemaExamples`.
- * @returns The typed values, by property name.
- */
+Turns call arguments into what the form holds: the inverse of
+`valuesToArgs`, so an example filled in and then run sends exactly the
+example.
+
+Keys the form has no field for are dropped rather than smuggled into it:
+the form can only send what it shows.
+
+@param fields The form's fields.
+@param args The arguments, e.g. one of `schemaExamples`.
+@returns The typed values, by property name.
+*/
 export function argsToValues(
   fields: FormField[],
   args: Record<string, unknown>,

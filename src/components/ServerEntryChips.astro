@@ -1,15 +1,15 @@
 ---
 /**
- * Compact jump-index for a long family (gitlab's 37 prompts, 37 resource
- * templates) — chips in a wrapping row, not a 37-line vertical list, per
- * `servers-section-spec.md`'s TOC section, which asks for a compact index of
- * a family's anchors as chips in a grid rather than a vertical list.
- *
- * `entries` carries the SAME `{id, label}` pairs the family's own entry
- * articles are built from (see `ServerPage.astro`), so a chip's `href` can
- * never point at an id the page does not actually have — there is no second
- * slugging pass here that could drift from the first.
- */
+Compact jump-index for a long family (gitlab's 37 prompts, 37 resource
+templates) — chips in a wrapping row, not a 37-line vertical list, per
+`servers-section-spec.md`'s TOC section, which asks for a compact index of
+a family's anchors as chips in a grid rather than a vertical list.
+
+`entries` carries the SAME `{id, label}` pairs the family's own entry
+articles are built from (see `ServerPage.astro`), so a chip's `href` can
+never point at an id the page does not actually have — there is no second
+slugging pass here that could drift from the first.
+*/
 export interface ChipEntry {
   /** Anchor id, without the leading `#`. Must match the entry article's own `id`. */
   id: string;

@@ -6,17 +6,17 @@ import { actionCatalogs, GITLAB_CATALOG_NOTE } from "../data/surface";
 import { SITE_ORIGIN } from "../lib/seo";
 
 /**
- * Dynamic action catalogs with a committed snapshot, from the single registry
- * in `src/data/surface.ts`. The loader memoizes and never throws: a checkout
- * without a snapshot simply emits no `actionCatalog` key.
- */
+Dynamic action catalogs with a committed snapshot, from the single registry
+in `src/data/surface.ts`. The loader memoizes and never throws: a checkout
+without a snapshot simply emits no `actionCatalog` key.
+*/
 const catalogs = actionCatalogs();
 
 /**
- * The machine-readable index. It replaces the JSON nginx served at
- * `location = /` before the site existed: the clients that consumed it still
- * have a stable endpoint, now at `/servers.json`.
- */
+The machine-readable index. It replaces the JSON nginx served at
+`location = /` before the site existed: the clients that consumed it still
+have a stable endpoint, now at `/servers.json`.
+*/
 export const GET: APIRoute = () =>
   new Response(
     JSON.stringify(

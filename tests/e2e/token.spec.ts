@@ -16,9 +16,9 @@ import {
 const TOKEN = "glpat-test-secret";
 
 /**
- * A request the browser tried to send to an MCP, already captured. `headers`
- * arrives with lowercase names (that is how Playwright gives them).
- */
+A request the browser tried to send to an MCP, already captured. `headers`
+arrives with lowercase names (that is how Playwright gives them).
+*/
 type Sent = { url: string; headers: Record<string, string>; body: unknown };
 
 // The response is served from the test itself, so these tests do NOT need
@@ -41,10 +41,10 @@ const TOOL_OK = {
 const SSE_BODY = 'data: {"jsonrpc":"2.0","id":1,"result":{"tools":[]}}\n\n';
 
 /**
- * Intercepts the MCP endpoints and returns the array the requests are recorded
- * into. It is what makes it possible to check WHAT leaves the browser: headers
- * and body, which is exactly the wiring this task builds.
- */
+Intercepts the MCP endpoints and returns the array the requests are recorded
+into. It is what makes it possible to check WHAT leaves the browser: headers
+and body, which is exactly the wiring this task builds.
+*/
 async function stubMcp(page: Page): Promise<Sent[]> {
   const sent: Sent[] = [];
   await page.route(/mcp\.jmrp\.io\/(gitlab|libgen)$/, async (route) => {

@@ -3461,8 +3461,8 @@
     ],
     "name": "gitlab-mcp-server",
     "title": "GitLab MCP Server",
-    "version": "3.4.0",
-    "websiteUrl": "https://docs.jmrp.io/gitlab-mcp-server"
+    "version": "3.8.0",
+    "websiteUrl": "https://docs.jmrp.io/gitlab-mcp-server/"
   },
   "subscriptions": {
     "end_reason_meta_key": "io.github.jmrplens/watch-end",

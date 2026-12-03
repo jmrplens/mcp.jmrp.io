@@ -3,10 +3,10 @@ import { expect, test } from "@playwright/test";
 import { inspector, serverSelect, stubMcp } from "./helpers";
 
 /**
- * The form is what separates "trying an MCP" from "knowing its schema". The
- * inspector used to ask for the arguments as raw JSON: the interface an LLM
- * needs, not a person.
- */
+The form is what separates "trying an MCP" from "knowing its schema". The
+inspector used to ask for the arguments as raw JSON: the interface an LLM
+needs, not a person.
+*/
 
 // eslint-disable-next-line playwright/no-skipped-test
 test.skip(

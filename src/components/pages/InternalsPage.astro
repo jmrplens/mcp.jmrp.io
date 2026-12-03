@@ -1,89 +1,89 @@
 ---
 /**
- * Internals page — how a request is actually routed, end to end.
- *
- * Written because nothing on the site said any of this: not that there are
- * three instances per server, not that each one exits through a different
- * country, and not what changed on 2026-08-22 when the balancer switched
- * from round-robin to consistent-hash affinity. See `internals.ts` for the
- * full content; this component is layout only.
- *
- * Uses `internals` directly, NOT the merged `ui` object: `src/i18n/ui.ts`'s
- * header comment explains why `internals.ts` is kept out of that merge (its
- * `metaTitle`/`title`/`lede` would silently mask `common`'s keys of the same
- * name under a flat spread).
- *
- * REQUEST-PATH DIAGRAM — REPLACED, not tweaked, twice over. Attempt 1 drew a
- * shared trunk forking into a libgen branch and a gitlab branch, as if nginx
- * chose the destination server per request. It does not: a client points
- * its MCP client at mcp.jmrp.io/libgen OR at mcp.jmrp.io/gitlab, and that
- * choice — made on the client, before the request exists on the wire — is
- * what selects the server (two separate `location` blocks in the vhost,
- * each with its own `upstream`; see `docs/nginx-vhost-reference.conf`).
- * Drawing that as a fork taught content-based routing, which is exactly the
- * one thing that is not happening. Attempt 2 fixed that (one chain, played
- * twice in a loop to contrast the IP-keyed and token-keyed passes) but was
- * still, in the author's words, "an animation of dots travelling" rather
- * than an infographic, and did not read well on narrow screens.
- *
- * This build is neither: a compact horizontal strip (client → Cloudflare →
- * nginx → one of N nodes → egress → destination) with a set of six
- * numbered annotation bubbles below it, one at a time, each pointing at the
- * strip piece it describes (see the approved spec at
- * `.superpowers/sdd/internals-diagram-spec.md` for the exact bubble
- * sequence and the non-negotiables). The bubble area reserves a FIXED
- * height (the tallest bubble's) so the page never jumps as they cycle —
- * that fixed reservation is the whole point: it is what "an infographic",
- * not "an animation", means in CSS terms here.
- *
- * UPDATE 2026-08-23, after the author's live review of the first cut: the
- * strip itself now carries ONE highlight indicator (`.mcp-box-fill` /
- * `.mcp-box-border`, see the "Traveling highlight box" section of the
- * `style` block) that glides continuously along it, dwelling at whichever
- * stage the current bubble narrates and travelling to the next with an
- * accelerate/cruise/decelerate profile. It stays on screen for the whole
- * pass and only leaves at the wrap: at the end of stage 6 it fades out in
- * place, jumps back to stage 1 while invisible, and fades in there — which
- * is what the author asked for after watching it crawl backwards across the
- * whole diagram to restart: fade out at the end, and be back at the start,
- * still invisible, before fading in. That return crawl was the
- * one movement in the loop that narrated nothing: no bubble accompanies it,
- * and a request never travels from its destination back to the client.
- * The first cut instead highlighted each stage with its own opacity-only
- * `::after` overlay, which the author read as choppy: the
- * highlight popped in at one stage and popped out at the next instead of
- * being seen to move. This is NOT a reversion to the "dots travelling"
- * design rejected in Attempt 2 above — there is still exactly one
- * indicator, not a race of particles, and the bubbles below (not the
- * indicator) still carry the reading order. Both new elements share the
- * exact same `box-travel` animation and the bubbles' `phase-N` keyframes
- * share its timeline, so the indicator always arrives exactly when its
- * bubble's text appears.
- *
- * UPDATE 2026-08-23 (destination hop): the strip always had six stages
- * (client → Cloudflare → nginx → nodes → egress → destination — see "The
- * strip" section of the `style` block), but only the first five had a
- * bubble/timeline step/box dwell, so the traveling box jumped straight from
- * "egress" back to "client" and the caption never mentioned that egress
- * hands off to an actual destination. The author asked for a sixth point —
- * the exit — saying the request leaves towards the destination the MCP was
- * pointed at, so the box passes through the last stage too. Bubble 6 /
- * `diagramTimelineStep6` narrate that hand-off (a Library Genesis mirror
- * for libgen, or the GitLab instance the client pointed gitlab at — the
- * same wording `pathBody` already used), `box-travel` gained a sixth dwell
- * plus a fifth short forward hop (egress → destination), and the closing
- * RETURN hop now runs destination → client instead of egress → client. The
- * three-segment ease-in/linear/ease-out shape of every hop, and the "box
- * never disappears" invariant, are unchanged — see "Bubble cycle" and
- * "box-travel" below for the new timing table.
- *
- * The bubbles describe the mechanism in general terms (with a token, or
- * without one) rather than singling out libgen vs gitlab or which specific
- * node a given request lands on — see `topology.ts`'s header comment for
- * why the node pool this diagram draws is `topology.libgen` alone, and the
- * numbered prose timeline right below the figure for the full detail, in
- * real HTML, that the bubbles deliberately keep short.
- */
+Internals page — how a request is actually routed, end to end.
+
+Written because nothing on the site said any of this: not that there are
+three instances per server, not that each one exits through a different
+country, and not what changed on 2026-08-22 when the balancer switched
+from round-robin to consistent-hash affinity. See `internals.ts` for the
+full content; this component is layout only.
+
+Uses `internals` directly, NOT the merged `ui` object: `src/i18n/ui.ts`'s
+header comment explains why `internals.ts` is kept out of that merge (its
+`metaTitle`/`title`/`lede` would silently mask `common`'s keys of the same
+name under a flat spread).
+
+REQUEST-PATH DIAGRAM — REPLACED, not tweaked, twice over. Attempt 1 drew a
+shared trunk forking into a libgen branch and a gitlab branch, as if nginx
+chose the destination server per request. It does not: a client points
+its MCP client at mcp.jmrp.io/libgen OR at mcp.jmrp.io/gitlab, and that
+choice — made on the client, before the request exists on the wire — is
+what selects the server (two separate `location` blocks in the vhost,
+each with its own `upstream`; see `docs/nginx-vhost-reference.conf`).
+Drawing that as a fork taught content-based routing, which is exactly the
+one thing that is not happening. Attempt 2 fixed that (one chain, played
+twice in a loop to contrast the IP-keyed and token-keyed passes) but was
+still, in the author's words, "an animation of dots travelling" rather
+than an infographic, and did not read well on narrow screens.
+
+This build is neither: a compact horizontal strip (client → Cloudflare →
+nginx → one of N nodes → egress → destination) with a set of six
+numbered annotation bubbles below it, one at a time, each pointing at the
+strip piece it describes (see the approved spec at
+`.superpowers/sdd/internals-diagram-spec.md` for the exact bubble
+sequence and the non-negotiables). The bubble area reserves a FIXED
+height (the tallest bubble's) so the page never jumps as they cycle —
+that fixed reservation is the whole point: it is what "an infographic",
+not "an animation", means in CSS terms here.
+
+UPDATE 2026-08-23, after the author's live review of the first cut: the
+strip itself now carries ONE highlight indicator (`.mcp-box-fill` /
+`.mcp-box-border`, see the "Traveling highlight box" section of the
+`style` block) that glides continuously along it, dwelling at whichever
+stage the current bubble narrates and travelling to the next with an
+accelerate/cruise/decelerate profile. It stays on screen for the whole
+pass and only leaves at the wrap: at the end of stage 6 it fades out in
+place, jumps back to stage 1 while invisible, and fades in there — which
+is what the author asked for after watching it crawl backwards across the
+whole diagram to restart: fade out at the end, and be back at the start,
+still invisible, before fading in. That return crawl was the
+one movement in the loop that narrated nothing: no bubble accompanies it,
+and a request never travels from its destination back to the client.
+The first cut instead highlighted each stage with its own opacity-only
+`::after` overlay, which the author read as choppy: the
+highlight popped in at one stage and popped out at the next instead of
+being seen to move. This is NOT a reversion to the "dots travelling"
+design rejected in Attempt 2 above — there is still exactly one
+indicator, not a race of particles, and the bubbles below (not the
+indicator) still carry the reading order. Both new elements share the
+exact same `box-travel` animation and the bubbles' `phase-N` keyframes
+share its timeline, so the indicator always arrives exactly when its
+bubble's text appears.
+
+UPDATE 2026-08-23 (destination hop): the strip always had six stages
+(client → Cloudflare → nginx → nodes → egress → destination — see "The
+strip" section of the `style` block), but only the first five had a
+bubble/timeline step/box dwell, so the traveling box jumped straight from
+"egress" back to "client" and the caption never mentioned that egress
+hands off to an actual destination. The author asked for a sixth point —
+the exit — saying the request leaves towards the destination the MCP was
+pointed at, so the box passes through the last stage too. Bubble 6 /
+`diagramTimelineStep6` narrate that hand-off (a Library Genesis mirror
+for libgen, or the GitLab instance the client pointed gitlab at — the
+same wording `pathBody` already used), `box-travel` gained a sixth dwell
+plus a fifth short forward hop (egress → destination), and the closing
+RETURN hop now runs destination → client instead of egress → client. The
+three-segment ease-in/linear/ease-out shape of every hop, and the "box
+never disappears" invariant, are unchanged — see "Bubble cycle" and
+"box-travel" below for the new timing table.
+
+The bubbles describe the mechanism in general terms (with a token, or
+without one) rather than singling out libgen vs gitlab or which specific
+node a given request lands on — see `topology.ts`'s header comment for
+why the node pool this diagram draws is `topology.libgen` alone, and the
+numbered prose timeline right below the figure for the full detail, in
+real HTML, that the bubbles deliberately keep short.
+*/
 import type { McpInstance } from "../../data/topology";
 import { topology } from "../../data/topology";
 import { ui } from "../../i18n/ui";
@@ -236,15 +236,15 @@ const egressY = (i: number): number =>
   MID_Y + (i - (exits.length - 1) / 2) * EGRESS_GAP;
 
 /**
- * One connector, as a cubic with horizontal tangents at both ends — the
- * shape a git graph uses to fork a branch off a trunk. A hop that does not
- * change row stays a straight line: a curve there would only add motion the
- * data does not have.
- *
- * @param x1 Start x (0–100). @param y1 Start y (px in the track).
- * @param x2 End x. @param y2 End y.
- * @returns The `d` attribute.
- */
+One connector, as a cubic with horizontal tangents at both ends — the
+shape a git graph uses to fork a branch off a trunk. A hop that does not
+change row stays a straight line: a curve there would only add motion the
+data does not have.
+
+@param x1 Start x (0–100). @param y1 Start y (px in the track).
+@param x2 End x. @param y2 End y.
+@returns The `d` attribute.
+*/
 function wire(x1: number, y1: number, x2: number, y2: number): string {
   if (y1 === y2) return `M ${x1},${y1} L ${x2},${y2}`;
   const dx = x2 - x1;

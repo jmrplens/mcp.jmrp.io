@@ -1,35 +1,35 @@
 /**
- * License page strings: what on this site may be reused and on what terms —
- * the text, the site's own images, the site's code, the two servers, the
- * files written for programs, what the servers return (not the author's to
- * license), other people's names and logos, and where to ask for anything
- * else.
- *
- * Modelled on jmrp.io's /license/ page (its `license.mdx`), which this host
- * had nothing equivalent to: the only trace of a license on the site was the
- * MIT URL on the two servers' JSON-LD nodes. The portrait section from
- * jmrp.io is deliberately absent — this site renders no portrait.
- *
- * The `Images` section is what the equivalent of jmrp.io's cover-image grant
- * looks like here. It is not decoration: every page's JSON-LD points its
- * `primaryImageOfPage` at that language's social card and states the card's
- * terms there, and a `license` in structured data that no page grants in
- * prose would be an assertion with nothing behind it. Search Console reports
- * `license` and `acquireLicensePage` as missing until both exist.
- *
- * Every claim was checked on 2026-09-01: the site repository and both server
- * repositories are MIT (GitHub API, the LICENSE files, and the
- * `org.opencontainers.image.licenses` label on the images this host runs);
- * text-and-data mining is already declared not reserved by
- * `/.well-known/tdmrep.json` and robots.txt's `Content-Signal`; the server
- * cards are snapshots of what each binary publishes, not the site author's
- * prose. The CC BY 4.0 grant over the text is the one decision this page
- * makes rather than reports, and `LICENSE-CONTENT.md` in the repository root
- * carves it out of the MIT grant so the two cannot contradict each other.
- *
- * Bodies are printed as plain text, so every link lives in its own key
- * (`*Link`/`*Href`), the same split `policies.credentialNotice` uses.
- */
+License page strings: what on this site may be reused and on what terms —
+the text, the site's own images, the site's code, the two servers, the
+files written for programs, what the servers return (not the author's to
+license), other people's names and logos, and where to ask for anything
+else.
+
+Modelled on jmrp.io's /license/ page (its `license.mdx`), which this host
+had nothing equivalent to: the only trace of a license on the site was the
+MIT URL on the two servers' JSON-LD nodes. The portrait section from
+jmrp.io is deliberately absent — this site renders no portrait.
+
+The `Images` section is what the equivalent of jmrp.io's cover-image grant
+looks like here. It is not decoration: every page's JSON-LD points its
+`primaryImageOfPage` at that language's social card and states the card's
+terms there, and a `license` in structured data that no page grants in
+prose would be an assertion with nothing behind it. Search Console reports
+`license` and `acquireLicensePage` as missing until both exist.
+
+Every claim was checked on 2026-09-01: the site repository and both server
+repositories are MIT (GitHub API, the LICENSE files, and the
+`org.opencontainers.image.licenses` label on the images this host runs);
+text-and-data mining is already declared not reserved by
+`/.well-known/tdmrep.json` and robots.txt's `Content-Signal`; the server
+cards are snapshots of what each binary publishes, not the site author's
+prose. The CC BY 4.0 grant over the text is the one decision this page
+makes rather than reports, and `LICENSE-CONTENT.md` in the repository root
+carves it out of the MIT grant so the two cannot contradict each other.
+
+Bodies are printed as plain text, so every link lives in its own key
+(`*Link`/`*Href`), the same split `policies.credentialNotice` uses.
+*/
 export const license = {
   en: {
     licenseMetaTitle: "License — what you may reuse and how · mcp.jmrp.io",

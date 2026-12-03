@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /**
- * Deploys the artifacts the build generated to nginx.
- *
- * THE _mcp SUFFIX IS MANDATORY: jmrp.io deploys its own snippets into the same
- * directory (/etc/nginx/snippets). A repeated name leaves the other site with
- * the wrong CSP, and the failure is silent: nginx reloads perfectly happily.
- *
- * If `nginx -t` fails after copying, each file's previous content is restored
- * and the script exits with an error WITHOUT reloading: keeping the old
- * configuration beats leaving nginx unable to reload at all.
- */
+Deploys the artifacts the build generated to nginx.
+
+THE _mcp SUFFIX IS MANDATORY: jmrp.io deploys its own snippets into the same
+directory (/etc/nginx/snippets). A repeated name leaves the other site with
+the wrong CSP, and the failure is silent: nginx reloads perfectly happily.
+
+If `nginx -t` fails after copying, each file's previous content is restored
+and the script exits with an error WITHOUT reloading: keeping the old
+configuration beats leaving nginx unable to reload at all.
+*/
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -36,40 +36,40 @@ try {
 const DIST = path.resolve("dist");
 
 /**
- * Where the generated `security_headers*.conf` are copied.
- *
- * Gated on the variable, like every other publish action in this script
- * (Cloudflare, IndexNow, Bing): unset means "do not touch Nginx". Without the
- * gate this step was the one thing here that assumed it always ran on the
- * production host, so `pnpm build` in CI died on EACCES writing to
- * /etc/nginx/snippets — CI has no Nginx and no business having one.
- *
- * The value lives in the repo's gitignored `.env` on the server. jmrp.io hit
- * the failure mode this ordering avoids: there the variable was read BEFORE
- * `.env` was merged, so for seven weeks every deploy logged "skipping Nginx"
- * and silently stopped publishing the headers. Hence the loud warning below
- * rather than a quiet skip.
- */
+Where the generated `security_headers*.conf` are copied.
+
+Gated on the variable, like every other publish action in this script
+(Cloudflare, IndexNow, Bing): unset means "do not touch Nginx". Without the
+gate this step was the one thing here that assumed it always ran on the
+production host, so `pnpm build` in CI died on EACCES writing to
+/etc/nginx/snippets — CI has no Nginx and no business having one.
+
+The value lives in the repo's gitignored `.env` on the server. jmrp.io hit
+the failure mode this ordering avoids: there the variable was read BEFORE
+`.env` was merged, so for seven weeks every deploy logged "skipping Nginx"
+and silently stopped publishing the headers. Hence the loud warning below
+rather than a quiet skip.
+*/
 const SNIPPETS = process.env.POSTBUILD_NGINX_SNIPPETS_PATH;
 
 /**
- * Binaries by ABSOLUTE path, not through PATH.
- *
- * This script writes into /etc/nginx and reloads the service: if PATH included
- * a directory writable by another user, `execFileSync("nginx", …)` would run
- * whatever was there with those privileges.
- */
+Binaries by ABSOLUTE path, not through PATH.
+
+This script writes into /etc/nginx and reloads the service: if PATH included
+a directory writable by another user, `execFileSync("nginx", …)` would run
+whatever was there with those privileges.
+*/
 const NGINX_BIN = "/usr/sbin/nginx";
 
 /**
- * Where the build stages the snippets it generates, and where they land.
- *
- * They are staged OUTSIDE the repository and outside the served tree (see
- * `src/integrations/post-build/nginx-snippets.ts`) and moved into their own
- * subdirectory here, which the vhost includes with a wildcard: a file this
- * build did not produce degrades to an empty include instead of being fatal
- * to the next reload, whoever triggers it.
- */
+Where the build stages the snippets it generates, and where they land.
+
+They are staged OUTSIDE the repository and outside the served tree (see
+`src/integrations/post-build/nginx-snippets.ts`) and moved into their own
+subdirectory here, which the vhost includes with a wildcard: a file this
+build did not produce degrades to an empty include instead of being fatal
+to the next reload, whoever triggers it.
+*/
 const STAGING =
   process.env.MCP_NGINX_STAGING ?? "/var/lib/mcp.jmrp.io/nginx-staged";
 const SYSTEMCTL_BIN = "/usr/bin/systemctl";
@@ -84,16 +84,16 @@ for (const f of FILES) {
 }
 
 /**
- * The configuration the vhost includes from the generated directory.
- *
- * The sixty markdown-twin locations used to be written into the vhost by hand
- * and are emitted by the build now, so a route check reading only the vhost
- * warns about all 72 twins on every deploy — every one of which is served, by
- * the include sitting right there. A check that cries wolf every time stops
- * being read, which is worse than not having it.
- *
- * @returns The concatenated snippets, or "" when there are none to read.
- */
+The configuration the vhost includes from the generated directory.
+
+The sixty markdown-twin locations used to be written into the vhost by hand
+and are emitted by the build now, so a route check reading only the vhost
+warns about all 72 twins on every deploy — every one of which is served, by
+the include sitting right there. A check that cries wolf every time stops
+being read, which is worse than not having it.
+
+@returns The concatenated snippets, or "" when there are none to read.
+*/
 function generatedConfig() {
   const dir = SNIPPETS ? path.join(SNIPPETS, "mcp") : undefined;
   if (!dir || !fs.existsSync(dir)) return "";
@@ -105,19 +105,19 @@ function generatedConfig() {
 }
 
 /**
- * Warns about the files in dist/ that nginx does not serve.
- *
- * The vhost serves by ALLOWLIST and ends in `location / { return 404; }`, so a
- * new file at the build's root (robots.txt, llms.txt, og-*.png…) returns 404
- * in production until someone adds its `location`. That mismatch was mute: the
- * build passed, the deployment passed, and only a `curl` by hand found it.
- *
- * It is a WARNING and not an error on purpose. This script does not edit
- * /etc/nginx — the vhost is touched by hand, with review — so failing here
- * would leave the site impossible to deploy over a file that may not even be
- * meant to be published. What is needed is that nobody can say they did not
- * know.
- */
+Warns about the files in dist/ that nginx does not serve.
+
+The vhost serves by ALLOWLIST and ends in `location / { return 404; }`, so a
+new file at the build's root (robots.txt, llms.txt, og-*.png…) returns 404
+in production until someone adds its `location`. That mismatch was mute: the
+build passed, the deployment passed, and only a `curl` by hand found it.
+
+It is a WARNING and not an error on purpose. This script does not edit
+/etc/nginx — the vhost is touched by hand, with review — so failing here
+would leave the site impossible to deploy over a file that may not even be
+meant to be published. What is needed is that nobody can say they did not
+know.
+*/
 function warnUnservedFiles() {
   let vhost;
   try {
@@ -230,17 +230,17 @@ if (SNIPPETS) {
 }
 
 /**
- * Moves the build's generated snippets into place.
- *
- * Same contract as the block above: back up what is there, deliver, test, and
- * restore everything if `nginx -t` refuses. It runs AFTER the blue/green swap,
- * so the locations it delivers describe the build that is actually being
- * served.
- *
- * A missing staging directory is not an error. It is the normal state off the
- * production host, and it is also what happens when a scratch build is
- * exercised with `MCP_NGINX_STAGING` pointed elsewhere.
- */
+Moves the build's generated snippets into place.
+
+Same contract as the block above: back up what is there, deliver, test, and
+restore everything if `nginx -t` refuses. It runs AFTER the blue/green swap,
+so the locations it delivers describe the build that is actually being
+served.
+
+A missing staging directory is not an error. It is the normal state off the
+production host, and it is also what happens when a scratch build is
+exercised with `MCP_NGINX_STAGING` pointed elsewhere.
+*/
 function deployStagedSnippets() {
   if (!SNIPPETS || !fs.existsSync(STAGING)) return;
 
@@ -290,23 +290,23 @@ function deployStagedSnippets() {
 }
 
 /**
- * Warns about a snippet that was delivered and is never included.
- *
- * `nginx -t` passes either way: an unreferenced file in the snippets
- * directory is not an error, it is simply never read. So a generated snippet
- * that nobody wired into the vhost does nothing at all, silently and for as
- * long as it takes someone to notice — the same failure shape as a `dist/`
- * file with no `location`, which this script already warns about.
- *
- * This warns and prints the line rather than editing the vhost itself: the
- * deploy runs unattended after every build, and a script that rewrites the
- * served configuration on its own has no good answer for the run where the
- * edit is wrong. Adding the include is a normal edit for whoever is working
- * on the change — followed by `nginx -t` and a reload, and verified against
- * the live URL.
- *
- * @param staged Names of the snippets that were just delivered.
- */
+Warns about a snippet that was delivered and is never included.
+
+`nginx -t` passes either way: an unreferenced file in the snippets
+directory is not an error, it is simply never read. So a generated snippet
+that nobody wired into the vhost does nothing at all, silently and for as
+long as it takes someone to notice — the same failure shape as a `dist/`
+file with no `location`, which this script already warns about.
+
+This warns and prints the line rather than editing the vhost itself: the
+deploy runs unattended after every build, and a script that rewrites the
+served configuration on its own has no good answer for the run where the
+edit is wrong. Adding the include is a normal edit for whoever is working
+on the change — followed by `nginx -t` and a reload, and verified against
+the live URL.
+
+@param staged Names of the snippets that were just delivered.
+*/
 function warnAboutUnincludedSnippets(staged) {
   let vhost;
   try {
@@ -328,31 +328,31 @@ function warnAboutUnincludedSnippets(staged) {
 deployStagedSnippets();
 
 /**
- * Flattens foreign text into a single readable line.
- *
- * What is logged here comes from an HTTP response: a newline in its content
- * would inject fake lines into the log, which is what gets read when a
- * deployment goes wrong.
- *
- * @param value Text from an external source.
- * @returns The same text on one line and bounded.
- */
-function oneLine(value) {
-  return String(value ?? "")
+Flattens foreign text into a single readable line.
+
+What is logged here comes from an HTTP response: a newline in its content
+would inject fake lines into the log, which is what gets read when a
+deployment goes wrong.
+
+@param value Text from an external source.
+@returns The same text on one line and bounded.
+*/
+function oneLine(value = "") {
+  return String(value)
     .replaceAll(/[\u{0}-\u{1F}\u{7F}]+/gu, " ")
     .slice(0, 300);
 }
 
 /**
- * Summarizes the errors the Cloudflare API returns.
- *
- * @param errors The response's `[{ code, message }]` array.
- * @returns One line with each one's code and message.
- */
+Summarizes the errors the Cloudflare API returns.
+
+@param errors The response's `[{ code, message }]` array.
+@returns One line with each one's code and message.
+*/
 function describeErrors(errors) {
   if (!Array.isArray(errors) || errors.length === 0) return "no detail";
   return errors
-    .map((e) => `${String(e?.code ?? "?")}: ${oneLine(e?.message)}`)
+    .map((e) => `${String(e?.code ?? "?")}: ${oneLine(e?.message ?? "")}`)
     .join(" · ");
 }
 
@@ -444,11 +444,11 @@ const SITEMAP_ENTRIES = (() => {
 })();
 
 /**
- * Records what was last announced, so the next deploy can diff against it.
- *
- * `.cache/` is gitignored, survives a build and is wiped by a cache clear — at
- * which point the next deploy announces everything again, which is harmless.
- */
+Records what was last announced, so the next deploy can diff against it.
+
+`.cache/` is gitignored, survives a build and is wiped by a cache clear — at
+which point the next deploy announces everything again, which is harmless.
+*/
 const LEDGER_PATH = path.resolve(".cache", "url-submission-ledger.json");
 
 /** The previous ledger, or null when there is none (first deploy). */
@@ -464,35 +464,35 @@ const PREVIOUS_LEDGER = (() => {
 })();
 
 /**
- * The URLs to announce this deploy.
- *
- * Not the whole sitemap: only what moved since the ledger. Announcing pages
- * that did not change spends Bing's finite daily quota to say "nothing
- * happened", and IndexNow's documentation warns that it lowers the trust the
- * engines place in the source. This works only because every page now carries
- * a `lastmod` of its OWN — see `src/lib/sitemap-lastmod.ts`; while all 73
- * shared the HEAD date, every commit marked every page as changed.
- *
- * The two home pages remain the fallback when the sitemap cannot be read at
- * all, which is what this step submitted before it learned to read it.
- */
+The URLs to announce this deploy.
+
+Not the whole sitemap: only what moved since the ledger. Announcing pages
+that did not change spends Bing's finite daily quota to say "nothing
+happened", and IndexNow's documentation warns that it lowers the trust the
+engines place in the source. This works only because every page now carries
+a `lastmod` of its OWN — see `src/lib/sitemap-lastmod.ts`; while all 73
+shared the HEAD date, every commit marked every page as changed.
+
+The two home pages remain the fallback when the sitemap cannot be read at
+all, which is what this step submitted before it learned to read it.
+*/
 const { changed: SUBMIT_URLS, total: SITEMAP_TOTAL } =
   SITEMAP_ENTRIES.size > 0
     ? selectChangedUrls(SITEMAP_ENTRIES, PREVIOUS_LEDGER)
     : { changed: HOME_URLS, total: HOME_URLS.length };
 
 /**
- * Records the announced state once IndexNow has accepted it.
- *
- * Keyed to IndexNow and not to Bing on purpose: IndexNow takes the whole diff
- * in one call, whereas Bing's quota may only take part of it. Holding the
- * ledger back until Bing catches up would re-announce to IndexNow every day.
- * Bing lags by design and loses nothing by it — IndexNow already notifies Bing
- * through the open protocol; the Webmaster API is the site's own second
- * channel, not the only one.
- *
- * Never fatal: a failed write just means the next deploy re-announces.
- */
+Records the announced state once IndexNow has accepted it.
+
+Keyed to IndexNow and not to Bing on purpose: IndexNow takes the whole diff
+in one call, whereas Bing's quota may only take part of it. Holding the
+ledger back until Bing catches up would re-announce to IndexNow every day.
+Bing lags by design and loses nothing by it — IndexNow already notifies Bing
+through the open protocol; the Webmaster API is the site's own second
+channel, not the only one.
+
+Never fatal: a failed write just means the next deploy re-announces.
+*/
 function writeLedger() {
   try {
     fs.mkdirSync(path.dirname(LEDGER_PATH), { recursive: true });
@@ -562,11 +562,11 @@ const bingKey = process.env.BING_WEBMASTER_API_KEY;
 const BING_SITE_URL = "https://mcp.jmrp.io";
 
 /**
- * What Bing will still accept, or null when the quota cannot be read.
- *
- * @param key The Webmaster API key.
- * @returns `{ daily, monthly }`, or null.
- */
+What Bing will still accept, or null when the quota cannot be read.
+
+@param key The Webmaster API key.
+@returns `{ daily, monthly }`, or null.
+*/
 async function bingQuota(key) {
   const response = await fetch(
     "https://ssl.bing.com/webmaster/api.svc/json/GetUrlSubmissionQuota" +
@@ -649,11 +649,11 @@ if (bingKey && SUBMIT_URLS.length === 0) {
 // done by now, and a wrong sentence beats a site that will not deploy.
 
 /**
- * Compares one server's live `scopes_supported` with what servers.ts declares.
- *
- * @param {object} server An entry of servers.ts that has `oauth`.
- * @returns {Promise<{ok: boolean, text: string}>} The line to print.
- */
+Compares one server's live `scopes_supported` with what servers.ts declares.
+
+@param {object} server An entry of servers.ts that has `oauth`.
+@returns {Promise<{ok: boolean, text: string}>} The line to print.
+*/
 async function checkAdvertisedScopes(server) {
   const oauth = server.oauth;
   try {

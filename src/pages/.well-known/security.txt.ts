@@ -1,16 +1,16 @@
 import type { APIRoute } from "astro";
 
 /**
- * RFC 9116 — where to write if you find a flaw.
- *
- * A site that invites you to paste a Personal Access Token and does not say
- * where to report a problem is inconsistent with the rest of its hygiene: the
- * GEO audit flagged it as critical and was right.
- *
- * `Expires` is mandatory in the RFC and has to be in the future; it is computed
- * a year out from the build so it cannot lapse silently: every deployment
- * renews it.
- */
+RFC 9116 — where to write if you find a flaw.
+
+A site that invites you to paste a Personal Access Token and does not say
+where to report a problem is inconsistent with the rest of its hygiene: the
+GEO audit flagged it as critical and was right.
+
+`Expires` is mandatory in the RFC and has to be in the future; it is computed
+a year out from the build so it cannot lapse silently: every deployment
+renews it.
+*/
 export const GET: APIRoute = () => {
   const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
   expires.setUTCHours(0, 0, 0, 0);

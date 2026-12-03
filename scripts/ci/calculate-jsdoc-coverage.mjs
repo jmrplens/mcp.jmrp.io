@@ -1,12 +1,12 @@
 /**
- * JSDoc Coverage Calculator
- *
- * Scans the source code using the TypeScript compiler API to calculate
- * the percentage of exported symbols (functions, classes, interfaces, types)
- * that have JSDoc documentation.
- *
- * Exits with code 1 if coverage is below the threshold (90%).
- */
+JSDoc Coverage Calculator
+
+Scans the source code using the TypeScript compiler API to calculate
+the percentage of exported symbols (functions, classes, interfaces, types)
+that have JSDoc documentation.
+
+Exits with code 1 if coverage is below the threshold (90%).
+*/
 
 import fs from "node:fs";
 import os from "node:os";
@@ -21,9 +21,7 @@ import ts from "typescript";
 // raise it as symbols get documented, never lower it to make a run pass.
 const THRESHOLD = Number(process.env.JSDOC_THRESHOLD ?? 72);
 
-/**
- * Simple logger that mimics Astro's integration logger for consistency across the CI scripts.
- */
+/** Simple logger that mimics Astro's integration logger for consistency across the CI scripts. */
 const logger = {
   info: (msg) => console.log(msg),
   warn: (msg) => console.warn(msg),
@@ -31,10 +29,10 @@ const logger = {
 };
 
 /**
- * Calculates JSDoc coverage across the project by scanning exported symbols.
- *
- * @returns {Promise<void>} Resolves when the report is complete.
- */
+Calculates JSDoc coverage across the project by scanning exported symbols.
+
+@returns {Promise<void>} Resolves when the report is complete.
+*/
 async function calculateCoverage() {
   logger.info(`🔍 Scanning src and scripts for JSDoc coverage...`);
 
@@ -67,10 +65,10 @@ async function calculateCoverage() {
     const exportedNodes = getExportedNodes(sourceFile, checker);
 
     /**
-     * Checks if a node has private or protected visibility modifiers.
-     * @param {ts.Node} node - Current node.
-     * @returns {boolean} True if node is private or protected.
-     */
+    Checks if a node has private or protected visibility modifiers.
+    @param {ts.Node} node - Current node.
+    @returns {boolean} True if node is private or protected.
+    */
     const isPrivateOrProtected = (node) => {
       const flags = ts.getCombinedModifierFlags(node);
       return (
@@ -80,9 +78,9 @@ async function calculateCoverage() {
     };
 
     /**
-     * Logs a missing JSDoc warning for a node.
-     * @param {ts.Node} node - The node missing documentation.
-     */
+    Logs a missing JSDoc warning for a node.
+    @param {ts.Node} node - The node missing documentation.
+    */
     const logMissingJSDoc = (node) => {
       const { line, character } = sourceFile.getLineAndCharacterOfPosition(
         node.getStart(sourceFile),
@@ -91,9 +89,9 @@ async function calculateCoverage() {
     };
 
     /**
-     * Processes a documentable node, counting it and checking for JSDoc.
-     * @param {ts.Node} node - The node to process.
-     */
+    Processes a documentable node, counting it and checking for JSDoc.
+    @param {ts.Node} node - The node to process.
+    */
     const processDocumentableNode = (node) => {
       totalExported++;
       if (hasDocComment(node, sourceFile)) {
@@ -104,10 +102,10 @@ async function calculateCoverage() {
     };
 
     /**
-     * Recursive visitor to find documentable symbols in public API.
-     * @param {ts.Node} node - Current node.
-     * @param {boolean} isParentPublic - Whether the parent is public.
-     */
+    Recursive visitor to find documentable symbols in public API.
+    @param {ts.Node} node - Current node.
+    @param {boolean} isParentPublic - Whether the parent is public.
+    */
     const visit = (node, isParentPublic = false) => {
       // Determine if this node is publicly accessible
       const isExported = exportedNodes.has(node);
@@ -188,11 +186,11 @@ async function calculateCoverage() {
 }
 
 /**
- * Determines if children should inherit public status based on parent node type.
- * @param {ts.Node} node
- * @param {boolean} isPublic
- * @returns {boolean}
- */
+Determines if children should inherit public status based on parent node type.
+@param {ts.Node} node
+@param {boolean} isPublic
+@returns {boolean}
+*/
 function checkParentPublic(node, isPublic) {
   return (
     isPublic &&
@@ -203,14 +201,14 @@ function checkParentPublic(node, isPublic) {
 }
 
 /**
- * Identifies all nodes that are exported from a source file using the Type Checker.
- * This handles both inline exports (export function ...) and separate
- * export statements (export { foo }).
- *
- * @param sourceFile - The TS SourceFile to analyze.
- * @param checker - The TS TypeChecker instance.
- * @returns A Set of nodes that are part of the module's public API.
- */
+Identifies all nodes that are exported from a source file using the Type Checker.
+This handles both inline exports (export function ...) and separate
+export statements (export { foo }).
+
+@param sourceFile - The TS SourceFile to analyze.
+@param checker - The TS TypeChecker instance.
+@returns A Set of nodes that are part of the module's public API.
+*/
 function getExportedNodes(sourceFile, checker) {
   const exportedNodes = new Set();
   const moduleSymbol = checker.getSymbolAtLocation(sourceFile);
@@ -229,10 +227,10 @@ function getExportedNodes(sourceFile, checker) {
 }
 
 /**
- * Adds a declaration and potentially its parent VariableStatement to the set of exported nodes.
- * @param {ts.Declaration} decl
- * @param {Set<ts.Node>} exportedNodes
- */
+Adds a declaration and potentially its parent VariableStatement to the set of exported nodes.
+@param {ts.Declaration} decl
+@param {Set<ts.Node>} exportedNodes
+*/
 function addDeclarationToExported(decl, exportedNodes) {
   exportedNodes.add(decl);
   // If it's a VariableDeclaration, we want to track its parent VariableStatement
@@ -249,11 +247,11 @@ function addDeclarationToExported(decl, exportedNodes) {
 }
 
 /**
- * Determines if a TypeScript node should have JSDoc documentation.
- *
- * @param node - The TS Node to check.
- * @returns True if the node is a function, class, interface, etc.
- */
+Determines if a TypeScript node should have JSDoc documentation.
+
+@param node - The TS Node to check.
+@returns True if the node is a function, class, interface, etc.
+*/
 function isDocumentable(node) {
   // Common documentable nodes
   // Note: We return false for VariableStatements because each declaration
@@ -275,12 +273,12 @@ function isDocumentable(node) {
 }
 
 /**
- * Checks if a single VariableDeclaration represents a documentable function.
- * Used to properly count each declaration in multi-declaration statements.
- *
- * @param decl - The VariableDeclaration to check.
- * @returns True if the declaration is a function-like declaration.
- */
+Checks if a single VariableDeclaration represents a documentable function.
+Used to properly count each declaration in multi-declaration statements.
+
+@param decl - The VariableDeclaration to check.
+@returns True if the declaration is a function-like declaration.
+*/
 function isDocumentableDeclaration(decl) {
   return (
     decl.initializer &&
@@ -290,12 +288,12 @@ function isDocumentableDeclaration(decl) {
 }
 
 /**
- * Checks if a TypeScript node has a JSDoc comment.
- *
- * @param node - The TS Node to check.
- * @param sourceFile - The source file containing the node.
- * @returns True if a JSDoc comment (starting with /**) is found.
- */
+Checks if a TypeScript node has a JSDoc comment.
+
+@param node - The TS Node to check.
+@param sourceFile - The source file containing the node.
+@returns True if a JSDoc comment (starting with /**) is found.
+*/
 function hasDocComment(node, sourceFile) {
   const comments = ts.getLeadingCommentRanges(sourceFile.text, node.pos);
 

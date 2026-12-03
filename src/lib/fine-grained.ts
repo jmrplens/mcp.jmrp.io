@@ -1,37 +1,37 @@
 /**
- * How the fine-grained line of an action reads, for both of its renderings:
- * the domain page and its Markdown twin.
- *
- * The data is the `fine_grained` block of each action's gitlab://tools/{id}
- * detail, committed as src/data/surface/gitlab-fine-grained.json. Its reading
- * is the upstream table's ("Fine-grained permissions" in the gitlab-mcp-server
- * documentation): a line holds every one of its permissions at one of its
- * boundaries, an alternative holds all of its lines, and any one alternative
- * is enough. The page writes the same with the connectives it already uses for
- * alternative parameters: "+" between the lines one alternative needs, "or"
- * between alternatives.
- *
- * Alternatives that are one line each and differ only in where it is held are
- * written as that one line with all their boundaries: the server publishes
- * `search.code` as three alternatives, `Global Search: Use` at project, at
- * group, at user, and "Global Search: Use at project, group or user" says
- * exactly the same, since a line is held at any one of its boundaries.
- * Likewise, the lines of one alternative held at the same single boundary are
- * written as one line with all their permissions: "Work Item: Read and Work
- * Item: Delete at group" for the two lines `group.group_milestone_delete`
- * needs. Lines with several boundaries are never joined that way, because
- * each may be held at a different one.
- *
- * Since 3.3.0 an entry may go on: what the requests an action sends on some
- * calls only also need ("Some calls also need"), inputs or calls no
- * fine-grained token passes, and the parts of the answer GitLab serves empty
- * to such a token, which get a line of their own.
- *
- * One function produces the sequence and each rendering only decides how a
- * permission name looks, so the page and the twin cannot say two different
- * things. Pure, no node:fs, and it takes the page's strings as an argument
- * rather than importing them, so the unit tests load it as it is.
- */
+How the fine-grained line of an action reads, for both of its renderings:
+the domain page and its Markdown twin.
+
+The data is the `fine_grained` block of each action's gitlab://tools/{id}
+detail, committed as src/data/surface/gitlab-fine-grained.json. Its reading
+is the upstream table's ("Fine-grained permissions" in the gitlab-mcp-server
+documentation): a line holds every one of its permissions at one of its
+boundaries, an alternative holds all of its lines, and any one alternative
+is enough. The page writes the same with the connectives it already uses for
+alternative parameters: "+" between the lines one alternative needs, "or"
+between alternatives.
+
+Alternatives that are one line each and differ only in where it is held are
+written as that one line with all their boundaries: the server publishes
+`search.code` as three alternatives, `Global Search: Use` at project, at
+group, at user, and "Global Search: Use at project, group or user" says
+exactly the same, since a line is held at any one of its boundaries.
+Likewise, the lines of one alternative held at the same single boundary are
+written as one line with all their permissions: "Work Item: Read and Work
+Item: Delete at group" for the two lines `group.group_milestone_delete`
+needs. Lines with several boundaries are never joined that way, because
+each may be held at a different one.
+
+Since 3.3.0 an entry may go on: what the requests an action sends on some
+calls only also need ("Some calls also need"), inputs or calls no
+fine-grained token passes, and the parts of the answer GitLab serves empty
+to such a token, which get a line of their own.
+
+One function produces the sequence and each rendering only decides how a
+permission name looks, so the page and the twin cannot say two different
+things. Pure, no node:fs, and it takes the page's strings as an argument
+rather than importing them, so the unit tests load it as it is.
+*/
 import type {
   FineGrainedAlternative,
   FineGrainedEntry,
@@ -44,18 +44,18 @@ import type { serversPage } from "../i18n/ui/servers-page";
 export type FineGrainedStrings = (typeof serversPage)[Lang];
 
 /**
- * A run of plain text, a permission name in GitLab's own words, or a part of
- * an answer written as the GraphQL selection that reaches it.
- */
+A run of plain text, a permission name in GitLab's own words, or a part of
+an answer written as the GraphQL selection that reaches it.
+*/
 export type FineGrainedSegment =
   string | { permission: string } | { selection: string };
 
 /**
- * The code a non-text segment shows: its permission name or its selection.
- *
- * @param segment A segment that is not plain text.
- * @returns The text to set as code.
- */
+The code a non-text segment shows: its permission name or its selection.
+
+@param segment A segment that is not plain text.
+@returns The text to set as code.
+*/
 export function segmentCode(
   segment: Exclude<FineGrainedSegment, string>,
 ): string {
@@ -63,12 +63,12 @@ export function segmentCode(
 }
 
 /**
- * Neighbouring runs of text as one: the renderings get one string between
- * two names, however many pieces built it.
- *
- * @param segments The segments as built.
- * @returns The same, with adjacent strings joined.
- */
+Neighbouring runs of text as one: the renderings get one string between
+two names, however many pieces built it.
+
+@param segments The segments as built.
+@returns The same, with adjacent strings joined.
+*/
 function mergeText(segments: FineGrainedSegment[]): FineGrainedSegment[] {
   return segments.reduce<FineGrainedSegment[]>((out, segment) => {
     const prev = out.at(-1);
@@ -82,13 +82,13 @@ function mergeText(segments: FineGrainedSegment[]): FineGrainedSegment[] {
 }
 
 /**
- * "A", "A and B", "A, B and C": commas between the items, the connective
- * before the last one.
- *
- * @param items The items, already as segments.
- * @param last The connective before the last item, in the page's language.
- * @returns The segments, the items kept apart from the punctuation.
- */
+"A", "A and B", "A, B and C": commas between the items, the connective
+before the last one.
+
+@param items The items, already as segments.
+@param last The connective before the last item, in the page's language.
+@returns The segments, the items kept apart from the punctuation.
+*/
 function list(items: FineGrainedSegment[], last: string): FineGrainedSegment[] {
   return items.flatMap((item, i) => {
     if (i === 0) return [item];
@@ -98,14 +98,14 @@ function list(items: FineGrainedSegment[], last: string): FineGrainedSegment[] {
 }
 
 /**
- * Folds the lines of one alternative held at the same single boundary into
- * one line with all their permissions, where the first of them stood. Lines
- * with several boundaries are kept apart: each may be met at a different one,
- * and one line would demand they all be met at the same.
- *
- * @param needs The alternative's lines, as the server published them.
- * @returns The same lines, with those folded.
- */
+Folds the lines of one alternative held at the same single boundary into
+one line with all their permissions, where the first of them stood. Lines
+with several boundaries are kept apart: each may be met at a different one,
+and one line would demand they all be met at the same.
+
+@param needs The alternative's lines, as the server published them.
+@returns The same lines, with those folded.
+*/
 function foldLines(needs: FineGrainedNeed[]): FineGrainedNeed[] {
   const folded: FineGrainedNeed[] = [];
   const byBoundary = new Map<string, FineGrainedNeed>();
@@ -125,13 +125,13 @@ function foldLines(needs: FineGrainedNeed[]): FineGrainedNeed[] {
 }
 
 /**
- * Folds the alternatives that are one line each and hold the same
- * permissions into one line with their boundaries together, each group where
- * its first member stood. Everything else is kept as it is.
- *
- * @param alternatives The entry's alternatives, as the server published them.
- * @returns The same alternatives, with those lines folded.
- */
+Folds the alternatives that are one line each and hold the same
+permissions into one line with their boundaries together, each group where
+its first member stood. Everything else is kept as it is.
+
+@param alternatives The entry's alternatives, as the server published them.
+@returns The same alternatives, with those lines folded.
+*/
 function foldBoundaries(
   alternatives: FineGrainedAlternative[],
 ): FineGrainedAlternative[] {
@@ -160,13 +160,13 @@ function foldBoundaries(
 }
 
 /**
- * One line: "Project: Read at project", "Access Request: Delete at group or
- * user", "Global Search: Use at project, group or user".
- *
- * @param need The line.
- * @param t The page's strings.
- * @returns The line's segments.
- */
+One line: "Project: Read at project", "Access Request: Delete at group or
+user", "Global Search: Use at project, group or user".
+
+@param need The line.
+@param t The page's strings.
+@returns The line's segments.
+*/
 function lineSegments(
   need: FineGrainedNeed,
   t: FineGrainedStrings,
@@ -181,13 +181,13 @@ function lineSegments(
 }
 
 /**
- * One alternative: its lines joined by "+", "no permission" when it has none,
- * or the note that the grant does not judge it.
- *
- * @param alternative The alternative.
- * @param t The page's strings.
- * @returns The alternative's segments.
- */
+One alternative: its lines joined by "+", "no permission" when it has none,
+or the note that the grant does not judge it.
+
+@param alternative The alternative.
+@param t The page's strings.
+@returns The alternative's segments.
+*/
 function alternativeSegments(
   alternative: FineGrainedAlternative,
   t: FineGrainedStrings,
@@ -200,13 +200,13 @@ function alternativeSegments(
 }
 
 /**
- * Lines that must all hold, joined by "+", the ones at the same single
- * boundary folded first.
- *
- * @param needs The lines.
- * @param t The page's strings.
- * @returns Their segments.
- */
+Lines that must all hold, joined by "+", the ones at the same single
+boundary folded first.
+
+@param needs The lines.
+@param t The page's strings.
+@returns Their segments.
+*/
 function needsSegments(
   needs: FineGrainedNeed[],
   t: FineGrainedStrings,
@@ -218,14 +218,14 @@ function needsSegments(
 }
 
 /**
- * The whole fine-grained line of one action, without its label: the ways
- * that run it, then, in the upstream table's order, what some calls also
- * need and the inputs or calls no fine-grained token passes.
- *
- * @param entry The action's entry in the fine-grained snapshot.
- * @param t The page's strings: `serversPage[lang]`.
- * @returns The segments, ready for either rendering.
- */
+The whole fine-grained line of one action, without its label: the ways
+that run it, then, in the upstream table's order, what some calls also
+need and the inputs or calls no fine-grained token passes.
+
+@param entry The action's entry in the fine-grained snapshot.
+@param t The page's strings: `serversPage[lang]`.
+@returns The segments, ready for either rendering.
+*/
 export function fineGrainedSegments(
   entry: FineGrainedEntry,
   t: FineGrainedStrings,
@@ -254,15 +254,15 @@ export function fineGrainedSegments(
 }
 
 /**
- * The parts of the answer GitLab serves empty to a fine-grained token, as
- * the upstream table lists them: each selection, then "(always)" or
- * "(without" what the grant must also hold ")", separated by commas. Empty
- * when the action has none, so a rendering prints the line only then.
- *
- * @param entry The action's entry in the fine-grained snapshot.
- * @param t The page's strings: `serversPage[lang]`.
- * @returns The segments, without the line's label.
- */
+The parts of the answer GitLab serves empty to a fine-grained token, as
+the upstream table lists them: each selection, then "(always)" or
+"(without" what the grant must also hold ")", separated by commas. Empty
+when the action has none, so a rendering prints the line only then.
+
+@param entry The action's entry in the fine-grained snapshot.
+@param t The page's strings: `serversPage[lang]`.
+@returns The segments, without the line's label.
+*/
 export function fineGrainedEmptySegments(
   entry: FineGrainedEntry,
   t: FineGrainedStrings,
@@ -286,13 +286,13 @@ export function fineGrainedEmptySegments(
 }
 
 /**
- * Segments as one string, each code part passed through `code` (backticks in
- * the Markdown twin, nothing in a test).
- *
- * @param segments The segments.
- * @param code How a permission name or a selection is written.
- * @returns The text.
- */
+Segments as one string, each code part passed through `code` (backticks in
+the Markdown twin, nothing in a test).
+
+@param segments The segments.
+@param code How a permission name or a selection is written.
+@returns The text.
+*/
 export function segmentsText(
   segments: FineGrainedSegment[],
   code: (text: string) => string = (c) => c,
@@ -303,14 +303,14 @@ export function segmentsText(
 }
 
 /**
- * The line as one string, each permission name passed through `name`
- * (backticks in the Markdown twin, nothing in a test).
- *
- * @param entry The action's entry in the fine-grained snapshot.
- * @param t The page's strings: `serversPage[lang]`.
- * @param name How a permission name is written.
- * @returns The line, without its label.
- */
+The line as one string, each permission name passed through `name`
+(backticks in the Markdown twin, nothing in a test).
+
+@param entry The action's entry in the fine-grained snapshot.
+@param t The page's strings: `serversPage[lang]`.
+@param name How a permission name is written.
+@returns The line, without its label.
+*/
 export function fineGrainedText(
   entry: FineGrainedEntry,
   t: FineGrainedStrings,

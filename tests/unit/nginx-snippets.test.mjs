@@ -1,8 +1,8 @@
 /**
- * What the build generates for nginx, read as nginx would read it. These lines
- * reach production through a deploy and fail silently: `nginx -t` accepts a twin
- * with no CORS and a redirect that drops the query.
- */
+What the build generates for nginx, read as nginx would read it. These lines
+reach production through a deploy and fail silently: `nginx -t` accepts a twin
+with no CORS and a redirect that drops the query.
+*/
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";

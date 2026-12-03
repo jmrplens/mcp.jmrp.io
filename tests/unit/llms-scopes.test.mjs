@@ -1,20 +1,20 @@
 /**
- * What `llms-full.txt` says about the RFC 9728 document comes from data.
- *
- * GEO audit #4 (2026-09-22): the credential policy told agents that "both
- * scopes are advertised in the RFC 9728 document named by the 401 challenge"
- * while the live document advertised one. gitlab-mcp-server 3.1.0 had gone
- * back to a single scope on purpose (a client that reads the list asks GitLab
- * for all of it, and GitLab refuses a request naming a scope the application
- * lacks), and nothing tied the sentence to the document. Now the sentence is
- * built from `oauth.advertisedScopes`, `deploy-live-mcp.mjs` compares that
- * field with the live document after every deploy, and this pins the shape
- * the prose is written for.
- *
- * Read from the build like the other artifact tests (`DIST_DIR`, see
- * seo-artifacts.test.mjs): `src/lib/llms.ts` imports without extensions and
- * only loads inside Astro.
- */
+What `llms-full.txt` says about the RFC 9728 document comes from data.
+
+GEO audit #4 (2026-09-22): the credential policy told agents that "both
+scopes are advertised in the RFC 9728 document named by the 401 challenge"
+while the live document advertised one. gitlab-mcp-server 3.1.0 had gone
+back to a single scope on purpose (a client that reads the list asks GitLab
+for all of it, and GitLab refuses a request naming a scope the application
+lacks), and nothing tied the sentence to the document. Now the sentence is
+built from `oauth.advertisedScopes`, `deploy-live-mcp.mjs` compares that
+field with the live document after every deploy, and this pins the shape
+the prose is written for.
+
+Read from the build like the other artifact tests (`DIST_DIR`, see
+seo-artifacts.test.mjs): `src/lib/llms.ts` imports without extensions and
+only loads inside Astro.
+*/
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";

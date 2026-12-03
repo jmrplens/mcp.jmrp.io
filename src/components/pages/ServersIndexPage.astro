@@ -1,13 +1,13 @@
 ---
 /**
- * `/servers/` — the index of every MCP server's detail page.
- *
- * Replaces the tools/prompts `<details>` folds that used to hang off each
- * home-page card (see `ServerCard.astro`): those hid real content behind a
- * click with no URL of its own. This page indexes the MCP servers, similar
- * to a post list, and each row links to that server's own page — see
- * `.superpowers/sdd/servers-section-spec.md`.
- */
+`/servers/` — the index of every MCP server's detail page.
+
+Replaces the tools/prompts `<details>` folds that used to hang off each
+home-page card (see `ServerCard.astro`): those hid real content behind a
+click with no URL of its own. This page indexes the MCP servers, similar
+to a post list, and each row links to that server's own page — see
+`.superpowers/sdd/servers-section-spec.md`.
+*/
 import type {
   ServerCardDocument,
   ServerCardSummary,
@@ -35,12 +35,12 @@ interface ServerRow {
 // Only servers that have published a Server Card get a row: `servers.ts`
 // could in principle list one that has not shipped SEP-1649 support yet
 // (see `McpServer.nativeCard`), and this page has nothing of its own to show
-// for it. `flatMap` returning `[]`/`[row]` narrows `card`/`doc` to defined
+// for it. `flatMap` returning `[]`/the row narrows `card`/`doc` to defined
 // without a separate type-predicate filter.
 const rows: ServerRow[] = servers.flatMap((server) => {
   const card = getServerCard(server.id);
   const doc = getServerCardDocument(server.id);
-  return card && doc ? [{ server, card, doc }] : [];
+  return card && doc ? { server, card, doc } : [];
 });
 ---
 

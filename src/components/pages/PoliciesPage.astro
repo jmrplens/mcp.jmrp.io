@@ -1,16 +1,16 @@
 ---
 /**
- * Policies page — privacy, logging, availability, egress and the legal
- * position, all in one place.
- *
- * Split out of the home page for the same reason the inspector was (see
- * `InspectorPage.astro`): the home page's job is to say what these servers do
- * and let a visitor act on it cheaply, and a growing block of policy prose
- * was dead weight on the page search engines and assistants quote most. Only
- * "Privacy & data" used to live there; the rest of what is here (logging,
- * availability, egress, the legal position) had never been written down
- * anywhere on the site.
- */
+Policies page — privacy, logging, availability, egress and the legal
+position, all in one place.
+
+Split out of the home page for the same reason the inspector was (see
+`InspectorPage.astro`): the home page's job is to say what these servers do
+and let a visitor act on it cheaply, and a growing block of policy prose
+was dead weight on the page search engines and assistants quote most. Only
+"Privacy & data" used to live there; the rest of what is here (logging,
+availability, egress, the legal position) had never been written down
+anywhere on the site.
+*/
 import { ui } from "../../i18n/ui";
 import { getLangFromUrl } from "../../i18n/utils";
 import { pageUrl } from "../../lib/seo";

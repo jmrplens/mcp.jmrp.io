@@ -3,14 +3,14 @@ import { expect, test } from "@playwright/test";
 import { ui } from "../../src/i18n/ui";
 
 /**
- * The structured data, seen from the browser.
- *
- * The unit tests already look at `dist/`; this checks what a unit test cannot:
- * that the block survives `astro preview` (that is, the file as really served,
- * with its header and its encoding) and that each language declares ITS OWN
- * page. A wrong `inLanguage` is exactly the kind of failure that is invisible
- * on screen.
- */
+The structured data, seen from the browser.
+
+The unit tests already look at `dist/`; this checks what a unit test cannot:
+that the block survives `astro preview` (that is, the file as really served,
+with its header and its encoding) and that each language declares ITS OWN
+page. A wrong `inLanguage` is exactly the kind of failure that is invisible
+on screen.
+*/
 
 const PERSON_ID = "https://jmrp.io/#person";
 
@@ -20,8 +20,10 @@ type Node = Record<string, unknown> & {
 };
 
 /** `@type` can be an array: the endpoints are WebAPI + SoftwareApplication. */
-const hasType = (n: Node, t: string) =>
-  Array.isArray(n["@type"]) ? n["@type"].includes(t) : n["@type"] === t;
+const isWebApi = (n: Node) =>
+  Array.isArray(n["@type"])
+    ? n["@type"].includes("WebAPI")
+    : n["@type"] === "WebAPI";
 
 /** Reads and parses the current page's single `application/ld+json` block. */
 async function readGraph(
@@ -58,7 +60,7 @@ test("the root serves the English graph, linked to the person", async ({
   // Here they are only REFERENCED by @id. Redefining them on both pages is
   // exactly what splits an entity into two copies that can contradict each
   // other.
-  const apis = graph.filter((n) => hasType(n, "WebAPI"));
+  const apis = graph.filter((n) => isWebApi(n));
   expect(apis).toEqual([]);
 
   const serialized = JSON.stringify(graph);
@@ -83,7 +85,7 @@ test("every server page defines ITS OWN endpoint, and only its own", async ({
     for (const prefix of ["", "/es"]) {
       await page.goto(`${prefix}/servers/${id}/`);
       const graph = await readGraph(page);
-      const apis = graph.filter((n) => hasType(n, "WebAPI"));
+      const apis = graph.filter((n) => isWebApi(n));
       expect(apis.map((n) => n.url)).toEqual([url]);
     }
   }

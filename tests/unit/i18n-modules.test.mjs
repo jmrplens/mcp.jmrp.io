@@ -38,11 +38,11 @@ test("no pair of merged modules shares a key", () => {
 });
 
 /**
- * Leaf paths of a value, not just its top-level keys: `Object.keys` is
- * shallow, so `insp` (53 labels nested under one key) and the `*Body` arrays
- * in `policies` (a shorter Spanish array is still valid `Object.keys` output)
- * both escaped this guard before. Walking the structure closes that gap.
- */
+Leaf paths of a value, not just its top-level keys: `Object.keys` is
+shallow, so `insp` (53 labels nested under one key) and the `*Body` arrays
+in `policies` (a shorter Spanish array is still valid `Object.keys` output)
+both escaped this guard before. Walking the structure closes that gap.
+*/
 const leafPaths = (value, prefix = "") => {
   if (Array.isArray(value)) {
     return value.flatMap((item, i) => leafPaths(item, `${prefix}[${i}]`));

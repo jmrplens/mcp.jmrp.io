@@ -6,42 +6,42 @@ import type { Lang } from "../i18n/ui";
 import { serversPage } from "../i18n/ui/servers-page";
 
 /**
- * The filter island for a domain page
- * (`/servers/<id>/actions/<domain>/`).
- *
- * Progressive like `ActionSearch`: the SSR pass emits `null`, so without
- * JavaScript no control exists and the complete list of collapsed `<details>`
- * — which the page renders server-side — is the entire, navigable content. On
- * hydration the input and the two toggles appear.
- *
- * Unlike `ActionSearch`, NO index is downloaded here: the data is already in
- * the DOM (the page publishes all of it, which is the point of it being
- * indexable). The island only READS the `<details data-*>` the page emitted —
- * the description from the ALREADY-RENDERED text, not from a data-attr that
- * would duplicate it (~300 KB on `project`) — and shows/hides/reorders them:
- *
- * - A match on id/title → visible, in its natural order (order 0).
- * - A match on the description only → visible at the end (order 1) and OPEN,
- *   so it is clear why it matched; clearing the filter closes it again.
- * - No match → hidden.
- *
- * The reordering is CSS `order` on the flex container — the DOM does not move,
- * so the anchors (`#<id>`) and the reader's own open/closed state survive the
- * filtering.
- *
- * The `#<action-id>` deep link lives here too: on mount, if the hash names an
- * action, it is opened and scrolled to. Without JS the anchor still works (the
- * browser jumps to the `<details>`, just collapsed).
- */
+The filter island for a domain page
+(`/servers/<id>/actions/<domain>/`).
+
+Progressive like `ActionSearch`: the SSR pass emits `null`, so without
+JavaScript no control exists and the complete list of collapsed `<details>`
+— which the page renders server-side — is the entire, navigable content. On
+hydration the input and the two toggles appear.
+
+Unlike `ActionSearch`, NO index is downloaded here: the data is already in
+the DOM (the page publishes all of it, which is the point of it being
+indexable). The island only READS the `<details data-*>` the page emitted —
+the description from the ALREADY-RENDERED text, not from a data-attr that
+would duplicate it (~300 KB on `project`) — and shows/hides/reorders them:
+
+- A match on id/title → visible, in its natural order (order 0).
+- A match on the description only → visible at the end (order 1) and OPEN,
+  so it is clear why it matched; clearing the filter closes it again.
+- No match → hidden.
+
+The reordering is CSS `order` on the flex container — the DOM does not move,
+so the anchors (`#<id>`) and the reader's own open/closed state survive the
+filtering.
+
+The `#<action-id>` deep link lives here too: on mount, if the hash names an
+action, it is opened and scrolled to. Without JS the anchor still works (the
+browser jumps to the `<details>`, just collapsed).
+*/
 
 /** The per-card handle the island reads once from the SSR'd DOM. */
 interface CardRef {
   el: HTMLDetailsElement;
   /**
-   * The flex item `hidden`/`order` must act on: the wrapping `<li>` (the flex
-   * container is the `<ol>`). On the `<details>` itself, `order` is a no-op
-   * and `hidden` still leaves the empty `<li>` contributing its row gap.
-   */
+  The flex item `hidden`/`order` must act on: the wrapping `<li>` (the flex
+  container is the `<ol>`). On the `<details>` itself, `order` is a no-op
+  and `hidden` still leaves the empty `<li>` contributing its row gap.
+  */
   item: HTMLElement;
   /** id + title, lowercased — the first-class match target. */
   name: string;
@@ -52,14 +52,14 @@ interface CardRef {
 }
 
 /**
- * Reads the SSR'd cards once. Module-level on purpose: it (and
- * {@link applyFilter}) mutate DOM elements, which react-hooks/immutability
- * forbids inside the component body — and correctly so for render values;
- * these are page-owned nodes the island only enhances.
- *
- * @param listId DOM id of the list container.
- * @returns One handle per `<details class="action-item">`.
- */
+Reads the SSR'd cards once. Module-level on purpose: it (and
+{@link applyFilter}) mutate DOM elements, which react-hooks/immutability
+forbids inside the component body — and correctly so for render values;
+these are page-owned nodes the island only enhances.
+
+@param listId DOM id of the list container.
+@returns One handle per `<details class="action-item">`.
+*/
 function collectCards(listId: string): CardRef[] {
   const list = document.querySelector(`#${CSS.escape(listId)}`);
   if (!list) return [];
@@ -76,15 +76,15 @@ function collectCards(listId: string): CardRef[] {
 }
 
 /**
- * Applies one filter state to the cards; see the header for the
- * match/order/open rules.
- *
- * @param cards From {@link collectCards}.
- * @param rawQuery The input's value, untrimmed.
- * @param onlyDestructive The "destructive only" toggle.
- * @param onlyReadOnly The "read-only only" toggle.
- * @returns How many cards stay visible.
- */
+Applies one filter state to the cards; see the header for the
+match/order/open rules.
+
+@param cards From {@link collectCards}.
+@param rawQuery The input's value, untrimmed.
+@param onlyDestructive The "destructive only" toggle.
+@param onlyReadOnly The "read-only only" toggle.
+@returns How many cards stay visible.
+*/
 function applyFilter(
   cards: readonly CardRef[],
   rawQuery: string,
@@ -118,9 +118,9 @@ function applyFilter(
 }
 
 /**
- * Opens and scrolls to the action the URL hash names, if any.
- * decodeURIComponent in case the client encodes the dot in the ids.
- */
+Opens and scrolls to the action the URL hash names, if any.
+decodeURIComponent in case the client encodes the dot in the ids.
+*/
 function openHashTarget(): void {
   const hash = decodeURIComponent(globalThis.location.hash.slice(1));
   if (!hash) return;
@@ -132,12 +132,12 @@ function openHashTarget(): void {
 }
 
 /**
- * Filter bar over the SSR'd action list of one domain page.
- *
- * @param props `lang` for the UI strings, `listId` naming the DOM container
- *   whose `<details>` it filters, `total` for the "{shown} of {total}" count.
- * @returns The controls once hydrated; `null` during SSR.
- */
+Filter bar over the SSR'd action list of one domain page.
+
+@param props `lang` for the UI strings, `listId` naming the DOM container
+  whose `<details>` it filters, `total` for the "{shown} of {total}" count.
+@returns The controls once hydrated; `null` during SSR.
+*/
 export default function DomainActionsFilter({
   lang,
   listId,

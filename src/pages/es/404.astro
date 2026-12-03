@@ -1,21 +1,21 @@
 ---
 /**
- * The Spanish 404 body, served by nginx for `/es/…` only.
- *
- * The root 404 is bilingual on purpose: when an address exists nowhere,
- * nginx cannot know which language you were browsing in, so that page runs
- * English with the Spanish beside it. Under `/es/` it does know — the path
- * prefix says so — and serving a `lang="en"` document with an English title
- * there was the last bilingual inconsistency on the site.
- *
- * Same structure and same styles as `src/pages/404.astro` with the two
- * languages swapped: Spanish leads, English sits beside it carrying its own
- * `lang` so a screen reader pronounces each correctly. Still `errorPage`, so
- * it declares no identity, announces no markdown twin, and answers noindex.
- *
- * The build writes it to `/es/404/index.html` (directory format), which is
- * the path the vhost's `$mcp_404_body` map names.
- */
+The Spanish 404 body, served by nginx for `/es/…` only.
+
+The root 404 is bilingual on purpose: when an address exists nowhere,
+nginx cannot know which language you were browsing in, so that page runs
+English with the Spanish beside it. Under `/es/` it does know — the path
+prefix says so — and serving a `lang="en"` document with an English title
+there was the last bilingual inconsistency on the site.
+
+Same structure and same styles as `src/pages/404.astro` with the two
+languages swapped: Spanish leads, English sits beside it carrying its own
+`lang` so a screen reader pronounces each correctly. Still `errorPage`, so
+it declares no identity, announces no markdown twin, and answers noindex.
+
+The build writes it to `/es/404/index.html` (directory format), which is
+the path the vhost's `$mcp_404_body` map names.
+*/
 import { ui } from "../../i18n/ui";
 import Base from "../../layouts/Base.astro";
 ---

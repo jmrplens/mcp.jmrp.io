@@ -1,18 +1,18 @@
 /**
- * The action count is data, never prose.
- *
- * GEO audit #4 (2026-09-22): `catalogTokenNote`, the paragraph written to be
- * quotable about why three figures for the same catalog coexist, said "this
- * deployment publishes 747" on 118 served files while the heading two lines
- * above, the 28 `ItemList`s, `/servers.json`, `llms.txt` and `llms-full.txt`
- * all said 765. #45 had grown the catalog; the hand-typed figure stayed. A
- * model reading the page saw two numbers from the same author for the same
- * thing and no way to pick one.
- *
- * So the note carries a `{count}` placeholder that every consumer fills from
- * `actionCatalogs()[id].meta.actionCount`, and no string in the servers page
- * may spell the live figure (or the stale one) by hand.
- */
+The action count is data, never prose.
+
+GEO audit #4 (2026-09-22): `catalogTokenNote`, the paragraph written to be
+quotable about why three figures for the same catalog coexist, said "this
+deployment publishes 747" on 118 served files while the heading two lines
+above, the 28 `ItemList`s, `/servers.json`, `llms.txt` and `llms-full.txt`
+all said 765. #45 had grown the catalog; the hand-typed figure stayed. A
+model reading the page saw two numbers from the same author for the same
+thing and no way to pick one.
+
+So the note carries a `{count}` placeholder that every consumer fills from
+`actionCatalogs()[id].meta.actionCount`, and no string in the servers page
+may spell the live figure (or the stale one) by hand.
+*/
 import assert from "node:assert/strict";
 import { test } from "node:test";
 

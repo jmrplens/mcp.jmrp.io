@@ -1,24 +1,24 @@
 /**
- * Each language's social (Open Graph) card: `/og-en.png` and `/og-es.png`.
- *
- * Generated at build time from an SVG rasterized with sharp (librsvg), with no
- * headless browser or header in between. The content comes from the SAME
- * sources as the page — `src/i18n/ui.ts` and `src/data/servers.ts` — so
- * registering a new MCP puts it on the card too.
- *
- * TYPOGRAPHY: librsvg resolves families through fontconfig, that is with the
- * fonts installed on the machine doing the build. The site's own (Space
- * Grotesk / IBM Plex) reach the browser as `woff2` served by Astro, a format
- * fontconfig does not consume, so the card uses the first available family
- * from a fallback list. This is not an oversight: it is the price of not
- * dragging in satori plus an embedded `.ttf` for two static images.
- *
- * If NO family resolves, librsvg draws no glyphs and the card would come out
- * with its background and lines but not a single word. That cannot pass
- * silently, so {@link renderCard} compares the render against the same scene
- * with no text: if they are identical, not one letter was painted and the
- * build stops.
- */
+Each language's social (Open Graph) card: `/og-en.png` and `/og-es.png`.
+
+Generated at build time from an SVG rasterized with sharp (librsvg), with no
+headless browser or header in between. The content comes from the SAME
+sources as the page — `src/i18n/ui.ts` and `src/data/servers.ts` — so
+registering a new MCP puts it on the card too.
+
+TYPOGRAPHY: librsvg resolves families through fontconfig, that is with the
+fonts installed on the machine doing the build. The site's own (Space
+Grotesk / IBM Plex) reach the browser as `woff2` served by Astro, a format
+fontconfig does not consume, so the card uses the first available family
+from a fallback list. This is not an oversight: it is the price of not
+dragging in satori plus an embedded `.ttf` for two static images.
+
+If NO family resolves, librsvg draws no glyphs and the card would come out
+with its background and lines but not a single word. That cannot pass
+silently, so {@link renderCard} compares the render against the same scene
+with no text: if they are identical, not one letter was painted and the
+build stops.
+*/
 import type { APIRoute, GetStaticPaths } from "astro";
 import sharp from "sharp";
 
@@ -44,11 +44,11 @@ const COLOR = {
 } as const;
 
 /**
- * Escapes text for embedding in an XML node.
- *
- * @param value The text exactly as it comes from `ui.ts` or `servers.ts`.
- * @returns The same text without characters that could open or close tags.
- */
+Escapes text for embedding in an XML node.
+
+@param value The text exactly as it comes from `ui.ts` or `servers.ts`.
+@returns The same text without characters that could open or close tags.
+*/
 function xml(value: string): string {
   return value
     .replaceAll("&", "&amp;")
@@ -75,11 +75,11 @@ function grid(): string {
 }
 
 /**
- * Builds the card's SVG.
- *
- * @param lang The card's language.
- * @returns A complete SVG document, ready to rasterize.
- */
+Builds the card's SVG.
+
+@param lang The card's language.
+@returns A complete SVG document, ready to rasterize.
+*/
 function cardSvg(lang: Lang): string {
   const t = ui[lang];
   const { width, height } = OG_IMAGE_SIZE;
@@ -109,18 +109,18 @@ function cardSvg(lang: Lang): string {
 }
 
 /**
- * Renders the card and checks that glyphs were painted.
- *
- * The check is not idle paranoia: if fontconfig resolves no family, librsvg
- * draws the background and the lines and omits the text WITHOUT an error. The
- * card would sit empty in production and nobody would see it, because no test
- * of the page ever looks at a social image. Comparing against the render of
- * the same scene with no `<text>` nodes turns that failure into a broken
- * build.
- *
- * @param lang The card's language.
- * @returns The PNG's bytes.
- */
+Renders the card and checks that glyphs were painted.
+
+The check is not idle paranoia: if fontconfig resolves no family, librsvg
+draws the background and the lines and omits the text WITHOUT an error. The
+card would sit empty in production and nobody would see it, because no test
+of the page ever looks at a social image. Comparing against the render of
+the same scene with no `<text>` nodes turns that failure into a broken
+build.
+
+@param lang The card's language.
+@returns The PNG's bytes.
+*/
 async function renderCard(lang: Lang): Promise<Buffer> {
   const svg = cardSvg(lang);
   const withoutText = svg.replaceAll(/<text[\s\S]*?<\/text>/g, "");
@@ -143,11 +143,11 @@ export const getStaticPaths = (() =>
   LANGS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
 
 /**
- * Renders and returns the PNG for the route's language.
- *
- * @param context Astro's context; `params.lang` is the card's language.
- * @returns An `image/png` response carrying the rasterized card.
- */
+Renders and returns the PNG for the route's language.
+
+@param context Astro's context; `params.lang` is the card's language.
+@returns An `image/png` response carrying the rasterized card.
+*/
 export const GET: APIRoute = async ({ params }) => {
   const lang = params.lang as Lang;
   const png = await renderCard(lang);

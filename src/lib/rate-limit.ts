@@ -1,35 +1,35 @@
 /**
- * The inspector's handbrake: how many calls in a row it takes before it
- * stops itself.
- *
- * WHAT THIS IS AND IS NOT. It is not a security control and must not be
- * presented as one: it runs in the caller's own browser, so anyone who wants
- * around it opens devtools, or just uses `curl`. What it prevents is what
- * actually happens — an impatient finger on "Run", a tab left with a key
- * held down, or this inspector being the most convenient remote control in
- * the world for hammering someone else's endpoint from a page that invites
- * you to try. The real control is upstream, in the vhost.
- *
- * All state is in memory, deliberately. A counter in localStorage would
- * survive a reload and be harder to shake off, but /policies/ and
- * /internals/ promise this page writes nothing to the browser, and that
- * promise is worth more than a slightly more stubborn limiter.
- *
- * The functions are pure and state is passed in and handed back, so a whole
- * sequence can be tested by supplying instants rather than faking clocks.
- */
+The inspector's handbrake: how many calls in a row it takes before it
+stops itself.
+
+WHAT THIS IS AND IS NOT. It is not a security control and must not be
+presented as one: it runs in the caller's own browser, so anyone who wants
+around it opens devtools, or just uses `curl`. What it prevents is what
+actually happens — an impatient finger on "Run", a tab left with a key
+held down, or this inspector being the most convenient remote control in
+the world for hammering someone else's endpoint from a page that invites
+you to try. The real control is upstream, in the vhost.
+
+All state is in memory, deliberately. A counter in localStorage would
+survive a reload and be harder to shake off, but /policies/ and
+/internals/ promise this page writes nothing to the browser, and that
+promise is worth more than a slightly more stubborn limiter.
+
+The functions are pure and state is passed in and handed back, so a whole
+sequence can be tested by supplying instants rather than faking clocks.
+*/
 
 /** The four numbers that define the brake. */
 export interface LimiterConfig {
   /**
-   * Minimum spacing between two calls OF THE SAME KIND.
-   *
-   * Same kind, deliberately. The first version applied this to any two calls
-   * and it braked the ordinary sequence — load the tool list, pick one, run
-   * it — because those land within a few hundred milliseconds of each other
-   * and are all legitimate. What this is for is the double-click and the
-   * held-down key, and both of those repeat one method.
-   */
+  Minimum spacing between two calls OF THE SAME KIND.
+  
+  Same kind, deliberately. The first version applied this to any two calls
+  and it braked the ordinary sequence — load the tool list, pick one, run
+  it — because those land within a few hundred milliseconds of each other
+  and are all legitimate. What this is for is the double-click and the
+  held-down key, and both of those repeat one method.
+  */
   minGapMs: number;
   /** Sliding window the calls are counted over. */
   windowMs: number;
@@ -40,14 +40,14 @@ export interface LimiterConfig {
 }
 
 /**
- * Defaults calibrated against human use, not against the server's ceiling.
- *
- * Someone poking at the inspector fires a call every few seconds: read the
- * answer, change an argument, try again. Ten in twenty seconds is already
- * faster than that and still bothers nobody; going past it takes intent. The
- * minimum gap is separate, and exists for the double-click and the held-down
- * Enter key.
- */
+Defaults calibrated against human use, not against the server's ceiling.
+
+Someone poking at the inspector fires a call every few seconds: read the
+answer, change an argument, try again. Ten in twenty seconds is already
+faster than that and still bothers nobody; going past it takes intent. The
+minimum gap is separate, and exists for the double-click and the held-down
+Enter key.
+*/
 export const DEFAULT_LIMITS: LimiterConfig = {
   minGapMs: 400,
   windowMs: 20_000,
@@ -86,18 +86,18 @@ export type Decision =
     };
 
 /**
- * Decides whether a call goes out, and returns the resulting state.
- *
- * Returning the state rather than mutating it is what lets a whole sequence
- * be tested by supplying instants by hand.
- *
- * @param state The previous state.
- * @param now This attempt's instant, in milliseconds.
- * @param key What kind of call this is; the gap rule only compares like
- *   with like, so chaining different methods is never braked.
- * @param config Limits to apply.
- * @returns The verdict and the next state.
- */
+Decides whether a call goes out, and returns the resulting state.
+
+Returning the state rather than mutating it is what lets a whole sequence
+be tested by supplying instants by hand.
+
+@param state The previous state.
+@param now This attempt's instant, in milliseconds.
+@param key What kind of call this is; the gap rule only compares like
+  with like, so chaining different methods is never braked.
+@param config Limits to apply.
+@returns The verdict and the next state.
+*/
 export function attempt(
   state: LimiterState,
   now: number,

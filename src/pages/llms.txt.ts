@@ -1,9 +1,9 @@
 /**
- * `/llms.txt` — the site's index for generative engines (llmstxt.org).
- *
- * The content is generated in `src/lib/llms.ts` from `servers.ts` and `ui.ts`;
- * it is not written by hand.
- */
+`/llms.txt` — the site's index for generative engines (llmstxt.org).
+
+The content is generated in `src/lib/llms.ts` from `servers.ts` and `ui.ts`;
+it is not written by hand.
+*/
 import type { APIRoute } from "astro";
 
 import { buildLlmsTxt } from "../lib/llms";

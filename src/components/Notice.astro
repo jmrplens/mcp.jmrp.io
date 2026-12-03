@@ -1,17 +1,17 @@
 ---
 /**
- * A server notice's body. It lives inside a `<details>` whose `<summary>`
- * carries the title as an `<h4>` (dropped a level from `<h3>` when the server's
- * name in ServerCard.astro went from `<h2>` to `<h3>`), so only paragraphs and
- * bullets go here.
- *
- * It is a `<div>`, not an `<aside>`, and that matters more than it looks:
- * readability-style extractors — the pipeline feeding RAG and agents — treat
- * `<aside>` as complementary content and PRUNE it. With `<aside>`, 67% of the
- * page's text (limits, token policy, legal disclaimer) disappeared from the
- * extraction; measured, not assumed. And it was semantically wrong too: these
- * notices are not tangential, they are the card's central content.
- */
+A server notice's body. It lives inside a `<details>` whose `<summary>`
+carries the title as an `<h4>` (dropped a level from `<h3>` when the server's
+name in ServerCard.astro went from `<h2>` to `<h3>`), so only paragraphs and
+bullets go here.
+
+It is a `<div>`, not an `<aside>`, and that matters more than it looks:
+readability-style extractors — the pipeline feeding RAG and agents — treat
+`<aside>` as complementary content and PRUNE it. With `<aside>`, 67% of the
+page's text (limits, token policy, legal disclaimer) disappeared from the
+extraction; measured, not assumed. And it was semantically wrong too: these
+notices are not tangential, they are the card's central content.
+*/
 import type { McpNotice } from "../data/servers";
 import type { Lang } from "../i18n/ui";
 

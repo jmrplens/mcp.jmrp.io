@@ -18,26 +18,26 @@ import ArgsForm from "./ArgsForm";
 import type { Status } from "./use-mcp-call";
 
 /**
- * Pieces of the inspector that only render.
- *
- * They live outside `Inspector.tsx` because the component's JSX had built up
- * ~26 decision points — every ternary and every `&&` counts — and with that it
- * went past the cognitive complexity Sonar allows. None of these holds state:
- * they are handed what is already computed and return markup.
- */
+Pieces of the inspector that only render.
+
+They live outside `Inspector.tsx` because the component's JSX had built up
+~26 decision points — every ternary and every `&&` counts — and with that it
+went past the cognitive complexity Sonar allows. None of these holds state:
+they are handed what is already computed and return markup.
+*/
 
 /**
- * The chosen tool's argument schema.
- *
- * Without this the visitor guesses the arguments: a search with `limit` is
- * rejected with "unexpected additional properties", and one with no arguments
- * with "query is required". The table says what it accepts and what is
- * required.
- *
- * @param props.tool The chosen tool, or `null` when there is none yet.
- * @param props.lang The page's language.
- * @returns The schema table, or nothing when there is no tool.
- */
+The chosen tool's argument schema.
+
+Without this the visitor guesses the arguments: a search with `limit` is
+rejected with "unexpected additional properties", and one with no arguments
+with "query is required". The table says what it accepts and what is
+required.
+
+@param props.tool The chosen tool, or `null` when there is none yet.
+@param props.lang The page's language.
+@returns The schema table, or nothing when there is no tool.
+*/
 export function ToolSchema({
   tool,
   lang,
@@ -113,17 +113,17 @@ export function ToolSchema({
 }
 
 /**
- * The last call's summary: the only region that is announced.
- *
- * The `aria-live` used to live on the dump's `<pre>`, so a screen reader read
- * 43,000 characters in one go, twice per action. Four facts fit here, and a
- * success is told apart from the three kinds of failure.
- *
- * @param props.status The last call's result, or `null` when there is none.
- * @param props.copyNote The copy button's fleeting notice.
- * @param props.lang The page's language.
- * @returns The status line.
- */
+The last call's summary: the only region that is announced.
+
+The `aria-live` used to live on the dump's `<pre>`, so a screen reader read
+43,000 characters in one go, twice per action. Four facts fit here, and a
+success is told apart from the three kinds of failure.
+
+@param props.status The last call's result, or `null` when there is none.
+@param props.copyNote The copy button's fleeting notice.
+@param props.lang The page's language.
+@returns The status line.
+*/
 export function StatusLine({
   status,
   copyNote,
@@ -175,16 +175,16 @@ export function StatusLine({
 }
 
 /**
- * The list of what the server offers in the active tab.
- *
- * This used to be a button that dumped JSON: you could see there were 37
- * prompts and could do nothing with them. Here each entry is selectable and
- * shows its description, which is what lets someone choose without knowing the
- * catalog by heart.
- *
- * @param props The three catalogs' state and the selection handlers.
- * @returns The active catalog's picker.
- */
+The list of what the server offers in the active tab.
+
+This used to be a button that dumped JSON: you could see there were 37
+prompts and could do nothing with them. Here each entry is selectable and
+shows its description, which is what lets someone choose without knowing the
+catalog by heart.
+
+@param props The three catalogs' state and the selection handlers.
+@returns The active catalog's picker.
+*/
 export function Catalog({
   tab,
   tools,
@@ -210,9 +210,9 @@ export function Catalog({
   resources: McpResource[];
   templates: McpResourceTemplate[];
   /**
-   * The server answered this tab's list method with -32601: the category does
-   * not exist on it. Shown as a statement, not as the raw error it used to be.
-   */
+  The server answered this tab's list method with -32601: the category does
+  not exist on it. Shown as a statement, not as the raw error it used to be.
+  */
   notOffered: boolean;
   toolName: string;
   promptName: string;
@@ -375,19 +375,19 @@ export function Catalog({
 }
 
 /**
- * The two documents an `initialize` result carries: the instructions, and the
- * rest of what the server says about itself.
- *
- * Both come from one call, so the load button is the same for both tabs and
- * the answer is kept per server: switching between the two does not ask
- * again. The instructions render as Markdown because that is how servers
- * write them — libgen's is a numbered WORKFLOW, gitlab's a set of headed
- * sections — and read as a wall of escaped `\n` in the raw JSON, which until
- * this tab existed was the only place they could be seen.
- *
- * @param props What to show, and the state of the one call behind it.
- * @returns The active document.
- */
+The two documents an `initialize` result carries: the instructions, and the
+rest of what the server says about itself.
+
+Both come from one call, so the load button is the same for both tabs and
+the answer is kept per server: switching between the two does not ask
+again. The instructions render as Markdown because that is how servers
+write them — libgen's is a numbered WORKFLOW, gitlab's a set of headed
+sections — and read as a wall of escaped `\n` in the raw JSON, which until
+this tab existed was the only place they could be seen.
+
+@param props What to show, and the state of the one call behind it.
+@returns The active document.
+*/
 export function ServerDocPanel({
   tab,
   doc,
@@ -498,16 +498,16 @@ export function ServerDocPanel({
 }
 
 /**
- * The invocation panel: a header for what is chosen, the form and the button.
- *
- * Outside the component for the same reason as the others: every JSX branch
- * adds complexity, and with the three tabs the inspector went over again. It
- * also keeps together what tools and prompts share, since they are invoked the
- * same way apart from the method's name.
- *
- * @param props What is chosen, the form's state and the handlers.
- * @returns The panel, or nothing when nothing is chosen.
- */
+The invocation panel: a header for what is chosen, the form and the button.
+
+Outside the component for the same reason as the others: every JSX branch
+adds complexity, and with the three tabs the inspector went over again. It
+also keeps together what tools and prompts share, since they are invoked the
+same way apart from the method's name.
+
+@param props What is chosen, the form's state and the handlers.
+@returns The panel, or nothing when nothing is chosen.
+*/
 export function InvokePanel({
   kind,
   name,
@@ -531,10 +531,10 @@ export function InvokePanel({
   name: string;
   description?: string;
   /**
-   * "Exactly one of: md5 | id | doi" — pre-formatted by the caller from
-   * requirementGroups(), because the form itself cannot mark any single
-   * field required when the requirement is a GROUP.
-   */
+  "Exactly one of: md5 | id | doi" — pre-formatted by the caller from
+  requirementGroups(), because the form itself cannot mark any single
+  field required when the requirement is a GROUP.
+  */
   requirementNote?: string;
   /** Whole calls the schema offers (JSON Schema `examples`), one button each. */
   examples?: Record<string, unknown>[];

@@ -1,21 +1,21 @@
 /**
- * The inspector's "sign in with GitLab" button.
- *
- * It renders only when a server declares `oauth.inspector`, and for two weeks
- * gitlab did not: the block was commented out on 2026-08-28 because the
- * server then refused a `read_api` token at the door (-40300, "does not carry
- * the api scope that this deployment requires"), even on `initialize`. The
- * server was fixed the same day (ADR-0018: admission asks for the minimum
- * scope, writes are gated per action), but the comment waited for someone to
- * notice, and nothing here would have told them. The button just was not
- * there.
- *
- * So this pins the button's existence, and above all the property the whole
- * second application exists for: it asks for `read_api` and nothing else.
- * A web page holding a token that can write to someone's entire GitLab is the
- * outcome it was registered to avoid, and a slip back to `api` would go
- * unnoticed exactly the way the removal did.
- */
+The inspector's "sign in with GitLab" button.
+
+It renders only when a server declares `oauth.inspector`, and for two weeks
+gitlab did not: the block was commented out on 2026-08-28 because the
+server then refused a `read_api` token at the door (-40300, "does not carry
+the api scope that this deployment requires"), even on `initialize`. The
+server was fixed the same day (ADR-0018: admission asks for the minimum
+scope, writes are gated per action), but the comment waited for someone to
+notice, and nothing here would have told them. The button just was not
+there.
+
+So this pins the button's existence, and above all the property the whole
+second application exists for: it asks for `read_api` and nothing else.
+A web page holding a token that can write to someone's entire GitLab is the
+outcome it was registered to avoid, and a slip back to `api` would go
+unnoticed exactly the way the removal did.
+*/
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";

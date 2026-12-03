@@ -1,44 +1,44 @@
 /**
- * Quality Assurance Orchestrator (Verify)
- *
- * Ported from jmrp.io's runner: the step machinery below (runStep,
- * runParallel, printSummary) is that file unchanged. What differs is the
- * pipeline, because this repo differs in three ways.
- *
- * Pipeline shape:
- *   1. Static phase  — Astro Check, ESLint, Prettier, Stylelint, CSpell,
- *      JSDoc coverage, identity sync. These never touch the build output, so
- *      they run concurrently via `Promise.allSettled`, accumulating every
- *      failure. If any fail the run stops here — no build is started.
- *   2. Build phase   — serial, hard stop.
- *   3. Dist phase    — unit tests, HTML5 validation, Lychee. Read-only over
- *      the build output, so concurrent and accumulating.
- *   4. Sonar phase   — serial, non-blocking: the scanner only warns, and the
- *      issues step is recorded but never blocks E2E.
- *   5. E2E phase     — Playwright, serial, always last.
- *
- * Three deliberate departures from jmrp.io:
- *
- *   - It does NOT deploy. `pnpm build` on this repo swaps the `dist` symlink
- *     and runs deploy-live-mcp.mjs, so jmrp.io's shape — verify by running
- *     the real build — would publish to production every time anyone
- *     validated anything. This builds into the inactive colour and stops
- *     there, leaving the live site on whatever it was already serving.
- *
- *   - Because of that, the dist phase cannot read `dist/`: that symlink still
- *     points at the PREVIOUS build. The runner captures the directory the
- *     build actually wrote to and exports it as `DIST_DIR`, which every
- *     downstream step honours. Checking `dist/` here would silently validate
- *     the last deploy instead of the code in the working tree.
- *
- *   - The unit tests run in the dist phase, not the static one. Seven of them
- *     assert over the build output (`seo-artifacts`, `jsonld`, `server-cards`
- *     and friends), so running them before the build would check stale files.
- *
- * The final report lists every failed step gathered across all phases, so a
- * single run surfaces the complete picture rather than one failure per
- * fix-and-rerun cycle.
- */
+Quality Assurance Orchestrator (Verify)
+
+Ported from jmrp.io's runner: the step machinery below (runStep,
+runParallel, printSummary) is that file unchanged. What differs is the
+pipeline, because this repo differs in three ways.
+
+Pipeline shape:
+  1. Static phase  — Astro Check, ESLint, Prettier, Stylelint, CSpell,
+     JSDoc coverage, identity sync. These never touch the build output, so
+     they run concurrently via `Promise.allSettled`, accumulating every
+     failure. If any fail the run stops here — no build is started.
+  2. Build phase   — serial, hard stop.
+  3. Dist phase    — unit tests, HTML5 validation, Lychee. Read-only over
+     the build output, so concurrent and accumulating.
+  4. Sonar phase   — serial, non-blocking: the scanner only warns, and the
+     issues step is recorded but never blocks E2E.
+  5. E2E phase     — Playwright, serial, always last.
+
+Three deliberate departures from jmrp.io:
+
+  - It does NOT deploy. `pnpm build` on this repo swaps the `dist` symlink
+    and runs deploy-live-mcp.mjs, so jmrp.io's shape — verify by running
+    the real build — would publish to production every time anyone
+    validated anything. This builds into the inactive colour and stops
+    there, leaving the live site on whatever it was already serving.
+
+  - Because of that, the dist phase cannot read `dist/`: that symlink still
+    points at the PREVIOUS build. The runner captures the directory the
+    build actually wrote to and exports it as `DIST_DIR`, which every
+    downstream step honours. Checking `dist/` here would silently validate
+    the last deploy instead of the code in the working tree.
+
+  - The unit tests run in the dist phase, not the static one. Seven of them
+    assert over the build output (`seo-artifacts`, `jsonld`, `server-cards`
+    and friends), so running them before the build would check stale files.
+
+The final report lists every failed step gathered across all phases, so a
+single run surfaces the complete picture rather than one failure per
+fix-and-rerun cycle.
+*/
 
 import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
@@ -66,38 +66,38 @@ const colors = {
 };
 
 /**
- * @typedef {object} StepResult
- * @property {string} name - Step name, as passed to {@link runStep}.
- * @property {boolean} success - Whether the step passed (or was skipped).
- * @property {boolean} [skipped] - Whether the step's condition was falsy.
- * @property {number|null} [status] - Process exit code (`null` if it never
- *   spawned, e.g. command not found).
- * @property {string} [output] - Captured stdout+stderr (only present when
- *   `stream` is false).
- */
+@typedef {object} StepResult
+@property {string} name - Step name, as passed to {@link runStep}.
+@property {boolean} success - Whether the step passed (or was skipped).
+@property {boolean} [skipped] - Whether the step's condition was falsy.
+@property {number|null} [status] - Process exit code (`null` if it never
+  spawned, e.g. command not found).
+@property {string} [output] - Captured stdout+stderr (only present when
+  `stream` is false).
+*/
 
 /**
- * Runs a single verification step as a child process and resolves with its
- * outcome — it never rejects and never throws synchronously, so it composes
- * cleanly with `Promise.allSettled` for parallel phases. In particular, a
- * `condition` function that throws is caught and reported as a failed step
- * rather than escaping the (synchronous) `Array.prototype.map` call in
- * {@link runParallel}, which would otherwise abort the remaining steps in
- * that batch before they even ran.
- *
- * Two output modes:
- * - `stream: false` (default) — output is captured silently and only
- *   printed if the step fails. Required for steps that run concurrently
- *   with others, so their output doesn't interleave.
- * - `stream: true` — output is inherited live (used for the single, serial
- *   Build and E2E steps, where seeing progress matters more than avoiding
- *   interleaving).
- *
- * @param {string} name - Human-readable step name for logging.
- * @param {string} command - Shell command to execute.
- * @param {{condition?: boolean|(() => boolean), stream?: boolean}} [options]
- * @returns {Promise<StepResult>}
- */
+Runs a single verification step as a child process and resolves with its
+outcome — it never rejects and never throws synchronously, so it composes
+cleanly with `Promise.allSettled` for parallel phases. In particular, a
+`condition` function that throws is caught and reported as a failed step
+rather than escaping the (synchronous) `Array.prototype.map` call in
+{@link runParallel}, which would otherwise abort the remaining steps in
+that batch before they even ran.
+
+Two output modes:
+- `stream: false` (default) — output is captured silently and only
+  printed if the step fails. Required for steps that run concurrently
+  with others, so their output doesn't interleave.
+- `stream: true` — output is inherited live (used for the single, serial
+  Build and E2E steps, where seeing progress matters more than avoiding
+  interleaving).
+
+@param {string} name - Human-readable step name for logging.
+@param {string} command - Shell command to execute.
+@param {{condition?: boolean|(() => boolean), stream?: boolean}} [options]
+@returns {Promise<StepResult>}
+*/
 function runStep(name, command, options = {}) {
   const { stream = false } = options;
   let condition;
@@ -176,12 +176,12 @@ function runStep(name, command, options = {}) {
 }
 
 /**
- * Runs a group of steps concurrently, capturing every outcome regardless of
- * individual failures.
- *
- * @param {{name: string, command: string, condition?: boolean|(() => boolean)}[]} stepDefs
- * @returns {Promise<StepResult[]>}
- */
+Runs a group of steps concurrently, capturing every outcome regardless of
+individual failures.
+
+@param {{name: string, command: string, condition?: boolean|(() => boolean)}[]} stepDefs
+@returns {Promise<StepResult[]>}
+*/
 async function runParallel(stepDefs) {
   const settled = await Promise.allSettled(
     stepDefs.map((s) => runStep(s.name, s.command, { condition: s.condition })),
@@ -199,13 +199,13 @@ async function runParallel(stepDefs) {
 }
 
 /**
- * Prints the final pass/fail banner, listing every failed step gathered so
- * far (not just the first one).
- *
- * @param {StepResult[]} failedSteps
- * @param {string} duration - Elapsed seconds, formatted.
- * @returns {boolean} `true` when there were no failures.
- */
+Prints the final pass/fail banner, listing every failed step gathered so
+far (not just the first one).
+
+@param {StepResult[]} failedSteps
+@param {string} duration - Elapsed seconds, formatted.
+@returns {boolean} `true` when there were no failures.
+*/
 function printSummary(failedSteps, duration) {
   console.log(
     `${colors.magenta}${colors.bright}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${colors.reset}`,
@@ -233,11 +233,11 @@ function printSummary(failedSteps, duration) {
 }
 
 /**
- * Main verification suite orchestrator. Runs the static, build, dist, Sonar
- * and E2E phases in order and prints a final report.
- *
- * @returns {Promise<boolean>} `true` if all checks pass, `false` otherwise.
- */
+Main verification suite orchestrator. Runs the static, build, dist, Sonar
+and E2E phases in order and prints a final report.
+
+@returns {Promise<boolean>} `true` if all checks pass, `false` otherwise.
+*/
 async function runVerify() {
   const startTime = Date.now();
   const elapsed = () => ((Date.now() - startTime) / 1000).toFixed(2);

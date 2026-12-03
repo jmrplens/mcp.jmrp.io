@@ -1,19 +1,19 @@
 ---
 /**
- * One server's detail page (`/servers/<id>/`): its Server Card, laid out for
- * reading and linking rather than as raw JSON: identity, then every tool,
- * prompt, resource and resource template it publishes, each one linking
- * straight into the inspector preconfigured to it. See
- * `.superpowers/sdd/servers-section-spec.md` for the full rationale.
- *
- * `inputSchema`/`outputSchema` are deliberately absent: `server-cards.ts`'s
- * curated `serverCards` already strips them (see that module's header
- * comment); the live inspector is where a client inspects the real schema.
- *
- * Only `id` is a prop, like every other page component on this site; `lang`
- * comes from the URL, not a parameter, so the mirrored `src/pages/es/`
- * route stays byte-identical to its English counterpart.
- */
+One server's detail page (`/servers/<id>/`): its Server Card, laid out for
+reading and linking rather than as raw JSON: identity, then every tool,
+prompt, resource and resource template it publishes, each one linking
+straight into the inspector preconfigured to it. See
+`.superpowers/sdd/servers-section-spec.md` for the full rationale.
+
+`inputSchema`/`outputSchema` are deliberately absent: `server-cards.ts`'s
+curated `serverCards` already strips them (see that module's header
+comment); the live inspector is where a client inspects the real schema.
+
+Only `id` is a prop, like every other page component on this site; `lang`
+comes from the URL, not a parameter, so the mirrored `src/pages/es/`
+route stays byte-identical to its English counterpart.
+*/
 import type {
   CardPromptArgument,
   PromptSummary,
@@ -82,14 +82,14 @@ const policiesHref = new URL(pageUrl(lang, "policies")).pathname;
 const inspectorOverviewHref = `${inspectorBase}?server=${id}`;
 
 /**
- * Deep link into the inspector, preconfigured to one tool/prompt/resource.
- *
- * @param tab Which inspector tab holds this entry.
- * @param name The tool/prompt name, or (for a resource) its URI. Resource
- *   templates have no matching tab, so callers never pass one for them.
- * @returns Relative URL, same-origin, never absolute (see other pages'
- *   `Href` comments for why).
- */
+Deep link into the inspector, preconfigured to one tool/prompt/resource.
+
+@param tab Which inspector tab holds this entry.
+@param name The tool/prompt name, or (for a resource) its URI. Resource
+  templates have no matching tab, so callers never pass one for them.
+@returns Relative URL, same-origin, never absolute (see other pages'
+  `Href` comments for why).
+*/
 function inspectorHref(
   tab: "tools" | "prompts" | "resources",
   name: string,
@@ -98,8 +98,8 @@ function inspectorHref(
 }
 
 /** One entry, with its anchor id and chip label precomputed ONCE: the
- * article's `id` and the matching chip's `href` both read off this same
- * value, so the two can never drift apart. */
+article's `id` and the matching chip's `href` both read off this same
+value, so the two can never drift apart. */
 interface Entry<T> {
   id: string;
   label: string;
@@ -257,24 +257,24 @@ const authText = card.authentication.required
 const authSchemes = card.authentication.schemes;
 
 /**
- * One card description, split into the paragraphs its author actually wrote.
- *
- * SEP-1649 descriptions are plain text, and a server that structures a long
- * one structures it with blank lines: libgen's `search` publishes four
- * paragraphs. Rendered into a single `<p>`, HTML collapses those breaks and
- * the whole thing arrives as one undifferentiated block, which is half of
- * the "wall of text" the 2026-08-24 audit measured on this page.
- *
- * Splits on blank lines and NOTHING else. Not on sentences, not on the
- * "x then y then z" fallback chains inside `download`'s 359-word paragraph:
- * this text is a verbatim pass-through of what the server publishes (see this
- * module's header comment), and choosing where a third party's prose breaks
- * is authoring it, not rendering it. That paragraph is fixed where it is
- * written (in `libgen-mcp`), not here; see `plan/PLAN-REMEDIACION-2026-08-24.md`.
- *
- * @param text The description exactly as the Server Card publishes it.
- * @returns One entry per paragraph, blank ones dropped.
- */
+One card description, split into the paragraphs its author actually wrote.
+
+SEP-1649 descriptions are plain text, and a server that structures a long
+one structures it with blank lines: libgen's `search` publishes four
+paragraphs. Rendered into a single `<p>`, HTML collapses those breaks and
+the whole thing arrives as one undifferentiated block, which is half of
+the "wall of text" the 2026-08-24 audit measured on this page.
+
+Splits on blank lines and NOTHING else. Not on sentences, not on the
+"x then y then z" fallback chains inside `download`'s 359-word paragraph:
+this text is a verbatim pass-through of what the server publishes (see this
+module's header comment), and choosing where a third party's prose breaks
+is authoring it, not rendering it. That paragraph is fixed where it is
+written (in `libgen-mcp`), not here; see `plan/PLAN-REMEDIACION-2026-08-24.md`.
+
+@param text The description exactly as the Server Card publishes it.
+@returns One entry per paragraph, blank ones dropped.
+*/
 function descriptionParagraphs(text: string): string[] {
   return text
     .split(/\n{2,}/)
@@ -283,22 +283,22 @@ function descriptionParagraphs(text: string): string[] {
 }
 
 /**
- * A paragraph's lines, for rendering single line breaks as explicit `<br />`.
- *
- * The first version kept the raw `\n` inside the `<p>` and relied on
- * `white-space: pre-line` to honour them: correct against the source, and
- * useless against the BUILD: the post-build HTML minifier collapses
- * whitespace inside text nodes, so the served page carried zero line breaks
- * and pre-line had nothing left to preserve. The gitlab `instructions` block
- * (numbered steps separated by single `\n`) rendered as one run-on wall.
- * An explicit `<br />` is markup, not whitespace: the minifier keeps it.
- */
+A paragraph's lines, for rendering single line breaks as explicit `<br />`.
+
+The first version kept the raw `\n` inside the `<p>` and relied on
+`white-space: pre-line` to honour them: correct against the source, and
+useless against the BUILD: the post-build HTML minifier collapses
+whitespace inside text nodes, so the served page carried zero line breaks
+and pre-line had nothing left to preserve. The gitlab `instructions` block
+(numbered steps separated by single `\n`) rendered as one run-on wall.
+An explicit `<br />` is markup, not whitespace: the minifier keeps it.
+*/
 function paragraphLines(paragraph: string): string[] {
   return paragraph.split("\n").map((line) => line.trim());
 }
 
 /** True if an argument declares itself required: `arguments[].required` is
- * omitted (not sent as `false`) when optional, see `CardPromptArgument`. */
+omitted (not sent as `false`) when optional, see `CardPromptArgument`. */
 function isRequired(arg: CardPromptArgument): boolean {
   return arg.required === true;
 }
@@ -328,22 +328,22 @@ const websiteUrl =
 interface AnnotationChip {
   label: string;
   /** `destructive` is the one hint that must visually stand out (see
-   * `.a-chip--destructive` below). Every other hint is purely informative. */
+  `.a-chip--destructive` below). Every other hint is purely informative. */
   variant: "info" | "destructive";
 }
 
 /**
- * The behavioural chips for one tool, in the order the spec lists them:
- * read-only, destructive, idempotent, external network.
- *
- * Only hints the card sets to `true` get a chip: SEP-1649 leaves every hint
- * optional and non-`true` (absent or `false`) is "nothing declared", not
- * "declared safe": there is nothing worth asserting about a tool either way.
- * A tool whose card carries no `annotations` object at all gets no chips,
- * the author's decision for a server that has not published any yet. Both of
- * today's servers already do: gitlab's `gitlab_execute_action` is exactly
- * the destructive+external-network case this exists for.
- */
+The behavioural chips for one tool, in the order the spec lists them:
+read-only, destructive, idempotent, external network.
+
+Only hints the card sets to `true` get a chip: SEP-1649 leaves every hint
+optional and non-`true` (absent or `false`) is "nothing declared", not
+"declared safe": there is nothing worth asserting about a tool either way.
+A tool whose card carries no `annotations` object at all gets no chips,
+the author's decision for a server that has not published any yet. Both of
+today's servers already do: gitlab's `gitlab_execute_action` is exactly
+the destructive+external-network case this exists for.
+*/
 function toolAnnotationChips(
   annotations: ToolAnnotationsSummary | undefined,
 ): AnnotationChip[] {

@@ -12,15 +12,15 @@ import {
 } from "./helpers";
 
 /**
- * What turns a JSON dump into a usable inspector: picking the tool from a list,
- * seeing which arguments it accepts, and telling a failure from a success.
- *
- * Every response is stubbed on purpose. These tests do not check that the MCPs
- * work — `inspector.spec.ts` does that against production — but that the
- * interface renders each case differently, and there are cases (an
- * `isError: true`, a 400, a request that never comes back) that cannot be
- * provoked at will against the real server.
- */
+What turns a JSON dump into a usable inspector: picking the tool from a list,
+seeing which arguments it accepts, and telling a failure from a success.
+
+Every response is stubbed on purpose. These tests do not check that the MCPs
+work — `inspector.spec.ts` does that against production — but that the
+interface renders each case differently, and there are cases (an
+`isError: true`, a 400, a request that never comes back) that cannot be
+provoked at will against the real server.
+*/
 
 /** A `tools/call` that fails INSIDE the tool: HTTP 200 and the shape of a `result`. */
 const TOOL_ERROR = {

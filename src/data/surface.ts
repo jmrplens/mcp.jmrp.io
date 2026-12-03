@@ -1,30 +1,30 @@
 /**
- * Typed view over the committed "surface" snapshots under
- * `src/data/surface/`: each server's `server/discover` result and the
- * reduced `gitlab://tools` action manifest.
- *
- * WHERE THE DATA COMES FROM
- * `scripts/sync-server-surface.mjs` refreshes these files on every build
- * (same pattern as `src/lib/identity.ts`: build-time fetch, committed
- * snapshot as the fallback for builds without network or secrets). The
- * extractor is the party that validates HARD before writing — whitelisted
- * projection, anti-leak guard, deterministic serialization — so this module
- * only re-checks the minimum it depends on.
- *
- * WHY `fs.readFileSync` AND NOT A STATIC `import ... with { type: "json" }`
- * A static import of a missing JSON file fails at resolve time and kills
- * the build. Absence here must DEGRADE instead: a checkout without the
- * snapshots (or with a corrupt one) still builds, the consuming page simply
- * renders without the surface section. Corruption reuses the same
- * degradation path as absence — a loud `console.warn` names the file and
- * the reason, and the caller gets `undefined`.
- *
- * THIS MODULE MUST NEVER BE IMPORTED FROM AN ISLAND (`ActionsSearch.tsx`,
- * `Inspector.tsx`): `node:fs` in a client bundle breaks the build — which
- * is, deliberately, the safety net that guarantees nobody does it by
- * accident. The search island gets its data injected by the SSR page, not
- * from this module.
- */
+Typed view over the committed "surface" snapshots under
+`src/data/surface/`: each server's `server/discover` result and the
+reduced `gitlab://tools` action manifest.
+
+WHERE THE DATA COMES FROM
+`scripts/sync-server-surface.mjs` refreshes these files on every build
+(same pattern as `src/lib/identity.ts`: build-time fetch, committed
+snapshot as the fallback for builds without network or secrets). The
+extractor is the party that validates HARD before writing — whitelisted
+projection, anti-leak guard, deterministic serialization — so this module
+only re-checks the minimum it depends on.
+
+WHY `fs.readFileSync` AND NOT A STATIC `import ... with { type: "json" }`
+A static import of a missing JSON file fails at resolve time and kills
+the build. Absence here must DEGRADE instead: a checkout without the
+snapshots (or with a corrupt one) still builds, the consuming page simply
+renders without the surface section. Corruption reuses the same
+degradation path as absence — a loud `console.warn` names the file and
+the reason, and the caller gets `undefined`.
+
+THIS MODULE MUST NEVER BE IMPORTED FROM AN ISLAND (`ActionsSearch.tsx`,
+`Inspector.tsx`): `node:fs` in a client bundle breaks the build — which
+is, deliberately, the safety net that guarantees nobody does it by
+accident. The search island gets its data injected by the SSR page, not
+from this module.
+*/
 import fs from "node:fs";
 import path from "node:path";
 
@@ -40,9 +40,9 @@ export interface SurfaceMeta {
 }
 
 /**
- * `serverInfo` flattened out of `result._meta` by the extractor, without
- * `icons` (those already live in `src/data/cards/<id>.json`).
- */
+`serverInfo` flattened out of `result._meta` by the extractor, without
+`icons` (those already live in `src/data/cards/<id>.json`).
+*/
 export interface DiscoverServerInfo {
   name: string;
   title?: string;
@@ -60,11 +60,11 @@ export interface DiscoverCapabilities {
 }
 
 /**
- * Curated `server/discover` snapshot. `instructions` is the verbatim text
- * the server hands to clients — the server page renders it as-is.
- * `ttlMs`/`cacheScope` are persisted as evidence; the cache hints are
- * honored by refreshing per build, not per request.
- */
+Curated `server/discover` snapshot. `instructions` is the verbatim text
+the server hands to clients — the server page renders it as-is.
+`ttlMs`/`cacheScope` are persisted as evidence; the cache hints are
+honored by refreshing per build, not per request.
+*/
 export interface DiscoverSnapshot {
   meta: SurfaceMeta;
   serverInfo: DiscoverServerInfo;
@@ -76,10 +76,10 @@ export interface DiscoverSnapshot {
 }
 
 /**
- * One `dynamic_action` from the manifest, fields verbatim upstream
- * (snake_case `read_only` included: this is a projection, not a
- * transformation).
- */
+One `dynamic_action` from the manifest, fields verbatim upstream
+(snake_case `read_only` included: this is a projection, not a
+transformation).
+*/
 export interface GitlabActionEntry {
   id: string;
   title: string;
@@ -87,23 +87,23 @@ export interface GitlabActionEntry {
   destructive: boolean;
   read_only: boolean;
   /**
-   * Full upstream description — the reference content the per-domain pages
-   * (`/servers/<id>/actions/<domain>/`) publish. The compact actions.json
-   * endpoint deliberately does NOT emit it: its projection is its own.
-   */
+  Full upstream description — the reference content the per-domain pages
+  (`/servers/<id>/actions/<domain>/`) publish. The compact actions.json
+  endpoint deliberately does NOT emit it: its projection is its own.
+  */
   description: string;
   /**
-   * Upstream `required_params`, verbatim; absent when the action takes none.
-   * 2.7.2 upgraded each entry from a bare name to `{name, type}` (at this
-   * site's request); `type` may still be absent for genuinely mixed-type
-   * params (`admin.feature_set`'s `value`).
-   */
+  Upstream `required_params`, verbatim; absent when the action takes none.
+  2.7.2 upgraded each entry from a bare name to `{name, type}` (at this
+  site's request); `type` may still be absent for genuinely mixed-type
+  params (`admin.feature_set`'s `value`).
+  */
   required_params?: GitlabActionParam[];
   /**
-   * Alternative requirement groups: at least ONE group must be fully
-   * provided, on top of `required_params`. E.g. snippet.create needs `title`
-   * plus (`file_name` + `content`) or (`files`).
-   */
+  Alternative requirement groups: at least ONE group must be fully
+  provided, on top of `required_params`. E.g. snippet.create needs `title`
+  plus (`file_name` + `content`) or (`files`).
+  */
   required_params_any_of?: GitlabActionParam[][];
   /** Canonical id this entry is a declared alias of (3 pairs in 2.7.2). */
   alias_of?: string;
@@ -132,12 +132,12 @@ export interface GitlabVisibleTool {
 }
 
 /**
- * Provenance of the reduced manifest. `entryCount` is the upstream count
- * (actions + the visible-tool entry the projection excludes);
- * `actionCount` is what `entries`/`domains` actually cover — the citable
- * figure. `cacheScope: "private"` records that the catalog is the surface
- * OF THE TOKEN used, not a universal one.
- */
+Provenance of the reduced manifest. `entryCount` is the upstream count
+(actions + the visible-tool entry the projection excludes);
+`actionCount` is what `entries`/`domains` actually cover — the citable
+figure. `cacheScope: "private"` records that the catalog is the surface
+OF THE TOKEN used, not a universal one.
+*/
 export interface GitlabActionsMeta {
   endpoint: string;
   resourceUri: string;
@@ -160,24 +160,24 @@ export interface GitlabActionsSnapshot {
 }
 
 /**
- * The tier gitlab.com resolves the build's token to: the action catalog is
- * that token's surface (`cacheScope: "private"`), so every count the site
- * publishes is this tier's, minus the administration domains.
- *
- * It was Free up to gitlab-mcp-server 3.2.0 (768 actions). 3.3.0 (#1273)
- * also reads the tier from the top-level groups a token belongs to, and the
- * build's token is a member of one whose plan carries Ultimate, so the same
- * token now resolves to Ultimate (977 actions). The manifest never names the
- * tier: tests/unit/catalog-count.test.mjs holds this value to the
- * Ultimate-only domains the committed catalog carries, and every string that
- * states it to this value.
- */
+The tier gitlab.com resolves the build's token to: the action catalog is
+that token's surface (`cacheScope: "private"`), so every count the site
+publishes is this tier's, minus the administration domains.
+
+It was Free up to gitlab-mcp-server 3.2.0 (768 actions). 3.3.0 (#1273)
+also reads the tier from the top-level groups a token belongs to, and the
+build's token is a member of one whose plan carries Ultimate, so the same
+token now resolves to Ultimate (977 actions). The manifest never names the
+tier: tests/unit/catalog-count.test.mjs holds this value to the
+Ultimate-only domains the committed catalog carries, and every string that
+states it to this value.
+*/
 export const GITLAB_CATALOG_TIER = "Ultimate";
 
 /**
- * Domains gitlab serves only to a token it resolves to Ultimate, so the
- * catalog itself says which tier it was counted at.
- */
+Domains gitlab serves only to a token it resolves to Ultimate, so the
+catalog itself says which tier it was counted at.
+*/
 export const GITLAB_ULTIMATE_ONLY_DOMAINS: readonly string[] = [
   "vulnerability",
   "security_finding",
@@ -186,18 +186,18 @@ export const GITLAB_ULTIMATE_ONLY_DOMAINS: readonly string[] = [
 ];
 
 /**
- * Why a catalog with these domains is not the one `tier` describes, or
- * `undefined` when it is: an Ultimate catalog carries every Ultimate-only
- * domain, any other tier carries none.
- *
- * Two readers. The unit test holds the committed snapshot to
- * GITLAB_CATALOG_TIER, and scripts/sync-server-surface.mjs refuses to write
- * a live manifest that fails it. The second one exists because the tier is
- * the server's verdict about the token, not a property of the token: on
- * 2026-11-10 a gitlab 3.4.0 replica whose membership probe had timed out
- * kept resolving the build's token to Free, and the build published 772
- * actions under copy that said Ultimate.
- */
+Why a catalog with these domains is not the one `tier` describes, or
+`undefined` when it is: an Ultimate catalog carries every Ultimate-only
+domain, any other tier carries none.
+
+Two readers. The unit test holds the committed snapshot to
+GITLAB_CATALOG_TIER, and scripts/sync-server-surface.mjs refuses to write
+a live manifest that fails it. The second one exists because the tier is
+the server's verdict about the token, not a property of the token: on
+2026-11-10 a gitlab 3.4.0 replica whose membership probe had timed out
+kept resolving the build's token to Free, and the build published 772
+actions under copy that said Ultimate.
+*/
 export function catalogTierMismatch(
   domains: Iterable<string>,
   tier: string = GITLAB_CATALOG_TIER,
@@ -228,9 +228,9 @@ export interface FineGrainedNeed {
 }
 
 /**
- * One alternative of an action: lines that must all hold (an empty list is
- * "no permission"), or a request the grant does not judge.
- */
+One alternative of an action: lines that must all hold (an empty list is
+"no permission"), or a request the grant does not judge.
+*/
 export type FineGrainedAlternative =
   { needs: FineGrainedNeed[] } | { not_judged_by_grant: true };
 
@@ -242,18 +242,18 @@ export interface FineGrainedDenial {
 }
 
 /**
- * A part of the answer GitLab serves empty unless the grant also holds
- * `needs`, written as the GraphQL selection that reaches it.
- */
+A part of the answer GitLab serves empty unless the grant also holds
+`needs`, written as the GraphQL selection that reaches it.
+*/
 export interface FineGrainedEmptyWithout {
   selection: string;
   needs: FineGrainedNeed[];
 }
 
 /**
- * What a fine-grained token needs to run an action (gitlab 3.3.0 added every
- * optional field; each is present only when not empty).
- */
+What a fine-grained token needs to run an action (gitlab 3.3.0 added every
+optional field; each is present only when not empty).
+*/
 export interface FineGrainedGrant {
   /** The ways of running it, any one of which is enough. */
   any_of: FineGrainedAlternative[];
@@ -270,10 +270,10 @@ export interface FineGrainedGrant {
 }
 
 /**
- * What a GitLab fine-grained personal access token needs for one action, or
- * a denial, when GitLab declares nothing for the action at the release named
- * in the snapshot.
- */
+What a GitLab fine-grained personal access token needs for one action, or
+a denial, when GitLab declares nothing for the action at the release named
+in the snapshot.
+*/
 export type FineGrainedEntry = FineGrainedGrant | { denied: FineGrainedDenial };
 
 /** The committed `gitlab-fine-grained.json` snapshot. */
@@ -300,10 +300,10 @@ export interface DomainFineGrained {
 const SURFACE_DIR = path.join(process.cwd(), "src", "data", "surface");
 
 /**
- * Module-level memo. Caches `undefined` results as well: a missing snapshot
- * should be decided (and warned about, when invalid) once per build, not
- * once per page.
- */
+Module-level memo. Caches `undefined` results as well: a missing snapshot
+should be decided (and warned about, when invalid) once per build, not
+once per page.
+*/
 const cache = new Map<string, unknown>();
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -315,9 +315,9 @@ const isNumber = (v: unknown): v is number => typeof v === "number";
 const isBoolean = (v: unknown): v is boolean => typeof v === "boolean";
 
 /**
- * Minimal shape check for a discover snapshot: only the fields consumers
- * read. Returns the reason it is invalid, or `undefined` when it passes.
- */
+Minimal shape check for a discover snapshot: only the fields consumers
+read. Returns the reason it is invalid, or `undefined` when it passes.
+*/
 function validateDiscover(parsed: unknown): string | undefined {
   if (!isRecord(parsed)) return "root is not an object";
   const { meta, serverInfo, supportedVersions, capabilities } = parsed;
@@ -356,10 +356,10 @@ function validateDiscover(parsed: unknown): string | undefined {
 }
 
 /**
- * Minimal shape check for the actions snapshot, plus the two internal
- * consistency sums the SSR math relies on: `actionCount === entries.length`
- * and `sum(domains.count) === actionCount`.
- */
+Minimal shape check for the actions snapshot, plus the two internal
+consistency sums the SSR math relies on: `actionCount === entries.length`
+and `sum(domains.count) === actionCount`.
+*/
 /** One `{name, type}` pair; `type` tolerated as absent (mixed-type params). */
 function isValidParam(x: unknown): boolean {
   return (
@@ -470,11 +470,11 @@ function validateActions(parsed: unknown): string | undefined {
 }
 
 /**
- * Reads, parses and validates one snapshot, memoized. Never throws: an
- * absent file quietly yields `undefined` (that is the committed-fallback
- * semantics working as intended in a checkout without snapshots); a present
- * but invalid file warns loudly and yields `undefined` too.
- */
+Reads, parses and validates one snapshot, memoized. Never throws: an
+absent file quietly yields `undefined` (that is the committed-fallback
+semantics working as intended in a checkout without snapshots); a present
+but invalid file warns loudly and yields `undefined` too.
+*/
 function loadSnapshot(
   file: string,
   validate: (parsed: unknown) => string | undefined,
@@ -513,10 +513,10 @@ function loadSnapshot(
 }
 
 /**
- * The curated `server/discover` snapshot for one server, or `undefined`
- * when the snapshot is absent or invalid (the page then simply omits the
- * discover-driven section).
- */
+The curated `server/discover` snapshot for one server, or `undefined`
+when the snapshot is absent or invalid (the page then simply omits the
+discover-driven section).
+*/
 export function getDiscover(
   server: SurfaceServerId,
 ): DiscoverSnapshot | undefined {
@@ -525,9 +525,9 @@ export function getDiscover(
 }
 
 /**
- * The reduced `gitlab://tools` manifest, or `undefined` when the snapshot
- * is absent or invalid.
- */
+The reduced `gitlab://tools` manifest, or `undefined` when the snapshot
+is absent or invalid.
+*/
 export function getGitlabActions(): GitlabActionsSnapshot | undefined {
   return loadSnapshot("gitlab-actions.json", validateActions) as
     GitlabActionsSnapshot | undefined;
@@ -601,9 +601,9 @@ function isFineGrainedEntry(v: unknown): boolean {
 }
 
 /**
- * Shape check for the fine-grained snapshot: the header the pages read and
- * every entry, since a page renders each one it is handed.
- */
+Shape check for the fine-grained snapshot: the header the pages read and
+every entry, since a page renders each one it is handed.
+*/
 function validateFineGrained(parsed: unknown): string | undefined {
   if (!isRecord(parsed)) return "root is not an object";
   const { meta, actions } = parsed;
@@ -621,24 +621,24 @@ function validateFineGrained(parsed: unknown): string | undefined {
 }
 
 /**
- * The fine-grained permissions of every gitlab action, or `undefined` when
- * the snapshot is absent or invalid.
- */
+The fine-grained permissions of every gitlab action, or `undefined` when
+the snapshot is absent or invalid.
+*/
 export function getGitlabFineGrained(): FineGrainedSnapshot | undefined {
   return loadSnapshot("gitlab-fine-grained.json", validateFineGrained) as
     FineGrainedSnapshot | undefined;
 }
 
 /**
- * The fine-grained data for one domain's actions, or `undefined` when there
- * is none to show. Only a snapshot read from the SAME gitlab-mcp-server
- * release as the catalog is used: permissions from one release beside
- * actions from another would be a page that contradicts itself.
- *
- * @param catalog The action catalog the domain page renders.
- * @param ids The ids of the domain's actions.
- * @returns The GitLab release and the entries for those ids.
- */
+The fine-grained data for one domain's actions, or `undefined` when there
+is none to show. Only a snapshot read from the SAME gitlab-mcp-server
+release as the catalog is used: permissions from one release beside
+actions from another would be a page that contradicts itself.
+
+@param catalog The action catalog the domain page renders.
+@param ids The ids of the domain's actions.
+@returns The GitLab release and the entries for those ids.
+*/
 export function domainFineGrained(
   catalog: GitlabActionsSnapshot,
   ids: string[],
@@ -657,10 +657,10 @@ export function domainFineGrained(
 }
 
 /**
- * Detail URI for one action, derived from the manifest's own
- * `uri_template` — never hardcoded, so a future template change upstream
- * flows through the snapshot instead of silently diverging.
- */
+Detail URI for one action, derived from the manifest's own
+`uri_template` — never hardcoded, so a future template change upstream
+flows through the snapshot instead of silently diverging.
+*/
 export function gitlabActionDetailUri(
   actions: GitlabActionsSnapshot,
   id: string,
@@ -670,15 +670,15 @@ export function gitlabActionDetailUri(
 }
 
 /**
- * The SINGLE registry of servers with a committed action catalog in
- * `src/data/surface/` (today only gitlab). All four publishers of the catalog
- * (`/servers.json`, `/servers/[server]/actions.json` and both languages'
- * domain routes) consume THIS map: declaring it in each one was an invitation
- * for a new server to appear on one surface and not another.
- *
- * @returns A map of id → snapshot; the key exists even when the loader returns
- *   undefined (a checkout with no snapshot), and each consumer filters.
- */
+The SINGLE registry of servers with a committed action catalog in
+`src/data/surface/` (today only gitlab). All four publishers of the catalog
+(`/servers.json`, `/servers/[server]/actions.json` and both languages'
+domain routes) consume THIS map: declaring it in each one was an invitation
+for a new server to appear on one surface and not another.
+
+@returns A map of id → snapshot; the key exists even when the loader returns
+  undefined (a checkout with no snapshot), and each consumer filters.
+*/
 export function actionCatalogs(): Record<
   string,
   GitlabActionsSnapshot | undefined
@@ -694,31 +694,31 @@ export interface ActionsDomainPath {
     domain: string;
     actions: GitlabActionEntry[];
     /**
-     * The real domain of EVERY action id in this server's catalog.
-     *
-     * It used to carry only the `alias_of` targets. It carries all of them
-     * now because the descriptions name other actions too — "See also:
-     * package.list, release.link_create" — and those were rendered as plain
-     * text, so ~747 cross-references on the site resolved to nothing. Both
-     * cases need the same answer to the same question, and neither can derive
-     * it from the id's prefix: `issue.list_group` lives in `group`.
-     */
+    The real domain of EVERY action id in this server's catalog.
+    
+    It used to carry only the `alias_of` targets. It carries all of them
+    now because the descriptions name other actions too — "See also:
+    package.list, release.link_create" — and those were rendered as plain
+    text, so ~747 cross-references on the site resolved to nothing. Both
+    cases need the same answer to the same question, and neither can derive
+    it from the id's prefix: `issue.list_group` lives in `group`.
+    */
     domainOf: Record<string, string>;
     /**
-     * What a fine-grained token needs for each of these actions, when the
-     * snapshot is from the catalog's release (see `domainFineGrained`).
-     */
+    What a fine-grained token needs for each of these actions, when the
+    snapshot is from the catalog's release (see `domainFineGrained`).
+    */
     fineGrained?: DomainFineGrained;
   };
 }
 
 /**
- * The body of the domain pages' `getStaticPaths`, shared by the EN and ES
- * routes so they cannot drift: a fix to the alias resolver or to the props'
- * shape is made ONCE, here.
- *
- * @returns One route per (server with a catalog, domain).
- */
+The body of the domain pages' `getStaticPaths`, shared by the EN and ES
+routes so they cannot drift: a fix to the alias resolver or to the props'
+shape is made ONCE, here.
+
+@returns One route per (server with a catalog, domain).
+*/
 export function actionsDomainPaths(): ActionsDomainPath[] {
   return Object.entries(actionCatalogs())
     .filter(

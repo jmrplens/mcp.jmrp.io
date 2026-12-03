@@ -1,31 +1,31 @@
 ---
 /**
- * A failure ladder: what happens after one kind of failure, rung by rung,
- * with the moment each rung applies at down the left. Drawn twice on
- * /internals/ ("When something fails"): once for an instance, once for an
- * exit.
- *
- * Why a figure at all: that section is the one part of the page made of
- * thresholds — a reading a minute, three of them, a watcher a minute behind,
- * three minutes to come back, twenty to move — and thresholds read at a
- * glance in a column of times where they blur in a paragraph. It is an
- * infographic in the sense the request-path figure had to learn the hard
- * way (see `InternalsPage.astro`'s header comment): nothing moves, nothing
- * reserves space for something that is not there yet, and every word is
- * real text the prose repeats in full. Colour on the beads is a second
- * carrier, never the only one — the state is written next to each.
- *
- * Vertical, not the horizontal ruler one might sketch first: six rungs with
- * a note each do not fit across 360px, the narrowest width this site
- * supports, and a sequence reads down as naturally as across. The rail is
- * not to scale on purpose — twenty minutes next to one would leave the
- * figure mostly empty — so the times are written instead, and the one jump
- * in scale (from minutes to twenty) is drawn as a dashed run of rail
- * (`gapBefore`).
- *
- * Markdown twin: `FailureLadder.md.ts`, which takes the same `ladder` and
- * renders it as a numbered list for the `.md` pages. Keep the two in step.
- */
+A failure ladder: what happens after one kind of failure, rung by rung,
+with the moment each rung applies at down the left. Drawn twice on
+/internals/ ("When something fails"): once for an instance, once for an
+exit.
+
+Why a figure at all: that section is the one part of the page made of
+thresholds — a reading a minute, three of them, a watcher a minute behind,
+three minutes to come back, twenty to move — and thresholds read at a
+glance in a column of times where they blur in a paragraph. It is an
+infographic in the sense the request-path figure had to learn the hard
+way (see `InternalsPage.astro`'s header comment): nothing moves, nothing
+reserves space for something that is not there yet, and every word is
+real text the prose repeats in full. Colour on the beads is a second
+carrier, never the only one — the state is written next to each.
+
+Vertical, not the horizontal ruler one might sketch first: six rungs with
+a note each do not fit across 360px, the narrowest width this site
+supports, and a sequence reads down as naturally as across. The rail is
+not to scale on purpose — twenty minutes next to one would leave the
+figure mostly empty — so the times are written instead, and the one jump
+in scale (from minutes to twenty) is drawn as a dashed run of rail
+(`gapBefore`).
+
+Markdown twin: `FailureLadder.md.ts`, which takes the same `ladder` and
+renders it as a numbered list for the `.md` pages. Keep the two in step.
+*/
 import type { Ladder } from "./FailureLadder.md.ts";
 
 /** Bead colour per rung, presentation only: the state next to it says it. */
@@ -36,10 +36,10 @@ interface Props {
   /** One tone per rung, in order — checked below. */
   tones: readonly Tone[];
   /**
-   * 1-based index of a rung reached by a jump in scale rather than the next
-   * tick — the rail above it is drawn dashed. Omit when every step follows
-   * the one before at the same scale.
-   */
+  1-based index of a rung reached by a jump in scale rather than the next
+  tick — the rail above it is drawn dashed. Omit when every step follows
+  the one before at the same scale.
+  */
   gapBefore?: number;
 }
 

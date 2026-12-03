@@ -3,16 +3,16 @@ import { ui } from "../i18n/ui";
 import type { FormField } from "../lib/tool-schema";
 
 /**
- * The arguments form, generated from the schema.
- *
- * It replaces the raw JSON field that used to be here. Raw JSON is the
- * interface an LLM needs: it requires knowing the property names, their types
- * and which are required by heart. A person needs to see the fields, which
- * ones they must fill in, and what values each one accepts.
- *
- * JSON mode is still there, but as an escape hatch: there are schemas with
- * `oneOf`, `$ref` or composition that no honest form can represent.
- */
+The arguments form, generated from the schema.
+
+It replaces the raw JSON field that used to be here. Raw JSON is the
+interface an LLM needs: it requires knowing the property names, their types
+and which are required by heart. A person needs to see the fields, which
+ones they must fill in, and what values each one accepts.
+
+JSON mode is still there, but as an escape hatch: there are schemas with
+`oneOf`, `$ref` or composition that no honest form can represent.
+*/
 
 export interface ArgsFormProps {
   fields: FormField[];
@@ -26,23 +26,23 @@ export interface ArgsFormProps {
 }
 
 /**
- * The control for one field, chosen by the kind its schema resolved to.
- *
- * A `switch` rather than the chain of `field.control === "…" ? … : null`
- * blocks this replaced: five mutually exclusive ternaries cost five points of
- * cognitive complexity each time the list is rendered, a switch costs one, and
- * the exclusivity is stated by the language instead of implied.
- *
- * @param props.field The resolved field.
- * @param props.id The control's DOM id, shared with its label and help text.
- * @param props.value What is currently typed, or the field's initial value.
- * @param props.describedBy The help text's id, when there is help text.
- * @param props.disabled Whether a call is in flight.
- * @param props.t Inspector strings in the page's language.
- * @param props.onChange Reports a new value for this field.
- * @param props.onKey Enter submits, except in a textarea.
- * @returns The control, or null for a kind with no control.
- */
+The control for one field, chosen by the kind its schema resolved to.
+
+A `switch` rather than the chain of `field.control === "…" ? … : null`
+blocks this replaced: five mutually exclusive ternaries cost five points of
+cognitive complexity each time the list is rendered, a switch costs one, and
+the exclusivity is stated by the language instead of implied.
+
+@param props.field The resolved field.
+@param props.id The control's DOM id, shared with its label and help text.
+@param props.value What is currently typed, or the field's initial value.
+@param props.describedBy The help text's id, when there is help text.
+@param props.disabled Whether a call is in flight.
+@param props.t Inspector strings in the page's language.
+@param props.onChange Reports a new value for this field.
+@param props.onKey Enter submits, except in a textarea.
+@returns The control, or null for a kind with no control.
+*/
 function ArgControl({
   field,
   id,
@@ -162,28 +162,28 @@ function ArgControl({
 }
 
 /**
- * One field: its label, its control, and its help line.
- *
- * @param props.field The resolved field.
- * @param props.value What is currently typed, or the field's initial value.
- * @param props.disabled Whether a call is in flight.
- * @param props.t Inspector strings in the page's language.
- * @param props.onChange Reports a new value for this field.
- * @param props.onKey Enter submits, except in a textarea.
- * @returns The field's row.
- */
+One field: its label, its control, and its help line.
+
+@param props.field The resolved field.
+@param props.value What is currently typed, or the field's initial value.
+@param props.disabled Whether a call is in flight.
+@param props.t Inspector strings in the page's language.
+@param props.onChange Reports a new value for this field.
+@param props.onKey Enter submits, except in a textarea.
+@returns The field's row.
+*/
 /**
- * What a control expects, in one line, under the field.
- *
- * It lives here and not on `FormField` because it is presentation, not schema:
- * baking it into `formFields` meant one hardcoded string for every reader, and
- * the string that got baked in was Spanish — so an English visitor read a
- * Spanish sentence under every array field.
- *
- * @param control The control the property resolved to.
- * @param t Inspector strings in the page's language.
- * @returns The hint, or an empty string when the format is self-evident.
- */
+What a control expects, in one line, under the field.
+
+It lives here and not on `FormField` because it is presentation, not schema:
+baking it into `formFields` meant one hardcoded string for every reader, and
+the string that got baked in was Spanish — so an English visitor read a
+Spanish sentence under every array field.
+
+@param control The control the property resolved to.
+@param t Inspector strings in the page's language.
+@returns The hint, or an empty string when the format is self-evident.
+*/
 function hintFor(
   control: FormField["control"],
   t: (typeof ui)[Lang]["insp"],
@@ -256,15 +256,15 @@ function ArgField({
 }
 
 /**
- * Renders one control per schema property.
- *
- * @param props.fields The fields `formFields` already resolved.
- * @param props.values What has been typed so far, by property name.
- * @param props.onChange Called with the name and the new value.
- * @param props.lang The page's language.
- * @param props.disabled Whether the controls are locked.
- * @returns The form, or a notice when the tool takes no arguments.
- */
+Renders one control per schema property.
+
+@param props.fields The fields `formFields` already resolved.
+@param props.values What has been typed so far, by property name.
+@param props.onChange Called with the name and the new value.
+@param props.lang The page's language.
+@param props.disabled Whether the controls are locked.
+@returns The form, or a notice when the tool takes no arguments.
+*/
 export default function ArgsForm({
   fields,
   values,
