@@ -795,8 +795,10 @@ function toolAnnotationChips(
               </tbody>
             </table>
           </div>
+          {/* Not `client:visible`: that observes the island's children, and
+              this one renders none on the server, so it would never start. */}
           <ActionSearch
-            client:visible
+            client:idle
             lang={lang}
             indexUrl={actionsIndexHref}
             domainPageBase={actionsDomainBase}
