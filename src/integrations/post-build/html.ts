@@ -23,9 +23,7 @@ import {
   writeHtml,
 } from "./utils.js";
 
-/**
- * Decodes Data URI data part based on encoding.
- */
+/** Decodes Data URI data part based on encoding. */
 
 function decodeData(
   data: string,
@@ -52,16 +50,16 @@ function decodeData(
 }
 
 /**
- * Writes an extracted asset to disk atomically: writes to a uniquely-named
- * temp file in the same directory, then `rename`s it into place, so a
- * concurrent reader (or another file in the same batch extracting the same
- * duplicate asset) can never observe a partially-written blob. Kept fully
- * synchronous — like the rest of `extractDataUri`'s check-then-write — to
- * preserve the ordering guarantee documented on {@link processHtmlFiles}.
- *
- * @param destPath - Final absolute path for the asset.
- * @param data - Bytes to write.
- */
+Writes an extracted asset to disk atomically: writes to a uniquely-named
+temp file in the same directory, then `rename`s it into place, so a
+concurrent reader (or another file in the same batch extracting the same
+duplicate asset) can never observe a partially-written blob. Kept fully
+synchronous — like the rest of `extractDataUri`'s check-then-write — to
+preserve the ordering guarantee documented on {@link processHtmlFiles}.
+
+@param destPath - Final absolute path for the asset.
+@param data - Bytes to write.
+*/
 function writeAssetAtomicSync(destPath: string, data: Buffer): void {
   const tmpPath = `${destPath}.${crypto.randomUUID()}.tmp`;
   fs.writeFileSync(tmpPath, data);
@@ -69,9 +67,9 @@ function writeAssetAtomicSync(destPath: string, data: Buffer): void {
 }
 
 /**
- * Generates a stable filename for an asset based on its content hash.
- * Validates hash length to ensure unique filenames.
- */
+Generates a stable filename for an asset based on its content hash.
+Validates hash length to ensure unique filenames.
+*/
 function getAssetFilename(buffer: Buffer, mime: string): string {
   // Normalize extension: strip leading dots and fallback to "bin" for invalid/empty
   const rawExt = getExtensionFromMime(mime);
@@ -86,9 +84,7 @@ function getAssetFilename(buffer: Buffer, mime: string): string {
   return hash + "." + ext;
 }
 
-/**
- * Extracts a data URI to a physical file and returns the new relative URL.
- */
+/** Extracts a data URI to a physical file and returns the new relative URL. */
 
 function extractDataUri(
   rawDataUri: string,
@@ -129,37 +125,37 @@ function extractDataUri(
 }
 
 /**
- * Number of HTML files processed concurrently per batch in
- * {@link processHtmlFiles}. Each file's transformation is CPU/IO bound
- * (cheerio parse, hashing, minify) and fully independent of every other
- * file's — the only shared state is the `hashCache` Map and the
- * `cspData.imageDomains` Set, both of which are safe to mutate from
- * concurrently-awaiting single-threaded JS (see the function doc for the
- * ordering analysis). Mirrors the batching pattern used in
- * `compression.ts`.
- */
+Number of HTML files processed concurrently per batch in
+{@link processHtmlFiles}. Each file's transformation is CPU/IO bound
+(cheerio parse, hashing, minify) and fully independent of every other
+file's — the only shared state is the `hashCache` Map and the
+`cspData.imageDomains` Set, both of which are safe to mutate from
+concurrently-awaiting single-threaded JS (see the function doc for the
+ordering analysis). Mirrors the batching pattern used in
+`compression.ts`.
+*/
 const HTML_PROCESSING_CONCURRENCY = 8;
 
 /**
- * Performs a consolidated pass over all HTML files in the distribution directory.
- *
- * Files are processed in concurrent batches (see
- * {@link HTML_PROCESSING_CONCURRENCY}). This is safe because:
- * - Each file only reads its own content and writes back to its own path.
- * - `hashCache` (file path -> integrity hash) and `cspData.imageDomains`
- *   (a Set of hostnames) are accumulative and idempotent: a concurrent
- *   cache miss for the same key just recomputes the same deterministic
- *   value twice, and Set/Map mutation never interleaves at the byte level
- *   in single-threaded JS.
- * - Data-URI extraction (`findAndExtractDataUris`) is synchronous (uses
- *   `fs.existsSync`/`writeFileSync`, not the promise APIs), so for every
- *   file in a batch, `Promise.all(batch.map(...))` runs each file's fully
- *   synchronous prefix (parsing, image/style/SRI processing, data-URI
- *   writes) back-to-back with no interleaving *before* any of them
- *   suspends at the first `await` (the `minify()` call) — so even the
- *   `fs.existsSync` + `writeFileSync` check-then-write for a duplicate
- *   embedded asset across two files in the same batch cannot race.
- */
+Performs a consolidated pass over all HTML files in the distribution directory.
+
+Files are processed in concurrent batches (see
+{@link HTML_PROCESSING_CONCURRENCY}). This is safe because:
+- Each file only reads its own content and writes back to its own path.
+- `hashCache` (file path -> integrity hash) and `cspData.imageDomains`
+  (a Set of hostnames) are accumulative and idempotent: a concurrent
+  cache miss for the same key just recomputes the same deterministic
+  value twice, and Set/Map mutation never interleaves at the byte level
+  in single-threaded JS.
+- Data-URI extraction (`findAndExtractDataUris`) is synchronous (uses
+  `fs.existsSync`/`writeFileSync`, not the promise APIs), so for every
+  file in a batch, `Promise.all(batch.map(...))` runs each file's fully
+  synchronous prefix (parsing, image/style/SRI processing, data-URI
+  writes) back-to-back with no interleaving *before* any of them
+  suspends at the first `await` (the `minify()` call) — so even the
+  `fs.existsSync` + `writeFileSync` check-then-write for a duplicate
+  embedded asset across two files in the same batch cannot race.
+*/
 export async function processHtmlFiles(
   distDir: string,
   cspData: CspData,
@@ -221,9 +217,7 @@ const BINARY_EXTENSIONS = [
   ".tar.gz",
 ];
 
-/**
- * Orchestrates all transformations for a single HTML file.
- */
+/** Orchestrates all transformations for a single HTML file. */
 async function processSingleHtmlFile(
   file: string,
   distDir: string,
@@ -582,9 +576,9 @@ function sanitizeLanguage(lang: string): string {
 }
 
 /**
- * Detects the locale from the output file path relative to dist.
- * Files under `dist/es/` are Spanish; everything else is English (default).
- */
+Detects the locale from the output file path relative to dist.
+Files under `dist/es/` are Spanish; everything else is English (default).
+*/
 function detectLocaleFromPath(file: string, distDir: string): "en" | "es" {
   const rel = path.relative(distDir, file).split(path.sep);
   return rel[0] === "es" ? "es" : "en";
@@ -658,9 +652,9 @@ function processLinks($: cheerio.CheerioAPI): boolean {
 }
 
 /**
- * Purges unused UnoCSS icon rules from inline styles in the HTML.
- * Robustly detects icon classes regardless of order or surrounding content.
- */
+Purges unused UnoCSS icon rules from inline styles in the HTML.
+Robustly detects icon classes regardless of order or surrounding content.
+*/
 function purgeUnusedIcons($: cheerio.CheerioAPI): boolean {
   let modified = false;
   const htmlContent = $.html();

@@ -3,11 +3,11 @@ import fs from "node:fs";
 import path from "node:path";
 
 /**
- * Set of HTML boolean attributes that should not have an empty string value.
- * Note: crossorigin is technically an enumerated attribute, but per HTML5 spec,
- * crossorigin="" is equivalent to crossorigin="anonymous", and HTML validators
- * prefer the attribute-only form (crossorigin vs crossorigin="").
- */
+Set of HTML boolean attributes that should not have an empty string value.
+Note: crossorigin is technically an enumerated attribute, but per HTML5 spec,
+crossorigin="" is equivalent to crossorigin="anonymous", and HTML validators
+prefer the attribute-only form (crossorigin vs crossorigin="").
+*/
 const BOOLEAN_ATTRIBUTES = new Set([
   "inert",
   "download",
@@ -39,15 +39,15 @@ const BOOLEAN_ATTRIBUTES = new Set([
 ]);
 
 /**
- * Writes the provided HTML content to a file, cleaning up empty boolean attributes
- * that can cause validation issues (e.g., crossorigin="" becomes crossorigin).
- *
- * This version is safer as it only targets attributes within tags and avoids
- * content inside style or script blocks.
- *
- * @param {string} filePath - Absolute path to the destination file.
- * @param {string} html - HTML content to write.
- */
+Writes the provided HTML content to a file, cleaning up empty boolean attributes
+that can cause validation issues (e.g., crossorigin="" becomes crossorigin).
+
+This version is safer as it only targets attributes within tags and avoids
+content inside style or script blocks.
+
+@param {string} filePath - Absolute path to the destination file.
+@param {string} html - HTML content to write.
+*/
 export function writeHtml(filePath: string, html: string) {
   // Use a more restrictive regex that tries to avoid matching inside tags content
   // but for simplicity and safety with CSP, we only clean attributes that are likely
@@ -65,13 +65,13 @@ export function writeHtml(filePath: string, html: string) {
 }
 
 /**
- * Gets the file extension from a MIME type with sanitization.
- * Maps known complex types (including fonts) and falls back to a sanitized
- * subtype extraction, ensuring safe output for arbitrary/unknown MIME types.
- *
- * @param {string} mime - The MIME type string to evaluate.
- * @returns {string} The appropriate file extension (e.g., 'png', 'svg', 'woff2') or 'bin' if unknown.
- */
+Gets the file extension from a MIME type with sanitization.
+Maps known complex types (including fonts) and falls back to a sanitized
+subtype extraction, ensuring safe output for arbitrary/unknown MIME types.
+
+@param {string} mime - The MIME type string to evaluate.
+@returns {string} The appropriate file extension (e.g., 'png', 'svg', 'woff2') or 'bin' if unknown.
+*/
 export function getExtensionFromMime(mime: string): string {
   const mimeMap: Record<string, string> = {
     "image/png": "png",
@@ -100,14 +100,14 @@ export function getExtensionFromMime(mime: string): string {
 }
 
 /**
- * Generates an integrity hash for the specified file.
- * Uses a cache to avoid re-reading and re-hashing identical files.
- *
- * @param {string} filePath - Path to the file to hash.
- * @param {Map<string, string>} cache - Cache map storing filePath -> hash.
- * @param {"sha384" | "sha512"} algorithm - The hashing algorithm to use (default: sha512).
- * @returns {string} The integrity hash in 'algo-...' format.
- */
+Generates an integrity hash for the specified file.
+Uses a cache to avoid re-reading and re-hashing identical files.
+
+@param {string} filePath - Path to the file to hash.
+@param {Map<string, string>} cache - Cache map storing filePath -> hash.
+@param {"sha384" | "sha512"} algorithm - The hashing algorithm to use (default: sha512).
+@returns {string} The integrity hash in 'algo-...' format.
+*/
 export function getFileHash(
   filePath: string,
   cache: Map<string, string>,
@@ -123,14 +123,14 @@ export function getFileHash(
 }
 
 /**
- * Resolves a URL or relative path to an absolute path within the distribution directory.
- * Filters out external URLs (http/https).
- *
- * @param {string} url - The URL or path to resolve.
- * @param {string} baseDir - The directory containing the file that references the URL.
- * @param {string} distDir - The project's distribution (output) directory.
- * @returns {string | null} The absolute local file path, or null if it's external or doesn't exist.
- */
+Resolves a URL or relative path to an absolute path within the distribution directory.
+Filters out external URLs (http/https).
+
+@param {string} url - The URL or path to resolve.
+@param {string} baseDir - The directory containing the file that references the URL.
+@param {string} distDir - The project's distribution (output) directory.
+@returns {string | null} The absolute local file path, or null if it's external or doesn't exist.
+*/
 export function resolveFile(
   url: string,
   baseDir: string,
@@ -150,19 +150,19 @@ export function resolveFile(
 }
 
 /**
- * Maps `items` through `fn` with at most `limit` calls in flight, keeping the
- * results in input order.
- *
- * A sliding window rather than fixed batches: a batch waits for its slowest
- * file before the next one starts, a window starts the next file as soon as
- * any slot frees up. Each worker chains itself instead of looping, so no
- * `await` sits inside a loop (Sonar's no-await-in-loop).
- *
- * @param items What to process.
- * @param limit The most calls running at once; values below 1 count as 1.
- * @param fn The async work for one item.
- * @returns The results, in the order of `items`.
- */
+Maps `items` through `fn` with at most `limit` calls in flight, keeping the
+results in input order.
+
+A sliding window rather than fixed batches: a batch waits for its slowest
+file before the next one starts, a window starts the next file as soon as
+any slot frees up. Each worker chains itself instead of looping, so no
+`await` sits inside a loop (Sonar's no-await-in-loop).
+
+@param items What to process.
+@param limit The most calls running at once; values below 1 count as 1.
+@param fn The async work for one item.
+@returns The results, in the order of `items`.
+*/
 export async function mapWithConcurrency<T, R>(
   items: readonly T[],
   limit: number,

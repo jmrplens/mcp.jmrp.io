@@ -1,17 +1,17 @@
 ---
 /**
- * Visible freshness line, rendered INSIDE `<main>`.
- *
- * Extracted out of the page that first carried it (the home page's privacy
- * section) because every page of the site ends up needing the same three
- * lines: the same date, computed by `buildDate()` and formatted through
- * `humanDate()`, next to the same `updatedIn` string. A page that goes out
- * without this line goes out undated to extractors — `readability`, the
- * library behind most RAG pipelines, prunes `<footer>`, where the identical
- * date already lives — and that gap (`byline: null`) is a bug this site
- * already paid for once. One component is what stops a future page (the
- * inspector, internals) from reintroducing it by omission.
- */
+Visible freshness line, rendered INSIDE `<main>`.
+
+Extracted out of the page that first carried it (the home page's privacy
+section) because every page of the site ends up needing the same three
+lines: the same date, computed by `buildDate()` and formatted through
+`humanDate()`, next to the same `updatedIn` string. A page that goes out
+without this line goes out undated to extractors — `readability`, the
+library behind most RAG pipelines, prunes `<footer>`, where the identical
+date already lives — and that gap (`byline: null`) is a bug this site
+already paid for once. One component is what stops a future page (the
+inspector, internals) from reintroducing it by omission.
+*/
 import type { Lang } from "../i18n/config.ts";
 import { ui } from "../i18n/ui";
 import { buildDate } from "../lib/build-date";

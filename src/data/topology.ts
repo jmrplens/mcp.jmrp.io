@@ -1,35 +1,35 @@
 /**
- * Instance/egress topology for the two MCP servers — how many instances run
- * behind each nginx upstream, and which exit node (and country) each one
- * leaves through. The prose it backs is `instancesBody`/`egressBody` in
- * `internals.ts`, and the request-path figure on `/internals/` draws its
- * node pool and its exits from `topology.libgen`.
- *
- * `topology.libgen` is the figure's ILLUSTRATIVE pool of real nodes: the
- * figure shows the mechanism every server uses (client → Cloudflare → nginx
- * → one of N nodes → that node's exit → destination), never libgen vs gitlab
- * — see `InternalsPage.astro`'s header comment for why an earlier version
- * that forked into two branches was rejected. `topology.gitlab` stays here,
- * real and unused by the figure, because the egress prose states both
- * servers' numbers and this file is their one source of truth.
- *
- * GENERATED, not written: the data is `topology.json`, refreshed from the
- * egress census in ops/ by `scripts/sync-topology.sh` and committed. Until
- * 2026-09-01 this file held a hand-written literal "verified against the
- * live upstream" on a date, and by the time anyone looked again it was
- * wrong: a third exit node existed and the page still drew two. Same fix
- * as the Server Cards — a committed snapshot the deploy path refreshes.
- *
- * Kept OUT of `servers.ts` on purpose: `/servers.json`, the JSON-LD graph,
- * the API catalog and the Server Card all build their public output by
- * listing fields explicitly, never by spreading a whole `McpServer`, so
- * this would stay private even living there. It lives here anyway so that
- * guarantee never has to be re-verified for a future consumer of
- * `servers.ts`: `/internals/` is the only reader, by construction.
- *
- * What is published is deliberately small — an exit id and a country per
- * instance. No endpoints, no keys, no host names, no ports.
- */
+Instance/egress topology for the two MCP servers — how many instances run
+behind each nginx upstream, and which exit node (and country) each one
+leaves through. The prose it backs is `instancesBody`/`egressBody` in
+`internals.ts`, and the request-path figure on `/internals/` draws its
+node pool and its exits from `topology.libgen`.
+
+`topology.libgen` is the figure's ILLUSTRATIVE pool of real nodes: the
+figure shows the mechanism every server uses (client → Cloudflare → nginx
+→ one of N nodes → that node's exit → destination), never libgen vs gitlab
+— see `InternalsPage.astro`'s header comment for why an earlier version
+that forked into two branches was rejected. `topology.gitlab` stays here,
+real and unused by the figure, because the egress prose states both
+servers' numbers and this file is their one source of truth.
+
+GENERATED, not written: the data is `topology.json`, refreshed from the
+egress census in ops/ by `scripts/sync-topology.sh` and committed. Until
+2026-09-01 this file held a hand-written literal "verified against the
+live upstream" on a date, and by the time anyone looked again it was
+wrong: a third exit node existed and the page still drew two. Same fix
+as the Server Cards — a committed snapshot the deploy path refreshes.
+
+Kept OUT of `servers.ts` on purpose: `/servers.json`, the JSON-LD graph,
+the API catalog and the Server Card all build their public output by
+listing fields explicitly, never by spreading a whole `McpServer`, so
+this would stay private even living there. It lives here anyway so that
+guarantee never has to be re-verified for a future consumer of
+`servers.ts`: `/internals/` is the only reader, by construction.
+
+What is published is deliberately small — an exit id and a country per
+instance. No endpoints, no keys, no host names, no ports.
+*/
 import raw from "./topology.json";
 
 /** One running instance: the exit node it leaves through, and that node's country. */
@@ -43,11 +43,11 @@ export type McpInstance = {
 type ServerId = "libgen" | "gitlab";
 
 /**
- * The same minimum `scripts/sync-topology.sh` enforces before writing the
- * JSON, checked again here so a hand-edited or truncated file fails the
- * build with a message that names the field, not a TypeError deep in the
- * figure's geometry.
- */
+The same minimum `scripts/sync-topology.sh` enforces before writing the
+JSON, checked again here so a hand-edited or truncated file fails the
+build with a message that names the field, not a TypeError deep in the
+figure's geometry.
+*/
 function validate(input: unknown): Record<ServerId, McpInstance[]> {
   if (typeof input !== "object" || input === null) {
     throw new Error("topology.json: not an object");

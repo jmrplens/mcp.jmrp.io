@@ -1,20 +1,20 @@
 ---
 /**
- * Action-domain page body: `/servers/<id>/actions/<domain>/`.
- *
- * The full reference list of ONE manifest domain, one collapsed `<details>`
- * per action — collapsed is what kills the infinite scroll on the big
- * domains (`project` alone is 123 actions) without needing any JavaScript.
- * The filter island on top is progressive enhancement over this SSR list:
- * it reads the DOM the page emitted, never a second copy of the data (see
- * DomainActionsFilter's header for the match/order/open rules).
- *
- * Action ids, titles, domains and descriptions are protocol DATA, rendered
- * verbatim and never translated — the same rule the card applies to the
- * card's content. Single line breaks inside a description paragraph render
- * as explicit `<br />` because the post-build minifier collapses raw
- * newlines in text nodes (see ServerPage's `paragraphLines`).
- */
+Action-domain page body: `/servers/<id>/actions/<domain>/`.
+
+The full reference list of ONE manifest domain, one collapsed `<details>`
+per action — collapsed is what kills the infinite scroll on the big
+domains (`project` alone is 123 actions) without needing any JavaScript.
+The filter island on top is progressive enhancement over this SSR list:
+it reads the DOM the page emitted, never a second copy of the data (see
+DomainActionsFilter's header for the match/order/open rules).
+
+Action ids, titles, domains and descriptions are protocol DATA, rendered
+verbatim and never translated — the same rule the card applies to the
+card's content. Single line breaks inside a description paragraph render
+as explicit `<br />` because the post-build minifier collapses raw
+newlines in text nodes (see ServerPage's `paragraphLines`).
+*/
 import type {
   DomainFineGrained,
   GitlabActionEntry,
@@ -39,17 +39,17 @@ interface Props {
   /** The token-scope caveat, shared verbatim with the card's catalog. */
   tokenNote: string;
   /**
-   * Domain of EVERY action id in this server's catalog, resolved by the route
-   * from the full snapshot. Needed because a reference may point at ANOTHER
-   * domain (issue.list_group → group.issues), so no link can derive it from
-   * the id's prefix — and needed for all ids, not just `alias_of` targets,
-   * because the descriptions name actions too ("See also: package.list, …").
-   */
+  Domain of EVERY action id in this server's catalog, resolved by the route
+  from the full snapshot. Needed because a reference may point at ANOTHER
+  domain (issue.list_group → group.issues), so no link can derive it from
+  the id's prefix — and needed for all ids, not just `alias_of` targets,
+  because the descriptions name actions too ("See also: package.list, …").
+  */
   domainOf: Record<string, string>;
   /**
-   * What a GitLab fine-grained token needs for each action, when the route
-   * has it for the catalog's release; absent, the line is simply not drawn.
-   */
+  What a GitLab fine-grained token needs for each action, when the route
+  has it for the catalog's release; absent, the line is simply not drawn.
+  */
   fineGrained?: DomainFineGrained;
 }
 
@@ -91,22 +91,22 @@ const ACTION_REF = /\b[a-z0-9]+(?:_[a-z0-9]+)*\.[a-z0-9]+(?:_[a-z0-9]+)*\b/g;
 type Segment = string | { id: string; href: string };
 
 /**
- * Splits a line of description into text and the actions it names.
- *
- * The catalog's descriptions cross-reference each other in prose — "See also:
- * package.list, release.link_create, repository.raw_blob." — and every target
- * already has a stable anchor on its own page. Rendered as plain text, those
- * ~747 references resolved to nothing and each domain page was a dead end.
- *
- * Only ids the catalog actually defines become links, so a version number or
- * a filename in a description is left alone: `domainOf` is the membership
- * test, not the regex. A reference to the action being described is left as
- * text too — a link to the paragraph you are reading is noise.
- *
- * @param line One line of an action's description.
- * @param selfId The action this description belongs to.
- * @returns The line as alternating text and reference segments.
- */
+Splits a line of description into text and the actions it names.
+
+The catalog's descriptions cross-reference each other in prose — "See also:
+package.list, release.link_create, repository.raw_blob." — and every target
+already has a stable anchor on its own page. Rendered as plain text, those
+~747 references resolved to nothing and each domain page was a dead end.
+
+Only ids the catalog actually defines become links, so a version number or
+a filename in a description is left alone: `domainOf` is the membership
+test, not the regex. A reference to the action being described is left as
+text too — a link to the paragraph you are reading is noise.
+
+@param line One line of an action's description.
+@param selfId The action this description belongs to.
+@returns The line as alternating text and reference segments.
+*/
 function lineSegments(line: string, selfId: string): Segment[] {
   const segments: Segment[] = [];
   let last = 0;

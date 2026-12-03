@@ -1,11 +1,11 @@
 /**
- * Reading the `tools/list` catalog and the `inputSchema`.
- *
- * The schemas in this file are libgen's REAL ones (trimmed): they are the ones
- * that failed the audit in production, with `unexpected additional properties
- * ["limit"]` for inventing an argument and with `query is required` for sending
- * `{}`. If `skeletonFor` stops emitting `query`, that error comes back.
- */
+Reading the `tools/list` catalog and the `inputSchema`.
+
+The schemas in this file are libgen's REAL ones (trimmed): they are the ones
+that failed the audit in production, with `unexpected additional properties
+["limit"]` for inventing an argument and with `query is required` for sending
+`{}`. If `skeletonFor` stops emitting `query`, that error comes back.
+*/
 import assert from "node:assert/strict";
 import { test } from "node:test";
 

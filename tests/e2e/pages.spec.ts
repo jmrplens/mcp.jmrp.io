@@ -1,32 +1,32 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Smoke coverage for the pages this task's split introduced: `/inspector/`,
- * `/internals/`, `/policies/` and now `/servers/` (index and per-server
- * detail pages), in both languages.
- *
- * `seo-artifacts.test.mjs` already checks canonical, hreflang and OG on the
- * built HTML in `dist/`; this checks the same artifact as SERVED by `astro
- * preview` (see `seo.spec.ts`'s header comment for why that distinction
- * matters — a file can be in the build and still 404 through nginx), and
- * that each page actually renders its OWN `<title>`, canonical and hreflang
- * cluster rather than just answering 200.
- */
+Smoke coverage for the pages this task's split introduced: `/inspector/`,
+`/internals/`, `/policies/` and now `/servers/` (index and per-server
+detail pages), in both languages.
+
+`seo-artifacts.test.mjs` already checks canonical, hreflang and OG on the
+built HTML in `dist/`; this checks the same artifact as SERVED by `astro
+preview` (see `seo.spec.ts`'s header comment for why that distinction
+matters — a file can be in the build and still 404 through nginx), and
+that each page actually renders its OWN `<title>`, canonical and hreflang
+cluster rather than just answering 200.
+*/
 
 const ORIGIN = "https://mcp.jmrp.io";
 
 /**
- * The English (unprefixed) path for a page, given its OWN path and language.
- *
- * English lives at the root (`DEFAULT_LANG`), so a Spanish path's English
- * counterpart is itself minus the `/es` prefix; an English path already IS
- * that path. Pulled out to a plain function — not a ternary inline in the
- * test body — per `playwright/no-conditional-in-test`.
- *
- * @param lang Language of `path` ("en" or "es", per {@link PAGES}).
- * @param path The page's own path, as listed in {@link PAGES}.
- * @returns The English path.
- */
+The English (unprefixed) path for a page, given its OWN path and language.
+
+English lives at the root (`DEFAULT_LANG`), so a Spanish path's English
+counterpart is itself minus the `/es` prefix; an English path already IS
+that path. Pulled out to a plain function — not a ternary inline in the
+test body — per `playwright/no-conditional-in-test`.
+
+@param lang Language of `path` ("en" or "es", per {@link PAGES}).
+@param path The page's own path, as listed in {@link PAGES}.
+@returns The English path.
+*/
 function enPathOf(lang: string, path: string): string {
   return lang === "es" ? path.replace(/^\/es/, "") : path;
 }

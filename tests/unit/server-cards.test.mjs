@@ -1,21 +1,21 @@
 /**
- * `src/data/server-cards.ts` reads a snapshot written by an external MCP
- * server and refreshed by an unattended script (`scripts/sync-server-cards.sh`,
- * no human review of shape). These tests cover the two directions that can
- * go wrong silently: a card that HAS the new SEP-1649 fields (libgen) must
- * expose them curated and filtered; a card that does NOT (gitlab) must keep
- * working exactly as before; an unsafe icon `src` must never survive into
- * the curated summary; a `websiteUrl` with an unexpected scheme must never be
- * published as the server's official site; and a card missing the minimum
- * shape this module depends on must fail loudly instead of producing
- * `undefined` deep in a page.
- *
- * Since gitlab 2.7.x the same two directions cover `capabilities`,
- * `subscriptions` and the curated `subscribable` flag on resource templates:
- * gitlab must expose them, libgen (no `subscriptions`, no `_meta`) must keep
- * summarizing them to `undefined`/`[]` without error, and the raw `_meta`
- * must never leak into the curated summary.
- */
+`src/data/server-cards.ts` reads a snapshot written by an external MCP
+server and refreshed by an unattended script (`scripts/sync-server-cards.sh`,
+no human review of shape). These tests cover the two directions that can
+go wrong silently: a card that HAS the new SEP-1649 fields (libgen) must
+expose them curated and filtered; a card that does NOT (gitlab) must keep
+working exactly as before; an unsafe icon `src` must never survive into
+the curated summary; a `websiteUrl` with an unexpected scheme must never be
+published as the server's official site; and a card missing the minimum
+shape this module depends on must fail loudly instead of producing
+`undefined` deep in a page.
+
+Since gitlab 2.7.x the same two directions cover `capabilities`,
+`subscriptions` and the curated `subscribable` flag on resource templates:
+gitlab must expose them, libgen (no `subscriptions`, no `_meta`) must keep
+summarizing them to `undefined`/`[]` without error, and the raw `_meta`
+must never leak into the curated summary.
+*/
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -101,7 +101,7 @@ test("gitlab (its own identity since 2.7.0): exposes title/description/websiteUr
   );
   assert.equal(
     card.serverInfo.websiteUrl,
-    "https://docs.jmrp.io/gitlab-mcp-server",
+    "https://docs.jmrp.io/gitlab-mcp-server/",
   );
   assert.ok(
     card.serverInfo.icons?.length,

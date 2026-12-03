@@ -2,10 +2,10 @@
   "meta": {
     "endpoint": "https://mcp.jmrp.io/gitlab/mcp",
     "uriTemplate": "gitlab://tools/{id}",
-    "sourceVersion": "3.4.0",
-    "gitlabVersion": "19.5.0",
-    "actionCount": 977,
-    "generatedAt": "2026-11-01T17:58:13Z"
+    "sourceVersion": "3.8.0",
+    "gitlabVersion": "19.6.1",
+    "actionCount": 980,
+    "generatedAt": "2026-11-26T08:20:38Z"
   },
   "actions": {
     "access.approve_group": {
@@ -797,88 +797,542 @@
       ]
     },
     "achievement.award": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "UserAchievement",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Award"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "achievementsAward { userAchievement { revokedByUser } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.create": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "Achievement",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "achievementsCreate { achievement { namespace } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.delete": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "Achievement",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "achievementsDelete { achievement { namespace } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { achievements { nodes { namespace } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.recipients": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { achievements { nodes { userAchievements { nodes { revokedByUser } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.revoke": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "UserAchievement",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Revoke"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "achievementsRevoke { userAchievement { revokedByUser } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.unique_users": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.update": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "Achievement",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "achievementsUpdate { achievement { namespace } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.user_achievement_delete": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "UserAchievement",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "userAchievementsDelete { userAchievement { revokedByUser } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.user_achievement_reorder": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "UserAchievement",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Update"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "userAchievementPrioritiesUpdate { userAchievements { achievement } }",
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "userAchievementPrioritiesUpdate { userAchievements { user } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "userAchievementPrioritiesUpdate { userAchievements { awardedByUser } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "userAchievementPrioritiesUpdate { userAchievements { revokedByUser } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.user_achievement_update": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "UserAchievement",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Achievement: Update"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "userAchievementsUpdate { userAchievement { revokedByUser } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "achievement.user_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "UserAchievement",
-        "effect": "removed-items"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Achievement: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "user { userAchievements { nodes { revokedByUser } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "attestation.download": {
       "any_of": [
@@ -1206,7 +1660,7 @@
       "denied": {
         "cause": "graphql-type-undeclared",
         "element": "CiCatalogResource",
-        "effect": "null"
+        "effect": "removed-items"
       }
     },
     "ci_variable.create": {
@@ -2020,6 +2474,22 @@
         }
       ]
     },
+    "environment.stop_stale": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Environment: Stop"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "environment.update": {
       "any_of": [
         {
@@ -2032,6 +2502,16 @@
                 "project"
               ]
             }
+          ]
+        }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Environment: Read"
+          ],
+          "at": [
+            "project"
           ]
         }
       ]
@@ -2613,32 +3093,404 @@
       ]
     },
     "group.epic_create": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "WorkItemType",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "workItemCreate { workItem { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { assignees { assignees { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { hierarchy { parent } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { hierarchy { parent { namespace } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { hierarchy { children { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { hierarchy { children { nodes { namespace } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { iteration { iteration } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { labels { labels { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { linkedItems { linkedItems { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { linkedItems { linkedItems { nodes { workItem } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { linkedItems { linkedItems { nodes { workItem { namespace } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { milestone { milestone } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_delete": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_discussion_add_note": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "createNote { note { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "createNote { note { lastEditedBy } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "createNote { note { resolvedBy } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_discussion_create": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "createNote { note { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "createNote { note { lastEditedBy } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "createNote { note { resolvedBy } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "createNote { note { discussion } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_discussion_delete_note": {
       "any_of": [
@@ -2667,18 +3519,222 @@
       ]
     },
     "group.epic_discussion_get": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { resolvedBy } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { author } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { lastEditedBy } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { resolvedBy } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_discussion_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { resolvedBy } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { author } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { lastEditedBy } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { resolvedBy } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_discussion_update_note": {
       "any_of": [
@@ -2704,9 +3760,6 @@
             }
           ]
         }
-      ],
-      "always_empty": [
-        "updateNote { quickActionsStatus }"
       ],
       "empty_without": [
         {
@@ -2751,11 +3804,201 @@
       ]
     },
     "group.epic_get": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItem { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { assignees { assignees { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { hierarchy { parent } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { hierarchy { parent { namespace } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { hierarchy { children { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { hierarchy { children { nodes { namespace } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { iteration { iteration } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { labels { labels { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { linkedItems { linkedItems { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { linkedItems { linkedItems { nodes { workItem } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { linkedItems { linkedItems { nodes { workItem { namespace } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { milestone { milestone } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_get_links": {
       "any_of": [
@@ -2774,35 +4017,281 @@
       ]
     },
     "group.epic_issue_assign": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_issue_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItem { widgets { children { nodes } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { children { nodes { author } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { children { nodes { widgets { labels { nodes } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_issue_remove": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "workItem { widgets { parent } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_issue_update": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItem { widgets { children { nodes } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { children { nodes { author } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { children { nodes { widgets { labels { nodes } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItem { widgets { parent } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_list": {
       "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
         {
           "needs": [
             {
@@ -2816,20 +4305,240 @@
           ]
         }
       ],
-      "denied_ways": [
+      "empty_without": [
         {
-          "cause": "graphql-type-undeclared",
-          "element": "Namespace",
-          "effect": "null"
+          "selection": "namespace { workItems { nodes { author } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { assignees { assignees { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { hierarchy { parent } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { hierarchy { parent { namespace } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { hierarchy { children { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { hierarchy { children { nodes { namespace } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { labels { labels { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { linkedItems { linkedItems { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { linkedItems { linkedItems { nodes { workItem } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { linkedItems { linkedItems { nodes { workItem { namespace } } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { milestone { milestone } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
         }
       ]
     },
     "group.epic_note_create": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "createNote { note { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "createNote { note { lastEditedBy } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "createNote { note { resolvedBy } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_note_delete": {
       "any_of": [
@@ -2858,18 +4567,196 @@
       ]
     },
     "group.epic_note_get": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { author } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { lastEditedBy } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { resolvedBy } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_note_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { author } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { lastEditedBy } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { discussions { nodes { notes { nodes { resolvedBy } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.epic_note_update": {
       "any_of": [
@@ -2895,9 +4782,6 @@
             }
           ]
         }
-      ],
-      "always_empty": [
-        "updateNote { quickActionsStatus }"
       ],
       "empty_without": [
         {
@@ -2942,11 +4826,210 @@
       ]
     },
     "group.epic_update": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "workItemUpdate { workItem { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { assignees { assignees { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { hierarchy { parent } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { hierarchy { parent { namespace } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { hierarchy { children { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { hierarchy { children { nodes { namespace } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { iteration { iteration } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { labels { labels { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { linkedItems { linkedItems { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { linkedItems { linkedItems { nodes { workItem } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { linkedItems { linkedItems { nodes { workItem { namespace } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { milestone { milestone } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "group.event_epic_label_get": {
       "any_of": [
@@ -3652,6 +5735,22 @@
         }
       ]
     },
+    "group.group_upload": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Markdown Upload: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.group_upload_delete_by_id": {
       "any_of": [
         {
@@ -3778,6 +5877,16 @@
             }
           ]
         }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Webhook: Read"
+          ],
+          "at": [
+            "group"
+          ]
+        }
       ]
     },
     "group.hook_get": {
@@ -3842,6 +5951,16 @@
             }
           ]
         }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Webhook: Read"
+          ],
+          "at": [
+            "group"
+          ]
+        }
       ]
     },
     "group.hook_set_url_variable": {
@@ -3856,6 +5975,16 @@
                 "group"
               ]
             }
+          ]
+        }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Webhook: Read"
+          ],
+          "at": [
+            "group"
           ]
         }
       ]
@@ -4268,6 +6397,16 @@
             }
           ]
         }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Push Rule: Read"
+          ],
+          "at": [
+            "group"
+          ]
+        }
       ]
     },
     "group.push_rule_get": {
@@ -4581,6 +6720,22 @@
             {
               "permissions": [
                 "Group: Share"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.shared_project_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Share"
               ],
               "at": [
                 "group"
@@ -5978,42 +8133,669 @@
             }
           ]
         }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Work Item: Read"
+          ],
+          "at": [
+            "project"
+          ]
+        }
       ]
     },
     "issue.work_item_create": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "WorkItemType",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "workItemCreate { workItem { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { assignees { assignees { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { hierarchy { parent } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { hierarchy { parent { namespace } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { hierarchy { children { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { hierarchy { children { nodes { namespace } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { iteration { iteration } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { labels { labels { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { linkedItems { linkedItems { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { linkedItems { linkedItems { nodes { workItem } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { linkedItems { linkedItems { nodes { workItem { namespace } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemCreate { workItem { features { milestone { milestone } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_delete": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_get": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItem { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { assignees { assignees { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { hierarchy { parent } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { hierarchy { parent { namespace } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { hierarchy { children { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { hierarchy { children { nodes { namespace } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { iteration { iteration } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { labels { labels { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { linkedItems { linkedItems { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { linkedItems { linkedItems { nodes { workItem } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { linkedItems { linkedItems { nodes { workItem { namespace } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { features { milestone { milestone } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "namespace { workItems { nodes { author } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { assignees { assignees { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { hierarchy { parent } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { hierarchy { parent { namespace } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { hierarchy { children { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { hierarchy { children { nodes { namespace } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { labels { labels { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { linkedItems { linkedItems { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { linkedItems { linkedItems { nodes { workItem } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { linkedItems { linkedItems { nodes { workItem { namespace } } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { milestone { milestone } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItems { nodes { features { iteration { iteration } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_saved_view_create": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "WorkItemSavedViewType",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item Saved View: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item Saved View: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_saved_view_delete": {
       "any_of": [
@@ -6033,53 +8815,369 @@
       ]
     },
     "issue.work_item_saved_view_get": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item Saved View: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_saved_view_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item Saved View: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_saved_view_subscribe": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "WorkItemSavedViewType",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item Saved View: Subscribe"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item Saved View: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_saved_view_unsubscribe": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "WorkItemSavedViewType",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item Saved View: Subscribe"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item Saved View: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_saved_view_update": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "WorkItemSavedViewType",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item Saved View: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item Saved View: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_type_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "issue.work_item_update": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "Namespace",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "workItemUpdate { workItem { author } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { assignees { assignees { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { hierarchy { parent } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { hierarchy { parent { namespace } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { hierarchy { children { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { hierarchy { children { nodes { namespace } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { iteration { iteration } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { labels { labels { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { linkedItems { linkedItems { nodes } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { linkedItems { linkedItems { nodes { workItem } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { linkedItems { linkedItems { nodes { workItem { namespace } } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItemUpdate { workItem { features { milestone { milestone } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "job.artifacts": {
       "any_of": [
@@ -7579,6 +10677,16 @@
             }
           ]
         }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Merge Request: Read"
+          ],
+          "at": [
+            "project"
+          ]
+        }
       ]
     },
     "merge_train.add": {
@@ -7955,6 +11063,14 @@
       "optional_needs": [
         {
           "permissions": [
+            "Metadata: Read"
+          ],
+          "at": [
+            "instance"
+          ]
+        },
+        {
+          "permissions": [
             "Merge Request: Read"
           ],
           "at": [
@@ -8176,16 +11292,22 @@
               ]
             }
           ]
-        },
-        {
-          "needs": []
         }
       ]
     },
     "orbit.status": {
       "any_of": [
         {
-          "needs": []
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
         }
       ]
     },
@@ -9937,6 +13059,16 @@
             }
           ]
         }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Webhook: Read"
+          ],
+          "at": [
+            "project"
+          ]
+        }
       ]
     },
     "project.hook_get": {
@@ -9985,6 +13117,16 @@
             }
           ]
         }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Webhook: Read"
+          ],
+          "at": [
+            "project"
+          ]
+        }
       ]
     },
     "project.hook_set_url_variable": {
@@ -9999,6 +13141,16 @@
                 "project"
               ]
             }
+          ]
+        }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Webhook: Read"
+          ],
+          "at": [
+            "project"
           ]
         }
       ]
@@ -11154,6 +14306,16 @@
             }
           ]
         }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Push Rule: Read"
+          ],
+          "at": [
+            "project"
+          ]
+        }
       ]
     },
     "project.push_rule_get": {
@@ -11471,11 +14633,28 @@
       ]
     },
     "project.target_branch_rule_create": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "ProjectTargetBranchRule",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Target Branch Rule: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            },
+            {
+              "permissions": [
+                "Target Branch Rule: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "project.target_branch_rule_delete": {
       "any_of": [
@@ -11494,11 +14673,28 @@
       ]
     },
     "project.target_branch_rule_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "ProjectTargetBranchRule",
-        "effect": "removed-items"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            },
+            {
+              "permissions": [
+                "Target Branch Rule: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "project.transfer": {
       "any_of": [
@@ -11586,6 +14782,16 @@
                 "project"
               ]
             }
+          ]
+        }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Pull Mirror: Read"
+          ],
+          "at": [
+            "project"
           ]
         }
       ]

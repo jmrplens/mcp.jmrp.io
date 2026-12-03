@@ -1,14 +1,14 @@
 /**
- * The JSON-LD graph has to reach the deployed HTML.
- *
- * These tests look at `dist/` and not at the source, because between
- * `Base.astro`'s frontmatter and the file nginx serves there are two steps that
- * can eat the block with nobody noticing: Astro's bundling (if the `is:inline`
- * is ever lost, the script leaves the HTML and ends up in a JS module) and the
- * post-build's minifier (`minifyJS: true`, which must NOT touch an `ld+json`
- * data block). A JSON-LD that is absent, or that has stopped parsing, is
- * invisible: it breaks nothing on screen and nobody sees it fail.
- */
+The JSON-LD graph has to reach the deployed HTML.
+
+These tests look at `dist/` and not at the source, because between
+`Base.astro`'s frontmatter and the file nginx serves there are two steps that
+can eat the block with nobody noticing: Astro's bundling (if the `is:inline`
+is ever lost, the script leaves the HTML and ends up in a JS module) and the
+post-build's minifier (`minifyJS: true`, which must NOT touch an `ld+json`
+data block). A JSON-LD that is absent, or that has stopped parsing, is
+invisible: it breaks nothing on screen and nobody sees it fail.
+*/
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -44,10 +44,10 @@ const DIST = new URL(
 const PERSON_ID = "https://jmrp.io/#person";
 
 /**
- * Path (relative to `dist/`) of a server's WebAPI `@id`. Both the id and the
- * `@id` string it returns are derived straight from `servers.ts`, so they can
- * never drift from what `jsonld.ts`'s `apiId()`/`sourceId()` compute.
- */
+Path (relative to `dist/`) of a server's WebAPI `@id`. Both the id and the
+`@id` string it returns are derived straight from `servers.ts`, so they can
+never drift from what `jsonld.ts`'s `apiId()`/`sourceId()` compute.
+*/
 function apiIdOf(server) {
   return `${server.endpoint}#api`;
 }
@@ -57,29 +57,29 @@ function sourceIdOf(server) {
 }
 
 /**
- * Server DETAIL pages (`/servers/<id>/`, either language).
- *
- * These are the ONLY pages whose graph declares a full `WebAPI`/
- * `SoftwareApplication` + `SoftwareSourceCode` node — the entity lives where
- * it is described (see `jsonld.ts`'s header comment and `PageMeta.serverId`).
- * Every other page — including the `/servers/` INDEX itself — only
- * REFERENCES those nodes by `@id` (`mainEntity`, the FAQ's `about`), never
- * redeclares them. This regex is used below to assert that split, not to
- * exclude these pages: they carry a complete, correct graph like any other
- * page's now.
- */
+Server DETAIL pages (`/servers/<id>/`, either language).
+
+These are the ONLY pages whose graph declares a full `WebAPI`/
+`SoftwareApplication` + `SoftwareSourceCode` node — the entity lives where
+it is described (see `jsonld.ts`'s header comment and `PageMeta.serverId`).
+Every other page — including the `/servers/` INDEX itself — only
+REFERENCES those nodes by `@id` (`mainEntity`, the FAQ's `about`), never
+redeclares them. This regex is used below to assert that split, not to
+exclude these pages: they carry a complete, correct graph like any other
+page's now.
+*/
 const SERVER_DETAIL_PAGE = /^(es\/)?servers\/[^/]+\/index\.html$/;
 
 /**
- * The route file behind one built page.
- *
- * Derived from the URL rather than imported from `sitemap-lastmod.ts`: the
- * point is to check that module's answer against something worked out
- * independently, and a shared table would agree with itself.
- *
- * @param htmlPage A path from {@link htmlPages}, e.g. `es/policies/index.html`.
- * @returns The repository-relative `.astro` file whose existence is the page's.
- */
+The route file behind one built page.
+
+Derived from the URL rather than imported from `sitemap-lastmod.ts`: the
+point is to check that module's answer against something worked out
+independently, and a shared table would agree with itself.
+
+@param htmlPage A path from {@link htmlPages}, e.g. `es/policies/index.html`.
+@returns The repository-relative `.astro` file whose existence is the page's.
+*/
 function routeFileFor(htmlPage) {
   const spanish = htmlPage.startsWith("es/");
   const rest = spanish ? htmlPage.slice(3) : htmlPage;
@@ -97,11 +97,11 @@ function routeFileFor(htmlPage) {
 }
 
 /**
- * When a file was first committed.
- *
- * @param file A repository-relative path.
- * @returns An ISO date, or undefined when history says nothing about it.
- */
+When a file was first committed.
+
+@param file A repository-relative path.
+@returns An ISO date, or undefined when history says nothing about it.
+*/
 function addedDate(file) {
   try {
     const out = execFileSync(
@@ -468,22 +468,22 @@ test("the site's own nodes link to the person by @id without redeclaring them, a
 });
 
 /**
- * Is `id` an entity from an external vocabulary rather than a node of this
- * site?
- *
- * Wikidata only, and only with the `http://` scheme, which is the canonical
- * concept IRI already used by `knowsAbout` on jmrp.io and by every WebAPI's
- * `about`. See the use above for why the list is closed.
- *
- * The match is EXACT — anchored, and with the complete numeric Q-id — because
- * this predicate does not describe: it DECIDES which references are skipped
- * without being validated. With a loose prefix, a `…/entity/Q133436854junk`
- * still looked like Wikidata, left the loop before the assertion, and a broken
- * JSON-LD passed the test in silence: a guard that guards nothing.
- *
- * @param {string} id The referenced `@id`.
- * @returns {boolean} `true` when it lives outside the site's graph.
- */
+Is `id` an entity from an external vocabulary rather than a node of this
+site?
+
+Wikidata only, and only with the `http://` scheme, which is the canonical
+concept IRI already used by `knowsAbout` on jmrp.io and by every WebAPI's
+`about`. See the use above for why the list is closed.
+
+The match is EXACT — anchored, and with the complete numeric Q-id — because
+this predicate does not describe: it DECIDES which references are skipped
+without being validated. With a loose prefix, a `…/entity/Q133436854junk`
+still looked like Wikidata, left the loop before the assertion, and a broken
+JSON-LD passed the test in silence: a guard that guards nothing.
+
+@param {string} id The referenced `@id`.
+@returns {boolean} `true` when it lives outside the site's graph.
+*/
 const isExternalEntity = (id) =>
   // The `http://` is DELIBERATE, for the same reason as in
   // `src/lib/jsonld.ts`: it is Wikidata's CONCEPT IRI, which uses http:// by
@@ -513,15 +513,15 @@ function collectRefs(node) {
 }
 
 /**
- * Deduces `{ lang, page, serverId }` from a dist HTML path, using
- * `PAGE_PATHS` as the source of truth — the same map `pageUrl()` uses to
- * build canonicals. A server detail page (`servers/<id>/index.html`) does not
- * match any fixed `PAGE_PATHS` entry — `PAGE_PATHS.servers` is the INDEX's
- * own path — so it is detected separately and returns its `serverId`.
- *
- * @param {string} htmlPath Path relative to `dist/`, e.g. `"es/internals/index.html"`.
- * @returns {{ lang: "en" | "es", page: string, serverId?: string }}
- */
+Deduces `{ lang, page, serverId }` from a dist HTML path, using
+`PAGE_PATHS` as the source of truth — the same map `pageUrl()` uses to
+build canonicals. A server detail page (`servers/<id>/index.html`) does not
+match any fixed `PAGE_PATHS` entry — `PAGE_PATHS.servers` is the INDEX's
+own path — so it is detected separately and returns its `serverId`.
+
+@param {string} htmlPath Path relative to `dist/`, e.g. `"es/internals/index.html"`.
+@returns {{ lang: "en" | "es", page: string, serverId?: string }}
+*/
 function pageInfoFor(htmlPath) {
   const isEs = htmlPath.startsWith("es/");
   const lang = isEs ? "es" : "en";

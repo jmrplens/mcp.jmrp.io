@@ -1,16 +1,16 @@
 /**
- * Which pages load Cloudflare Web Analytics.
- *
- * Every page but the inspector's. The inspector is the one page where a
- * credential is typed or obtained, and what the gitlab notice and the
- * policies page promise about it — its Content-Security-Policy lets the
- * token go to this domain and gitlab.com and nowhere else — only holds
- * while it loads no beacon and keeps cloudflareinsights.com out of its
- * `connect-src` (the vhost's `$mcp_connect_src` map does the second half).
- * The exclusion keys on `page="inspector"`, so this also holds every
- * inspector route file to that prop: a new one that forgot it would load
- * the beacon.
- */
+Which pages load Cloudflare Web Analytics.
+
+Every page but the inspector's. The inspector is the one page where a
+credential is typed or obtained, and what the gitlab notice and the
+policies page promise about it — its Content-Security-Policy lets the
+token go to this domain and gitlab.com and nowhere else — only holds
+while it loads no beacon and keeps cloudflareinsights.com out of its
+`connect-src` (the vhost's `$mcp_connect_src` map does the second half).
+The exclusion keys on `page="inspector"`, so this also holds every
+inspector route file to that prop: a new one that forgot it would load
+the beacon.
+*/
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { test } from "node:test";

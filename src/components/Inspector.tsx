@@ -45,25 +45,25 @@ import Markdown from "./Markdown";
 import { useMcpCall } from "./use-mcp-call";
 
 /**
- * A Preact island that introspects and exercises the MCP servers from the
- * browser.
- *
- * The server list arrives as a prop so it keeps a single source of truth:
- * `src/data/servers.ts`. So does `lang`, because the field labels and error
- * messages ARE interface text on a bilingual site; what is never translated
- * are the protocol's identifiers (method, header and tool names), which are
- * literally what has to be typed into an MCP client.
- *
- * THE RULE THAT CANNOT BE BROKEN: the header values (the GitLab token among
- * them) live ONLY in component state. No localStorage, sessionStorage,
- * cookies, query string or console.log: on reload they have to be gone.
- */
+A Preact island that introspects and exercises the MCP servers from the
+browser.
+
+The server list arrives as a prop so it keeps a single source of truth:
+`src/data/servers.ts`. So does `lang`, because the field labels and error
+messages ARE interface text on a bilingual site; what is never translated
+are the protocol's identifiers (method, header and tool names), which are
+literally what has to be typed into an MCP client.
+
+THE RULE THAT CANNOT BE BROKEN: the header values (the GitLab token among
+them) live ONLY in component state. No localStorage, sessionStorage,
+cookies, query string or console.log: on reload they have to be gone.
+*/
 
 /**
- * `initialize` is the only method that needs parameters: without them the
- * server answers -32602. The version is the protocol these servers speak; if
- * a server supports another it negotiates and returns its own.
- */
+`initialize` is the only method that needs parameters: without them the
+server answers -32602. The version is the protocol these servers speak; if
+a server supports another it negotiates and returns its own.
+*/
 const INIT_PARAMS = {
   protocolVersion: "2026-07-28",
   capabilities: {},
@@ -71,17 +71,17 @@ const INIT_PARAMS = {
 };
 
 /**
- * "Exactly one of: md5 or id or doi" — the form cannot mark any single field
- * as required when the requirement is a GROUP (libgen 1.7.1 declares them as
- * anyOf/oneOf of required branches), so it is stated above the fields in the
- * page's language. At module level because of S3776: the component already
- * sits near the complexity ceiling and this is only render data.
- *
- * @param tab The active tab; only tools carry an inputSchema with groups.
- * @param schema The chosen tool's `inputSchema`.
- * @param t The inspector's strings in the page's language.
- * @returns The finished line, or undefined when there are no readable groups.
- */
+"Exactly one of: md5 or id or doi" — the form cannot mark any single field
+as required when the requirement is a GROUP (libgen 1.7.1 declares them as
+anyOf/oneOf of required branches), so it is stated above the fields in the
+page's language. At module level because of S3776: the component already
+sits near the complexity ceiling and this is only render data.
+
+@param tab The active tab; only tools carry an inputSchema with groups.
+@param schema The chosen tool's `inputSchema`.
+@param t The inspector's strings in the page's language.
+@returns The finished line, or undefined when there are no readable groups.
+*/
 function requirementNoteFor(
   tab: Tab,
   schema: JsonSchema | undefined,
@@ -101,20 +101,20 @@ function requirementNoteFor(
 type SignInState = "idle" | "busy" | "denied" | "failed";
 
 /**
- * The GitLab sign-in block: the button, what the flow is doing, and the note
- * that says where the token ends up.
- *
- * At module level for the same reason as `requirementNoteFor` above (S3776):
- * it holds no state of its own, only what the panel hands it, and leaving its
- * branches inline pushed the component over the complexity ceiling.
- *
- * @param props.t Inspector strings in the page's language.
- * @param props.signIn What the flow is doing right now.
- * @param props.busy Whether a call is in flight, which also disables the button.
- * @param props.storageHref Where the note sends a reader who wants to check it.
- * @param props.onSignIn Starts the flow.
- * @returns The block.
- */
+The GitLab sign-in block: the button, what the flow is doing, and the note
+that says where the token ends up.
+
+At module level for the same reason as `requirementNoteFor` above (S3776):
+it holds no state of its own, only what the panel hands it, and leaving its
+branches inline pushed the component over the complexity ceiling.
+
+@param props.t Inspector strings in the page's language.
+@param props.signIn What the flow is doing right now.
+@param props.busy Whether a call is in flight, which also disables the button.
+@param props.storageHref Where the note sends a reader who wants to check it.
+@param props.onSignIn Starts the flow.
+@returns The block.
+*/
 function SignInBlock({
   t,
   signIn,
@@ -164,17 +164,17 @@ function SignInBlock({
 }
 
 /**
- * Classes for the output panel: stale while a call is in flight, error when
- * the last one failed.
- *
- * At module level for the same reason as `requirementNoteFor` above (S3776):
- * two ternaries inline in an attribute counted against the component for what
- * is a lookup table with two flags.
- *
- * @param busy Whether a call is in flight.
- * @param failed Whether the last call failed.
- * @returns The class attribute.
- */
+Classes for the output panel: stale while a call is in flight, error when
+the last one failed.
+
+At module level for the same reason as `requirementNoteFor` above (S3776):
+two ternaries inline in an attribute counted against the component for what
+is a lookup table with two flags.
+
+@param busy Whether a call is in flight.
+@param failed Whether the last call failed.
+@returns The class attribute.
+*/
 function outputClass(busy: boolean, failed: boolean): string {
   const stale = busy ? " is-stale" : "";
   const error = failed ? " is-error" : "";
@@ -182,56 +182,56 @@ function outputClass(busy: boolean, failed: boolean): string {
 }
 
 /**
- * Whether anything that sends a request is unavailable right now.
- *
- * At module level for the same reason as `outputClass` above (S3776): a
- * derivation is not a branch of the render, and inline it counted as one.
- *
- * @param busy Whether a call is in flight.
- * @param cooldown Seconds of brake left.
- * @returns True while nothing may be sent.
- */
+Whether anything that sends a request is unavailable right now.
+
+At module level for the same reason as `outputClass` above (S3776): a
+derivation is not a branch of the render, and inline it counted as one.
+
+@param busy Whether a call is in flight.
+@param cooldown Seconds of brake left.
+@returns True while nothing may be sent.
+*/
 function isFrozen(busy: boolean, cooldown: number): boolean {
   return busy || cooldown > 0;
 }
 
 /**
- * Where the privacy note sends a reader who wants to check it rather than
- * believe it: the section of /internals/ describing what this island keeps.
- *
- * At module level with the other derivations above (S3776).
- *
- * @param lang The page's locale.
- * @returns The link target.
- */
+Where the privacy note sends a reader who wants to check it rather than
+believe it: the section of /internals/ describing what this island keeps.
+
+At module level with the other derivations above (S3776).
+
+@param lang The page's locale.
+@returns The link target.
+*/
 function storageHref(lang: Lang): string {
   const prefix = lang === "es" ? "/es" : "";
   return `${prefix}/internals/#inspector-storage-h`;
 }
 
 /**
- * Whether the tab ends in a call that takes arguments: run a tool, render a
- * prompt. Resources are read with their own button and the other tabs call
- * nothing, so they get no invocation form.
- *
- * Out of the JSX, like {@link docFor}, because the component sits right at
- * Sonar's cognitive-complexity limit (S3776) and every operator in its body
- * counts against it.
- *
- * @param tab The active tab.
- * @returns True for tools and prompts.
- */
+Whether the tab ends in a call that takes arguments: run a tool, render a
+prompt. Resources are read with their own button and the other tabs call
+nothing, so they get no invocation form.
+
+Out of the JSX, like {@link docFor}, because the component sits right at
+Sonar's cognitive-complexity limit (S3776) and every operator in its body
+counts against it.
+
+@param tab The active tab.
+@returns True for tools and prompts.
+*/
 function isInvocable(tab: Tab): tab is "tools" | "prompts" {
   return tab === "tools" || tab === "prompts";
 }
 
 /**
- * The `initialize` document kept for the selected server, if it was read.
- *
- * @param docs The documents read so far, by server id.
- * @param server The selected server.
- * @returns Its document, or undefined.
- */
+The `initialize` document kept for the selected server, if it was read.
+
+@param docs The documents read so far, by server id.
+@param server The selected server.
+@returns Its document, or undefined.
+*/
 function docFor(
   docs: Record<string, ServerDoc | undefined>,
   server: McpServer | undefined,
@@ -240,19 +240,19 @@ function docFor(
 }
 
 /**
- * The visible name of a tab.
- *
- * A lookup, not one ternary per tab inside the tab list: each ternary there
- * counted towards the component's cognitive complexity (S3776), with a
- * nesting increment for sitting in the `.map` callback, and going from three
- * tabs to six took the component past Sonar's limit of 15. Same reasoning as
- * the label map in `Catalog`: another tab is another entry, not another
- * branch.
- *
- * @param t Inspector strings in the page's language.
- * @param name The tab.
- * @returns Its label.
- */
+The visible name of a tab.
+
+A lookup, not one ternary per tab inside the tab list: each ternary there
+counted towards the component's cognitive complexity (S3776), with a
+nesting increment for sitting in the `.map` callback, and going from three
+tabs to six took the component past Sonar's limit of 15. Same reasoning as
+the label map in `Catalog`: another tab is another entry, not another
+branch.
+
+@param t Inspector strings in the page's language.
+@param name The tab.
+@returns Its label.
+*/
 function tabLabel(t: (typeof ui)[Lang]["insp"], name: Tab): string {
   return {
     tools: t.tabTools,
@@ -265,54 +265,54 @@ function tabLabel(t: (typeof ui)[Lang]["insp"], name: Tab): string {
 }
 
 /**
- * Whether the laid-out view is the one to show.
- *
- * Reader is the default, and since `readerMarkdown` lays out EVERY shape of
- * answer — lists, errors, prompts, resources, `initialize` — it is available
- * whenever there is an answer at all. Before, it existed only for a
- * `tools/call` text result, and the rule was that the JSON had to stand alone
- * elsewhere so an empty reader would not hide it. The reader is never empty
- * now; `readable` is undefined only before anything has been sent.
- *
- * @param view The view the reader last picked.
- * @param readable The response's readable text, if any.
- * @returns True when the reader view should render.
- */
+Whether the laid-out view is the one to show.
+
+Reader is the default, and since `readerMarkdown` lays out EVERY shape of
+answer — lists, errors, prompts, resources, `initialize` — it is available
+whenever there is an answer at all. Before, it existed only for a
+`tools/call` text result, and the rule was that the JSON had to stand alone
+elsewhere so an empty reader would not hide it. The reader is never empty
+now; `readable` is undefined only before anything has been sent.
+
+@param view The view the reader last picked.
+@param readable The response's readable text, if any.
+@returns True when the reader view should render.
+*/
 function showsReaderView(view: string, readable: string | undefined): boolean {
   return view === "reader" && readable !== undefined;
 }
 
 /**
- * Everything that acts on the answer, gathered where the answer is.
- *
- * The rule, from the author: whatever belongs to the response goes with the
- * response. Before, it was scattered: Copy sat in the window bar and Cancel
- * in the tab row, both a whole form away from the answer they act on. On a
- * phone that was the worst case — you press "Run tool" at the bottom of the
- * form, and the only way to stop the call appeared at the top, off screen.
- * Now the three sit with the status facts directly above the answer: on the
- * same bar where there is room, on a bar of their own above the facts on a
- * narrow screen (the layout is CSS: see `.response-head`). Cancel while a
- * call is running, Copy, and the Reader / JSON switch.
- *
- * `initialize` stays in the tab row: it STARTS a call, it does not act on an
- * answer.
- *
- * A component of its own for the reason `ViewSwitch` is: its two conditions
- * would otherwise count against the inspector's cognitive complexity (S3776),
- * which already sits at Sonar's limit.
- *
- * @param props.t Inspector strings in the page's language.
- * @param props.busy Whether a call is in flight.
- * @param props.elapsed Seconds the call has been running.
- * @param props.onCancel Aborts the call.
- * @param props.canCopy Whether there is an answer to copy.
- * @param props.onCopy Copies the answer.
- * @param props.readable Whether the answer has a laid-out view.
- * @param props.reader Whether the laid-out view is the one showing.
- * @param props.onPick Reports the view the reader chose.
- * @returns The controls.
- */
+Everything that acts on the answer, gathered where the answer is.
+
+The rule, from the author: whatever belongs to the response goes with the
+response. Before, it was scattered: Copy sat in the window bar and Cancel
+in the tab row, both a whole form away from the answer they act on. On a
+phone that was the worst case — you press "Run tool" at the bottom of the
+form, and the only way to stop the call appeared at the top, off screen.
+Now the three sit with the status facts directly above the answer: on the
+same bar where there is room, on a bar of their own above the facts on a
+narrow screen (the layout is CSS: see `.response-head`). Cancel while a
+call is running, Copy, and the Reader / JSON switch.
+
+`initialize` stays in the tab row: it STARTS a call, it does not act on an
+answer.
+
+A component of its own for the reason `ViewSwitch` is: its two conditions
+would otherwise count against the inspector's cognitive complexity (S3776),
+which already sits at Sonar's limit.
+
+@param props.t Inspector strings in the page's language.
+@param props.busy Whether a call is in flight.
+@param props.elapsed Seconds the call has been running.
+@param props.onCancel Aborts the call.
+@param props.canCopy Whether there is an answer to copy.
+@param props.onCopy Copies the answer.
+@param props.readable Whether the answer has a laid-out view.
+@param props.reader Whether the laid-out view is the one showing.
+@param props.onPick Reports the view the reader chose.
+@returns The controls.
+*/
 function ResponseActions({
   t,
   busy,
@@ -367,21 +367,21 @@ function ResponseActions({
 }
 
 /**
- * Picks how the answer is shown: laid out, or as the body that arrived.
- *
- * A component of its own for the reason `SignInBlock` is (S3776) — its
- * branches counted against the panel — and because the two buttons need
- * labels that stand on their own. There is a second "JSON" button in the
- * arguments form, and the two mean different things: that one picks how you
- * WRITE the call, this one how you READ the answer. A `role="group"` around
- * them would have said so only to a screen reader that announces group names,
- * so each button carries the whole label instead.
- *
- * @param props.t Inspector strings in the page's language.
- * @param props.reader Whether the laid-out view is the one showing.
- * @param props.onPick Reports the view the reader chose.
- * @returns The switch.
- */
+Picks how the answer is shown: laid out, or as the body that arrived.
+
+A component of its own for the reason `SignInBlock` is (S3776) — its
+branches counted against the panel — and because the two buttons need
+labels that stand on their own. There is a second "JSON" button in the
+arguments form, and the two mean different things: that one picks how you
+WRITE the call, this one how you READ the answer. A `role="group"` around
+them would have said so only to a screen reader that announces group names,
+so each button carries the whole label instead.
+
+@param props.t Inspector strings in the page's language.
+@param props.reader Whether the laid-out view is the one showing.
+@param props.onPick Reports the view the reader chose.
+@returns The switch.
+*/
 function ViewSwitch({
   t,
   reader,
@@ -416,18 +416,18 @@ function ViewSwitch({
 }
 
 /**
- * The interactive island that talks to the MCP servers from the visitor's
- * browser: introspection (initialize, tools/list, prompts/list,
- * resources/list) and running tools.
- *
- * The GitLab token typed in here lives ONLY in this component's state: it is
- * never written to localStorage or sessionStorage, never travels in the URL,
- * and is gone on reload.
- *
- * @param props.servers The server list, from `src/data/servers.ts`.
- * @param props.lang The language of the page mounting the island.
- * @returns The inspector panel.
- */
+The interactive island that talks to the MCP servers from the visitor's
+browser: introspection (initialize, tools/list, prompts/list,
+resources/list) and running tools.
+
+The GitLab token typed in here lives ONLY in this component's state: it is
+never written to localStorage or sessionStorage, never travels in the URL,
+and is gone on reload.
+
+@param props.servers The server list, from `src/data/servers.ts`.
+@param props.lang The language of the page mounting the island.
+@returns The inspector panel.
+*/
 export default function Inspector({
   servers,
   lang,
@@ -444,41 +444,41 @@ export default function Inspector({
   const { output, status, busy, elapsed, lastCmd, lastBody, cooldown } = call;
 
   /**
-   * Nothing that sends a request is available while the block lasts.
-   *
-   * Only what calls is frozen: the server picker and the credential field
-   * stay live, because getting the next call ready while you wait is exactly
-   * what should still be possible.
-   */
+  Nothing that sends a request is available while the block lasts.
+  
+  Only what calls is frozen: the server picker and the credential field
+  stay live, because getting the next call ready while you wait is exactly
+  what should still be possible.
+  */
   const frozen = isFrozen(busy, cooldown);
 
   /**
-   * The last response's readable text, when there is one.
-   *
-   * A `tools/call` answers Markdown — libgen's search returns a table of
-   * links — while a `tools/list` or an error does not. With nothing to lay
-   * out the view switch does not appear at all: there, the JSON is the
-   * answer.
-   */
+  The last response's readable text, when there is one.
+  
+  A `tools/call` answers Markdown — libgen's search returns a table of
+  links — while a `tools/list` or an error does not. With nothing to lay
+  out the view switch does not appear at all: there, the JSON is the
+  answer.
+  */
   const readable = readerMarkdown(lastBody);
   const [view, setView] = useState<"reader" | "json">("reader");
   const showReader = showsReaderView(view, readable);
 
   const [serverId, setServerId] = useState(servers[0]?.id ?? "");
   /**
-   * The header values, in memory and nowhere else. The key is prefixed with
-   * the server's id: if two MCPs declared a header with the same name, a
-   * shared key would send one's secret to the other.
-   */
+  The header values, in memory and nowhere else. The key is prefixed with
+  the server's id: if two MCPs declared a header with the same name, a
+  shared key would send one's secret to the other.
+  */
   const [headerValues, setHeaderValues] = useState<Record<string, string>>({});
   const [tab, setTab] = useState<Tab>("tools");
   /**
-   * What the sign-in button is doing, if anything.
-   *
-   * The token it obtains goes into `headerValues` like a pasted one — same
-   * state, same lifetime, same rule. This only tracks the flow so the button
-   * can say what happened instead of failing silently.
-   */
+  What the sign-in button is doing, if anything.
+  
+  The token it obtains goes into `headerValues` like a pasted one — same
+  state, same lifetime, same rule. This only tracks the flow so the button
+  can say what happened instead of failing silently.
+  */
   const [signIn, setSignIn] = useState<SignInState>("idle");
   /** The active server's catalogs. Filled by each `list`. */
   const [tools, setTools] = useState<McpTool[]>([]);
@@ -486,18 +486,18 @@ export default function Inspector({
   const [resources, setResources] = useState<McpResource[]>([]);
   const [templates, setTemplates] = useState<McpResourceTemplate[]>([]);
   /**
-   * The catalogs the server answered with -32601, i.e. does not implement.
-   * Kept per server switch, and cleared by it: a category missing on libgen
-   * says nothing about gitlab.
-   */
+  The catalogs the server answered with -32601, i.e. does not implement.
+  Kept per server switch, and cleared by it: a category missing on libgen
+  says nothing about gitlab.
+  */
   const [notOffered, setNotOffered] = useState<Partial<Record<Tab, boolean>>>(
     {},
   );
   /**
-   * The `initialize` answer, keyed by server id, behind both document tabs.
-   * Keyed rather than cleared on switch: it describes the server, not the
-   * visitor's session, so going back to a server does not need to ask again.
-   */
+  The `initialize` answer, keyed by server id, behind both document tabs.
+  Keyed rather than cleared on switch: it describes the server, not the
+  visitor's session, so going back to a server does not need to ask again.
+  */
   const [serverDocs, setServerDocs] = useState<
     Record<string, ServerDoc | undefined>
   >({});
@@ -505,37 +505,37 @@ export default function Inspector({
   const [promptName, setPromptName] = useState("");
   const [resourceUri, setResourceUri] = useState("");
   /**
-   * The deep-link `name`, waiting for the tab it targets to load its
-   * catalog. Seeded by the effect below, not here — see there for why.
-   * Cleared by `applyPendingName` the first time that catalog loads WITH a
-   * match — see there for why a miss leaves it in place instead.
-   */
+  The deep-link `name`, waiting for the tab it targets to load its
+  catalog. Seeded by the effect below, not here — see there for why.
+  Cleared by `applyPendingName` the first time that catalog loads WITH a
+  match — see there for why a miss leaves it in place instead.
+  */
   const pendingNameRef = useRef<{ tab: Tab; name: string } | null>(null);
 
   /**
-   * Deep link: `?server=&tab=&name=`, applied once after mount.
-   *
-   * This is a `useLayoutEffect`, not read straight into the `useState`s
-   * above, for a Preact-specific reason: `location` doesn't exist during
-   * this island's server-rendered pass, but even gating that read behind an
-   * `import.meta.env.SSR` check wouldn't work — Preact's hydration
-   * deliberately skips patching DOM attributes/properties on the very first
-   * client render (it trusts the server output already matches), so seeding
-   * `useState`'s initial value straight from the URL computes the right
-   * component STATE but that state never reaches the DOM: the `<select>`
-   * and the tab buttons stay showing the server-rendered defaults. Verified
-   * against this exact bundle by logging state inside the render (correct)
-   * versus the DOM right after (still the SSR defaults).
-   *
-   * A `useLayoutEffect` runs after that initial hydrate commit, so its
-   * `setServerId`/`setTab` calls trigger a normal (non-hydrating) re-render,
-   * which Preact DOES apply — synchronously, before the browser paints, so
-   * there is no visible flash of the wrong server or tab.
-   *
-   * Runs once: the URL never changes underneath this island (selecting from
-   * the UI never writes back to it, see the module doc), so `servers` is the
-   * only real dependency, and it never changes for a mounted island either.
-   */
+  Deep link: `?server=&tab=&name=`, applied once after mount.
+  
+  This is a `useLayoutEffect`, not read straight into the `useState`s
+  above, for a Preact-specific reason: `location` doesn't exist during
+  this island's server-rendered pass, but even gating that read behind an
+  `import.meta.env.SSR` check wouldn't work — Preact's hydration
+  deliberately skips patching DOM attributes/properties on the very first
+  client render (it trusts the server output already matches), so seeding
+  `useState`'s initial value straight from the URL computes the right
+  component STATE but that state never reaches the DOM: the `<select>`
+  and the tab buttons stay showing the server-rendered defaults. Verified
+  against this exact bundle by logging state inside the render (correct)
+  versus the DOM right after (still the SSR defaults).
+  
+  A `useLayoutEffect` runs after that initial hydrate commit, so its
+  `setServerId`/`setTab` calls trigger a normal (non-hydrating) re-render,
+  which Preact DOES apply — synchronously, before the browser paints, so
+  there is no visible flash of the wrong server or tab.
+  
+  Runs once: the URL never changes underneath this island (selecting from
+  the UI never writes back to it, see the module doc), so `servers` is the
+  only real dependency, and it never changes for a mounted island either.
+  */
   useLayoutEffect(() => {
     const deepLink = parseDeepLink(location.search, servers);
     if (deepLink.serverId) setServerId(deepLink.serverId);
@@ -563,13 +563,13 @@ export default function Inspector({
   const keyOf = (headerName: string) => `${server?.id ?? ""}:${headerName}`;
 
   /**
-   * Required headers still left empty.
-   *
-   * Without this, gitlab with no token returns a 400 carrying the upstream's
-   * literal text, "no server available", which reads as "the server is down" —
-   * exactly the wrong conclusion. The data needed to prevent it was already in
-   * `servers.ts`.
-   */
+  Required headers still left empty.
+  
+  Without this, gitlab with no token returns a 400 carrying the upstream's
+  literal text, "no server available", which reads as "the server is down" —
+  exactly the wrong conclusion. The data needed to prevent it was already in
+  `servers.ts`.
+  */
   const missing = (server?.requiredHeaders ?? []).filter(
     (h) => !headerValues[keyOf(h.name)]?.trim(),
   );
@@ -589,12 +589,12 @@ export default function Inspector({
     tab === "tools" ? schemaExamples(selectedTool?.inputSchema) : [];
 
   /**
-   * Runs the OAuth popup and puts the resulting token where a pasted one goes.
-   *
-   * Nothing is persisted: the token lands in component state, so it dies on
-   * reload, on navigating anywhere (this site has no client router, so every
-   * navigation is a fresh document) and with the tab.
-   */
+  Runs the OAuth popup and puts the resulting token where a pasted one goes.
+  
+  Nothing is persisted: the token lands in component state, so it dies on
+  reload, on navigating anywhere (this site has no client router, so every
+  navigation is a fresh document) and with the tab.
+  */
   async function startSignIn(): Promise<void> {
     const oauth = server?.oauth?.inspector;
     const credential = server?.requiredHeaders[0];
@@ -620,12 +620,12 @@ export default function Inspector({
   }
 
   /**
-   * Only the active server's headers, and only those with a value.
-   *
-   * The scheme (`valuePrefix`, today `"Bearer "` on gitlab) is added HERE and
-   * not by the visitor: what gets typed is the token, and asking them to write
-   * `Bearer ` in front too turns one stray space into an unexplained 401.
-   */
+  Only the active server's headers, and only those with a value.
+  
+  The scheme (`valuePrefix`, today `"Bearer "` on gitlab) is added HERE and
+  not by the visitor: what gets typed is the token, and asking them to write
+  `Bearer ` in front too turns one stray space into an unexplained 401.
+  */
   function authHeaders(): Record<string, string> {
     const headers: Record<string, string> = {};
     for (const field of fields) {
@@ -636,11 +636,11 @@ export default function Inspector({
   }
 
   /**
-   * Switching server throws away the catalog and the arguments.
-   *
-   * Keeping the previous server's tools would be worse than having no list at
-   * all: the picker would offer names this other server does not implement.
-   */
+  Switching server throws away the catalog and the arguments.
+  
+  Keeping the previous server's tools would be worse than having no list at
+  all: the picker would offer names this other server does not implement.
+  */
   function chooseServer(id: string) {
     setServerId(id);
     setTools([]);
@@ -673,38 +673,38 @@ export default function Inspector({
   }
 
   /**
-   * Fills both the form and the JSON with one of the schema's examples, so
-   * the call reads the same whichever mode the visitor runs it from.
-   */
+  Fills both the form and the JSON with one of the schema's examples, so
+  the call reads the same whichever mode the visitor runs it from.
+  */
   function fillExample(example: Record<string, unknown>) {
     setArgValues(argsToValues(argFields, example));
     setToolArgs(JSON.stringify(example, null, 2));
   }
 
   /**
-   * Applies the deep-link `name` to a catalog that just finished loading, if
-   * that catalog is the one the URL targeted.
-   *
-   * Only consumes `pendingNameRef` on an actual match. Leaving it in place on
-   * a miss — rather than clearing it unconditionally — means a transient
-   * failure (missing token, dropped request) doesn't cost the deep link its
-   * one shot: reloading the same tab tries again. A name that is genuinely
-   * not in the catalog just keeps missing harmlessly on every reload, which
-   * costs nothing more than one `Array#find` over a short list.
-   *
-   * Applies the match with the SAME state updates the manual pickers use
-   * (`chooseTool`/`choosePrompt`/`onPickResource`), but against the freshly
-   * fetched `list` rather than the `tools`/`prompts` state variables: those
-   * haven't re-rendered yet at this point in `loadCatalog`, so reading them
-   * here would see the stale (pre-load) value instead of what just arrived.
-   *
-   * @param kind Which catalog just came back.
-   * @param list The catalog, as just normalised from the server's response.
-   * @param keyOf Reads the identifier to match the pending name against —
-   *   the tool/prompt `name`, or the resource `uri` (its actual selection
-   *   key; a resource's display `name` is optional and not unique).
-   * @param select Applies the match, once found.
-   */
+  Applies the deep-link `name` to a catalog that just finished loading, if
+  that catalog is the one the URL targeted.
+  
+  Only consumes `pendingNameRef` on an actual match. Leaving it in place on
+  a miss — rather than clearing it unconditionally — means a transient
+  failure (missing token, dropped request) doesn't cost the deep link its
+  one shot: reloading the same tab tries again. A name that is genuinely
+  not in the catalog just keeps missing harmlessly on every reload, which
+  costs nothing more than one `Array#find` over a short list.
+  
+  Applies the match with the SAME state updates the manual pickers use
+  (`chooseTool`/`choosePrompt`/`onPickResource`), but against the freshly
+  fetched `list` rather than the `tools`/`prompts` state variables: those
+  haven't re-rendered yet at this point in `loadCatalog`, so reading them
+  here would see the stale (pre-load) value instead of what just arrived.
+  
+  @param kind Which catalog just came back.
+  @param list The catalog, as just normalised from the server's response.
+  @param keyOf Reads the identifier to match the pending name against —
+    the tool/prompt `name`, or the resource `uri` (its actual selection
+    key; a resource's display `name` is optional and not unique).
+  @param select Applies the match, once found.
+  */
   function applyPendingName<T>(
     kind: Tab,
     list: T[],
@@ -773,13 +773,13 @@ export default function Inspector({
   }
 
   /**
-   * Asks for `initialize` and keeps what it says, for both document tabs.
-   *
-   * The same call the loose `initialize` button makes, so the raw answer
-   * still lands in the response pane as it always did; the difference is
-   * that its instructions and capabilities are now also kept, and shown
-   * somewhere they can be read.
-   */
+  Asks for `initialize` and keeps what it says, for both document tabs.
+  
+  The same call the loose `initialize` button makes, so the raw answer
+  still lands in the response pane as it always did; the difference is
+  that its instructions and capabilities are now also kept, and shown
+  somewhere they can be read.
+  */
   async function loadServerDoc() {
     const id = server?.id;
     if (!id) return;
@@ -789,23 +789,23 @@ export default function Inspector({
   }
 
   /**
-   * Fires a method and returns the body, for whoever needs to read it.
-   *
-   * @param method The JSON-RPC method.
-   * @param params The parameters.
-   * @returns The response body.
-   */
+  Fires a method and returns the body, for whoever needs to read it.
+  
+  @param method The JSON-RPC method.
+  @param params The parameters.
+  @returns The response body.
+  */
   async function sendRaw(method: string, params: unknown): Promise<unknown> {
     if (!server) return undefined;
     return call.send(server.endpoint, method, params, authHeaders());
   }
 
   /**
-   * Builds the arguments, from the form or from the raw JSON.
-   *
-   * @returns The arguments, or `null` when the visitor typed something invalid
-   *   (in which case the notice has already been rendered).
-   */
+  Builds the arguments, from the form or from the raw JSON.
+  
+  @returns The arguments, or `null` when the visitor typed something invalid
+    (in which case the notice has already been rendered).
+  */
   function buildArgs(method: string): Record<string, unknown> | null {
     try {
       return rawMode
@@ -930,7 +930,11 @@ export default function Inspector({
             >
               <span>{field.name}</span>
               <input
-                type={field.secret ? "password" : "text"}
+                // Preact 11 types an input by its `type`, so each branch
+                // has to be its own literal rather than a union of two.
+                {...(field.secret
+                  ? { type: "password" as const }
+                  : { type: "text" as const })}
                 autocomplete="off"
                 spellcheck={false}
                 placeholder={field.placeholder}

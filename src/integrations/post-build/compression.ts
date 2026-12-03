@@ -13,11 +13,11 @@ const gzip = promisify(zlib.gzip);
 const brotli = promisify(zlib.brotliCompress);
 
 /**
- * Directory (relative to `process.cwd()`) holding the content-addressed
- * cache of already-compressed `.gz`/`.br` blobs, keyed by the SHA-256 hash
- * of their pre-compression source content. Mirrors the pattern used by the
- * PNG re-optimization cache in `images.ts`.
- */
+Directory (relative to `process.cwd()`) holding the content-addressed
+cache of already-compressed `.gz`/`.br` blobs, keyed by the SHA-256 hash
+of their pre-compression source content. Mirrors the pattern used by the
+PNG re-optimization cache in `images.ts`.
+*/
 const CACHE_BLOBS_DIR = path.resolve(
   process.cwd(),
   ".cache",
@@ -35,11 +35,11 @@ const MANIFEST_PATH = path.resolve(
 const CACHE_MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
 
 /**
- * Compression parameters. Hashed into `configSignature` (see
- * {@link computeConfigSignature}) so that changing gzip/brotli settings
- * (or upgrading Node's bundled zlib) invalidates the entire on-disk cache
- * instead of silently serving blobs compressed under stale settings.
- */
+Compression parameters. Hashed into `configSignature` (see
+{@link computeConfigSignature}) so that changing gzip/brotli settings
+(or upgrading Node's bundled zlib) invalidates the entire on-disk cache
+instead of silently serving blobs compressed under stale settings.
+*/
 const COMPRESSION_CONFIG = {
   gzipLevel: 9,
   brotliQuality: 11,
@@ -53,11 +53,11 @@ interface CompressionManifestFile {
 }
 
 /**
- * Computes a short hash identifying the current compression config
- * ({@link COMPRESSION_CONFIG}).
- *
- * @returns Hex-encoded SHA-256 of the canonicalized config.
- */
+Computes a short hash identifying the current compression config
+({@link COMPRESSION_CONFIG}).
+
+@returns Hex-encoded SHA-256 of the canonicalized config.
+*/
 function computeConfigSignature(): string {
   return crypto
     .createHash("sha256")
@@ -66,14 +66,14 @@ function computeConfigSignature(): string {
 }
 
 /**
- * Loads the compression manifest from disk, tolerating a missing or corrupt
- * file (fresh/empty cache). If the stored `configSignature` doesn't match
- * the current config, the entire cache (manifest + blobs) is dropped.
- *
- * @param logger - The Astro logger instance, used to report cache invalidation.
- * @returns The parsed manifest entries (hash -> last-used ms epoch), or an
- *   empty object if none exists yet or the cache was invalidated.
- */
+Loads the compression manifest from disk, tolerating a missing or corrupt
+file (fresh/empty cache). If the stored `configSignature` doesn't match
+the current config, the entire cache (manifest + blobs) is dropped.
+
+@param logger - The Astro logger instance, used to report cache invalidation.
+@returns The parsed manifest entries (hash -> last-used ms epoch), or an
+  empty object if none exists yet or the cache was invalidated.
+*/
 async function loadManifest(
   logger: AstroIntegrationLogger,
 ): Promise<Record<string, number>> {
@@ -105,10 +105,10 @@ async function loadManifest(
 }
 
 /**
- * Persists the compression manifest to disk, tagged with the current config signature.
- *
- * @param entries - The hash -> last-used-timestamp map to persist.
- */
+Persists the compression manifest to disk, tagged with the current config signature.
+
+@param entries - The hash -> last-used-timestamp map to persist.
+*/
 async function saveManifest(entries: Record<string, number>): Promise<void> {
   const manifestFile: CompressionManifestFile = {
     configSignature: computeConfigSignature(),
@@ -122,14 +122,14 @@ async function saveManifest(entries: Record<string, number>): Promise<void> {
 }
 
 /**
- * Writes a cache blob atomically: writes to a uniquely-named temp file in
- * the same directory, then `rename`s it into place, so a reader can never
- * observe a partially-written blob and concurrent writers for the same hash
- * can't corrupt each other.
- *
- * @param destPath - Final absolute path for the blob.
- * @param data - Bytes to write.
- */
+Writes a cache blob atomically: writes to a uniquely-named temp file in
+the same directory, then `rename`s it into place, so a reader can never
+observe a partially-written blob and concurrent writers for the same hash
+can't corrupt each other.
+
+@param destPath - Final absolute path for the blob.
+@param data - Bytes to write.
+*/
 async function writeBlobAtomic(destPath: string, data: Buffer): Promise<void> {
   const tmpPath = `${destPath}.${crypto.randomUUID()}.tmp`;
   await fs.promises.writeFile(tmpPath, data);
@@ -137,13 +137,13 @@ async function writeBlobAtomic(destPath: string, data: Buffer): Promise<void> {
 }
 
 /**
- * Removes manifest entries (and their cached blobs) not reused by any build
- * in the last {@link CACHE_MAX_AGE_MS}.
- *
- * @param entries - The manifest entries map, mutated in place.
- * @param logger - The Astro logger instance.
- * @returns Whether any entry was pruned (i.e. the manifest needs saving).
- */
+Removes manifest entries (and their cached blobs) not reused by any build
+in the last {@link CACHE_MAX_AGE_MS}.
+
+@param entries - The manifest entries map, mutated in place.
+@param logger - The Astro logger instance.
+@returns Whether any entry was pruned (i.e. the manifest needs saving).
+*/
 async function pruneStaleEntries(
   entries: Record<string, number>,
   logger: AstroIntegrationLogger,
@@ -176,22 +176,22 @@ async function pruneStaleEntries(
 }
 
 /**
- * Compresses static assets in the distribution directory using Gzip and Brotli.
- * Target extensions: .js, .css, .svg, .json, .xml, .txt
- *
- * Note: HTML files are intentionally excluded because Nginx's sub_filter directive
- * for CSP nonce replacement requires uncompressed content. Pre-compressing HTML
- * would require Nginx to decompress it first (via gunzip), negating any benefit.
- * Nginx's on-the-fly gzip compression handles HTML efficiently after sub_filter.
- *
- * Results are cached on disk keyed by the SHA-256 hash of the source bytes
- * (see {@link CACHE_BLOBS_DIR}): a cache hit copies the previously-compressed
- * `.gz`/`.br` blobs instead of re-running gzip/brotli, which is the dominant
- * cost for large unchanged bundles (e.g. vendor chunks) across builds.
- *
- * @param distDir - Absolute path to the build output directory.
- * @param logger - The Astro logger instance.
- */
+Compresses static assets in the distribution directory using Gzip and Brotli.
+Target extensions: .js, .css, .svg, .json, .xml, .txt
+
+Note: HTML files are intentionally excluded because Nginx's sub_filter directive
+for CSP nonce replacement requires uncompressed content. Pre-compressing HTML
+would require Nginx to decompress it first (via gunzip), negating any benefit.
+Nginx's on-the-fly gzip compression handles HTML efficiently after sub_filter.
+
+Results are cached on disk keyed by the SHA-256 hash of the source bytes
+(see {@link CACHE_BLOBS_DIR}): a cache hit copies the previously-compressed
+`.gz`/`.br` blobs instead of re-running gzip/brotli, which is the dominant
+cost for large unchanged bundles (e.g. vendor chunks) across builds.
+
+@param distDir - Absolute path to the build output directory.
+@param logger - The Astro logger instance.
+*/
 export async function compressAssets(
   distDir: string,
   logger: AstroIntegrationLogger,
@@ -241,14 +241,14 @@ export async function compressAssets(
 }
 
 /**
- * Compresses a single file, reusing cached `.gz`/`.br` blobs when the file's
- * content hash was already compressed in a previous build.
- *
- * @param file - The absolute path to the file.
- * @param manifest - The shared hash -> last-used-timestamp map (mutated in place).
- * @param logger - The Astro logger instance.
- * @returns Whether compression succeeded, was served from cache, and whether the manifest was mutated.
- */
+Compresses a single file, reusing cached `.gz`/`.br` blobs when the file's
+content hash was already compressed in a previous build.
+
+@param file - The absolute path to the file.
+@param manifest - The shared hash -> last-used-timestamp map (mutated in place).
+@param logger - The Astro logger instance.
+@returns Whether compression succeeded, was served from cache, and whether the manifest was mutated.
+*/
 async function compressFile(
   file: string,
   manifest: Record<string, number>,
@@ -308,11 +308,11 @@ async function compressFile(
 }
 
 /**
- * Cleans up potentially orphaned compressed files after a failure.
- *
- * @param file - The original file path.
- * @param logger - The Astro logger instance.
- */
+Cleans up potentially orphaned compressed files after a failure.
+
+@param file - The original file path.
+@param logger - The Astro logger instance.
+*/
 async function cleanupOrphanedFiles(
   file: string,
   logger: AstroIntegrationLogger,

@@ -1,28 +1,28 @@
 ---
 /**
- * The table of contents for one server's detail page — rendered TWICE by
- * `ServerPage.astro`: once inside the sticky desktop rail, once inside the
- * mobile FAB panel. CSS shows exactly one of the two at a time (see that
- * component's `.toc-rail`/`.toc-panel` media queries); there is no way to
- * move a single DOM node between two containers without JavaScript, so the
- * two copies are the price of a zero-JS TOC.
- *
- * Only two levels deep on purpose: this list is the section names (Overview,
- * Tools, Prompts, Resources, Resource templates), never the up-to-37
- * individual entries inside one of them — a rail that long is exactly the
- * unnavigable wall of text this component exists to prevent. The compact
- * per-entry index for a long family lives INSIDE that family's own section
- * instead (`ServerEntryChips.astro`), not here.
- */
+The table of contents for one server's detail page — rendered TWICE by
+`ServerPage.astro`: once inside the sticky desktop rail, once inside the
+mobile FAB panel. CSS shows exactly one of the two at a time (see that
+component's `.toc-rail`/`.toc-panel` media queries); there is no way to
+move a single DOM node between two containers without JavaScript, so the
+two copies are the price of a zero-JS TOC.
+
+Only two levels deep on purpose: this list is the section names (Overview,
+Tools, Prompts, Resources, Resource templates), never the up-to-37
+individual entries inside one of them — a rail that long is exactly the
+unnavigable wall of text this component exists to prevent. The compact
+per-entry index for a long family lives INSIDE that family's own section
+instead (`ServerEntryChips.astro`), not here.
+*/
 export interface TocFamily {
   /** Anchor id, without the leading `#`. */
   id: string;
   label: string;
   /**
-   * How many entries the section holds. Optional because not every section in
-   * this list is a family of entries: the service-context block is prose, and
-   * "(4)" after its label would promise four of something that is not there.
-   */
+  How many entries the section holds. Optional because not every section in
+  this list is a family of entries: the service-context block is prose, and
+  "(4)" after its label would promise four of something that is not there.
+  */
   count?: number;
 }
 

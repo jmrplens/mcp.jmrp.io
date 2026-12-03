@@ -1,23 +1,23 @@
 /**
- * Inspector page strings: the section copy around the Preact island, and the
- * island's own labels (`insp.*`).
- *
- * Los identificadores del protocolo (`initialize`, `tools/list`,
- * `Authorization`, `tools`, `prompts`…) NO están aquí y no se traducen: son
- * exactamente lo que hay que teclear en un cliente MCP de verdad, y
- * traducirlos le enseñaría al visitante un nombre que no existe.
- */
+Inspector page strings: the section copy around the Preact island, and the
+island's own labels (`insp.*`).
+
+Los identificadores del protocolo (`initialize`, `tools/list`,
+`Authorization`, `tools`, `prompts`…) NO están aquí y no se traducen: son
+exactamente lo que hay que teclear en un cliente MCP de verdad, y
+traducirlos le enseñaría al visitante un nombre que no existe.
+*/
 export const inspector = {
   en: {
     /**
-     * `<title>` of `/inspector/`.
-     *
-     * Named `inspectorMetaTitle`, not `metaTitle`: this module is flattened
-     * into the merged `ui` object alongside `common`, which already owns
-     * `metaTitle` for the home page. An unprefixed name here would collide —
-     * silently dropping one of the two under the plain spread in `ui.ts` —
-     * which is exactly what `i18n-modules.test.mjs` exists to catch.
-     */
+    `<title>` of `/inspector/`.
+    
+    Named `inspectorMetaTitle`, not `metaTitle`: this module is flattened
+    into the merged `ui` object alongside `common`, which already owns
+    `metaTitle` for the home page. An unprefixed name here would collide —
+    silently dropping one of the two under the plain spread in `ui.ts` —
+    which is exactly what `i18n-modules.test.mjs` exists to catch.
+    */
     inspectorMetaTitle:
       "Inspector — try the MCP servers in your browser · mcp.jmrp.io",
     /** The page's `<h1>`. Prefixed for the same reason as the keys above. */
@@ -26,26 +26,26 @@ export const inspector = {
     inspectorIntro:
       "Query the servers straight from your browser. Pick one, call a method and read the raw JSON-RPC response.",
     /**
-     * The notice it points at lives on the home page's server cards, not
-     * here, so this has to be a link: saying "above" was leftover from when
-     * the inspector shared a page with the cards.
-     */
+    The notice it points at lives on the home page's server cards, not
+    here, so this has to be a link: saying "above" was leftover from when
+    the inspector shared a page with the cards.
+    */
     noticePointer:
       "Before pasting a credential, read the notice on that server's card: it says exactly where the value goes and what the browser itself prevents.",
     noticePointerLink: "Read the gitlab notice",
     /**
-     * The `<noscript>` fallback on `/inspector/`.
-     *
-     * Its own key, not part of `insp`: `insp` is handed to the Preact island,
-     * and every string in there only ever reaches a browser that already ran
-     * the JavaScript this block exists to replace. Shipping these six strings
-     * inside the island's bundle would mean the one visitor who needs them is
-     * the one visitor who never receives them.
-     *
-     * The copy NAMES libgen on purpose — `InspectorPage.astro` looks the
-     * server up by that id, so the prose and the curl command below it cannot
-     * drift apart without the page dropping the block entirely.
-     */
+    The `<noscript>` fallback on `/inspector/`.
+    
+    Its own key, not part of `insp`: `insp` is handed to the Preact island,
+    and every string in there only ever reaches a browser that already ran
+    the JavaScript this block exists to replace. Shipping these six strings
+    inside the island's bundle would mean the one visitor who needs them is
+    the one visitor who never receives them.
+    
+    The copy NAMES libgen on purpose — `InspectorPage.astro` looks the
+    server up by that id, so the prose and the curl command below it cannot
+    drift apart without the page dropping the block entirely.
+    */
     noscript: {
       title: "No JavaScript? Call a server directly",
       lead: "The inspector above needs JavaScript to talk to the servers. Without it, the same conversation fits in one command: this asks libgen — the server that requires no headers — for its catalogue of tools.",
@@ -53,13 +53,13 @@ export const inspector = {
       response:
         "The server answers with a JSON-RPC result whose tools array holds every tool it exposes, each with its name, its description and the JSON Schema of the arguments it accepts.",
       /**
-       * Names only what libgen actually publishes. Its Server Card carries 4
-       * tools and 4 prompts and ZERO resources or resource templates, and
-       * `ServerPage.astro` renders a family only when it has entries — so
-       * promising resources sent a visitor without JavaScript to a page that
-       * has no such section. If libgen ever publishes them, this sentence
-       * grows back.
-       */
+      Names only what libgen actually publishes. Its Server Card carries 4
+      tools and 4 prompts and ZERO resources or resource templates, and
+      `ServerPage.astro` renders a family only when it has entries — so
+      promising resources sent a visitor without JavaScript to a page that
+      has no such section. If libgen ever publishes them, this sentence
+      grows back.
+      */
       more: "The same tools and prompts are written out in prose, no request needed, on",
       moreLink: "the libgen server page",
     },
@@ -67,11 +67,11 @@ export const inspector = {
       server: "Endpoint",
       needHeader: "Paste your credential before calling the server:",
       /**
-       * The sign-in button and the note beside it. The note is not decoration:
-       * this is the moment a visitor decides whether to hand a token to a web
-       * page, so it says where the token goes, what it can do, and how to
-       * check the claim rather than take it.
-       */
+      The sign-in button and the note beside it. The note is not decoration:
+      this is the moment a visitor decides whether to hand a token to a web
+      page, so it says where the token goes, what it can do, and how to
+      check the claim rather than take it.
+      */
       signInWith: "Sign in with GitLab",
       signInBusy: "Waiting for GitLab…",
       signInDenied: "GitLab refused the sign-in. Nothing was stored.",
@@ -139,9 +139,9 @@ export const inspector = {
       schemaTitle: "Arguments this tool accepts",
       schemaEmpty: "This tool declares no arguments.",
       /**
-       * Identifier-group line (libgen 1.7.1 encodes "at least/exactly one
-       * of" as anyOf/oneOf of required-branches — see requirementGroups).
-       */
+      Identifier-group line (libgen 1.7.1 encodes "at least/exactly one
+      of" as anyOf/oneOf of required-branches — see requirementGroups).
+      */
       groupAnyOf: "At least one of",
       groupOneOf: "Exactly one of",
       groupJoiner: "or",

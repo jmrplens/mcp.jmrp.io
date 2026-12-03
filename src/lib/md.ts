@@ -1,22 +1,22 @@
 /**
- * A minimal Markdown reader for what MCP servers actually answer.
- *
- * WHY IT EXISTS. The text inside `result.content[].text` is not loose prose:
- * libgen's `search` answers a pipe table with a download link per row. Served
- * as raw JSON that arrives with its newlines escaped (`\n`, `\"`) on a single
- * line, which is precisely the format in which a table stops being a table.
- * Laying it out is not decoration.
- *
- * WHY NOT A LIBRARY. A full parser is tens of kilobytes on an island that is
- * currently small, to cover syntax these responses never use. What is here is
- * what they do use, and nothing else.
- *
- * WHY IT RETURNS DATA, NOT HTML. The output is a block tree that
- * `Markdown.tsx` turns into Preact nodes. No HTML is ever built as a string
- * and `innerHTML` is never touched: the text rendered here is written by a
- * third party (the Library Genesis mirror, GitLab), so the route by which
- * markup could get in simply does not exist.
- */
+A minimal Markdown reader for what MCP servers actually answer.
+
+WHY IT EXISTS. The text inside `result.content[].text` is not loose prose:
+libgen's `search` answers a pipe table with a download link per row. Served
+as raw JSON that arrives with its newlines escaped (`\n`, `\"`) on a single
+line, which is precisely the format in which a table stops being a table.
+Laying it out is not decoration.
+
+WHY NOT A LIBRARY. A full parser is tens of kilobytes on an island that is
+currently small, to cover syntax these responses never use. What is here is
+what they do use, and nothing else.
+
+WHY IT RETURNS DATA, NOT HTML. The output is a block tree that
+`Markdown.tsx` turns into Preact nodes. No HTML is ever built as a string
+and `innerHTML` is never touched: the text rendered here is written by a
+third party (the Library Genesis mirror, GitLab), so the route by which
+markup could get in simply does not exist.
+*/
 
 /** A run of text with its formatting, within one line. */
 export type Inline =
@@ -35,49 +35,49 @@ export type Block =
   | { kind: "table"; head: Inline[][]; rows: Inline[][][] };
 
 /**
- * Schemes a link is allowed to use.
- *
- * An allowlist on purpose. A third party writes these texts, so a
- * `javascript:` inside a `[text](…)` is a real possibility rather than a
- * hypothesis; anything not listed here renders as text and stops being a
- * link at all.
- */
+Schemes a link is allowed to use.
+
+An allowlist on purpose. A third party writes these texts, so a
+`javascript:` inside a `[text](…)` is a real possibility rather than a
+hypothesis; anything not listed here renders as text and stops being a
+link at all.
+*/
 const SAFE_SCHEME = /^(https?:|mailto:)/i;
 
 /**
- * Line recognition is done by hand, not with regular expressions.
- *
- * The first version used them and every one was flagged for super-linear
- * backtracking. On text this project controls that would be a theoretical
- * worry; here the input is written by a third party — a Library Genesis
- * mirror, a GitLab instance — and rendered in the reader's browser, which is
- * exactly the setting where a catastrophic backtrack stops being theoretical.
- * Scanning characters is linear by construction, and for grammar this small
- * it is no harder to read.
- */
+Line recognition is done by hand, not with regular expressions.
+
+The first version used them and every one was flagged for super-linear
+backtracking. On text this project controls that would be a theoretical
+worry; here the input is written by a third party — a Library Genesis
+mirror, a GitLab instance — and rendered in the reader's browser, which is
+exactly the setting where a catastrophic backtrack stops being theoretical.
+Scanning characters is linear by construction, and for grammar this small
+it is no harder to read.
+*/
 
 /** A token found in a line: where it runs, and which delimiter opened it. */
 type Token = { at: number; end: number; opener: string };
 
 /**
- * Reads a code span starting at `i`, if one closes.
- *
- * @param line The line being scanned.
- * @param i Index of the backtick.
- * @returns The token, or undefined when nothing closes it.
- */
+Reads a code span starting at `i`, if one closes.
+
+@param line The line being scanned.
+@param i Index of the backtick.
+@returns The token, or undefined when nothing closes it.
+*/
 function codeAt(line: string, i: number): Token | undefined {
   const close = line.indexOf("`", i + 1);
   return close > i ? { at: i, end: close + 1, opener: "`" } : undefined;
 }
 
 /**
- * Reads a link starting at `i`, if it is one.
- *
- * @param line The line being scanned.
- * @param i Index of the opening bracket.
- * @returns The token, or undefined.
- */
+Reads a link starting at `i`, if it is one.
+
+@param line The line being scanned.
+@param i Index of the opening bracket.
+@returns The token, or undefined.
+*/
 function linkAt(line: string, i: number): Token | undefined {
   const rb = line.indexOf("]", i + 1);
   if (rb <= i || line[rb + 1] !== "(") return undefined;
@@ -89,12 +89,12 @@ function linkAt(line: string, i: number): Token | undefined {
 }
 
 /**
- * Reads bold or italic starting at `i`, if it closes.
- *
- * @param line The line being scanned.
- * @param i Index of the asterisk.
- * @returns The token, or undefined.
- */
+Reads bold or italic starting at `i`, if it closes.
+
+@param line The line being scanned.
+@param i Index of the asterisk.
+@returns The token, or undefined.
+*/
 function emphasisAt(line: string, i: number): Token | undefined {
   const mark = line.startsWith("**", i) ? "**" : "*";
   const close = line.indexOf(mark, i + mark.length);
@@ -104,16 +104,16 @@ function emphasisAt(line: string, i: number): Token | undefined {
 }
 
 /**
- * Finds the next inline token at or after `from`.
- *
- * The three readers are separate functions rather than branches in the loop:
- * inline they put this one past the complexity the project allows, and each
- * delimiter's rule reads better stated on its own.
- *
- * @param line The line being scanned.
- * @param from Where to start looking.
- * @returns The token, or undefined if there is none.
- */
+Finds the next inline token at or after `from`.
+
+The three readers are separate functions rather than branches in the loop:
+inline they put this one past the complexity the project allows, and each
+delimiter's rule reads better stated on its own.
+
+@param line The line being scanned.
+@param from Where to start looking.
+@returns The token, or undefined if there is none.
+*/
 function nextToken(line: string, from: number): Token | undefined {
   for (let i = from; i < line.length; i++) {
     const ch = line[i];
@@ -139,11 +139,11 @@ function nextToken(line: string, from: number): Token | undefined {
 }
 
 /**
- * Splits one line into its formatted runs.
- *
- * @param line The line, with its block marker already stripped.
- * @returns The runs, in order.
- */
+Splits one line into its formatted runs.
+
+@param line The line, with its block marker already stripped.
+@returns The runs, in order.
+*/
 export function parseInline(line: string): Inline[] {
   const out: Inline[] = [];
   let i = 0;
@@ -189,11 +189,11 @@ export function parseInline(line: string): Inline[] {
 }
 
 /**
- * Splits a table row into its cells.
- *
- * @param line The row, pipes included.
- * @returns The parsed cells.
- */
+Splits a table row into its cells.
+
+@param line The row, pipes included.
+@returns The parsed cells.
+*/
 function parseRow(line: string): Inline[][] {
   let body = line.trim();
   if (body.startsWith("|")) body = body.slice(1);
@@ -202,11 +202,11 @@ function parseRow(line: string): Inline[][] {
 }
 
 /**
- * Reads the heading level, if the line is one.
- *
- * @param line The line.
- * @returns Level and text, or undefined.
- */
+Reads the heading level, if the line is one.
+
+@param line The line.
+@returns Level and text, or undefined.
+*/
 function matchHeading(
   line: string,
 ): { level: number; text: string } | undefined {
@@ -218,11 +218,11 @@ function matchHeading(
 }
 
 /**
- * Reads a bullet item, if the line is one.
- *
- * @param line The line.
- * @returns The item's text, or undefined.
- */
+Reads a bullet item, if the line is one.
+
+@param line The line.
+@returns The item's text, or undefined.
+*/
 function matchBullet(line: string): string | undefined {
   const body = line.trimStart();
   const mark = body[0];
@@ -232,11 +232,11 @@ function matchBullet(line: string): string | undefined {
 }
 
 /**
- * Reads a numbered item, if the line is one.
- *
- * @param line The line.
- * @returns The item's text, or undefined.
- */
+Reads a numbered item, if the line is one.
+
+@param line The line.
+@returns The item's text, or undefined.
+*/
 function matchNumbered(line: string): string | undefined {
   const body = line.trimStart();
   let i = 0;
@@ -254,20 +254,20 @@ function isFence(line: string): boolean {
 }
 
 /**
- * Whether the line is a table's separator row.
- *
- * A separator is made only of dashes, colons, pipes and spaces, and has at
- * least one dash. Checking the characters is what tells a real separator from
- * a line of prose that happens to contain a pipe.
- *
- * @param line The line.
- * @returns True when it separates a header from its rows.
- */
+Whether the line is a table's separator row.
+
+A separator is made only of dashes, colons, pipes and spaces, and has at
+least one dash. Checking the characters is what tells a real separator from
+a line of prose that happens to contain a pipe.
+
+@param line The line.
+@returns True when it separates a header from its rows.
+*/
 function isTableRule(line: string): boolean {
   let dashes = 0;
   for (const ch of line.trim()) {
     if (ch === "-") dashes++;
-    else if (ch !== ":" && ch !== "|" && ch !== " ") return false;
+    else if (![":", "|", " "].includes(ch)) return false;
   }
   return dashes > 0;
 }
@@ -276,12 +276,12 @@ function isTableRule(line: string): boolean {
 type Taken = { block: Block; next: number };
 
 /**
- * Reads a fenced code block, copying it verbatim.
- *
- * @param lines Every line of the document.
- * @param start Index of the opening fence.
- * @returns The block and the index after the closing fence.
- */
+Reads a fenced code block, copying it verbatim.
+
+@param lines Every line of the document.
+@param start Index of the opening fence.
+@returns The block and the index after the closing fence.
+*/
 function takeCode(lines: string[], start: number): Taken {
   const lang = lines[start].trim().slice(3).trim();
   const body: string[] = [];
@@ -297,12 +297,12 @@ function takeCode(lines: string[], start: number): Taken {
 }
 
 /**
- * Reads a table: a header row, the separator, then rows until the pipes stop.
- *
- * @param lines Every line of the document.
- * @param start Index of the header row.
- * @returns The block and the index after the last row.
- */
+Reads a table: a header row, the separator, then rows until the pipes stop.
+
+@param lines Every line of the document.
+@param start Index of the header row.
+@returns The block and the index after the last row.
+*/
 function takeTable(lines: string[], start: number): Taken {
   const head = parseRow(lines[start]);
   let i = start + 2;
@@ -315,13 +315,13 @@ function takeTable(lines: string[], start: number): Taken {
 }
 
 /**
- * Reads a run of list items of one kind.
- *
- * @param lines Every line of the document.
- * @param start Index of the first item.
- * @param ordered Whether the list is numbered.
- * @returns The block and the index after the last item.
- */
+Reads a run of list items of one kind.
+
+@param lines Every line of the document.
+@param start Index of the first item.
+@param ordered Whether the list is numbered.
+@returns The block and the index after the last item.
+*/
 function takeList(lines: string[], start: number, ordered: boolean): Taken {
   const read = ordered ? matchNumbered : matchBullet;
   const items: Inline[][] = [];
@@ -346,12 +346,12 @@ function opensBlock(line: string): boolean {
 }
 
 /**
- * Reads a paragraph: up to the blank line, or up to the next block.
- *
- * @param lines Every line of the document.
- * @param start Index of the first line.
- * @returns The block and the index after the paragraph.
- */
+Reads a paragraph: up to the blank line, or up to the next block.
+
+@param lines Every line of the document.
+@param start Index of the first line.
+@returns The block and the index after the paragraph.
+*/
 function takeParagraph(lines: string[], start: number): Taken {
   const para: string[] = [];
   let i = start;
@@ -367,12 +367,12 @@ function takeParagraph(lines: string[], start: number): Taken {
 }
 
 /**
- * Picks the reader for whatever block starts at `i`.
- *
- * @param lines Every line of the document.
- * @param i Index of the first line of the block.
- * @returns The block and where it ended.
- */
+Picks the reader for whatever block starts at `i`.
+
+@param lines Every line of the document.
+@param i Index of the first line of the block.
+@returns The block and where it ended.
+*/
 function takeBlock(lines: string[], i: number): Taken {
   const line = lines[i];
 
@@ -402,15 +402,15 @@ function takeBlock(lines: string[], i: number): Taken {
 }
 
 /**
- * Turns Markdown text into blocks.
- *
- * The per-block readers are separate functions rather than branches inline
- * here: as one loop this ran well past the complexity the project allows, and
- * each of them is independently readable anyway.
- *
- * @param src The text exactly as the server sent it.
- * @returns The blocks, in the order they appear.
- */
+Turns Markdown text into blocks.
+
+The per-block readers are separate functions rather than branches inline
+here: as one loop this ran well past the complexity the project allows, and
+each of them is independently readable anyway.
+
+@param src The text exactly as the server sent it.
+@returns The blocks, in the order they appear.
+*/
 export function parseMarkdown(src: string): Block[] {
   const lines = src.replaceAll("\r\n", "\n").split("\n");
   const blocks: Block[] = [];

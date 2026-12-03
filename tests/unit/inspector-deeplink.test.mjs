@@ -1,12 +1,12 @@
 /**
- * The inspector's deep-link query parameters (`?server=&tab=&name=`).
- *
- * The URL is public and shareable — a docs page, a bookmark, a hand-edited
- * link — so every case here is either "valid input parses through" or
- * "invalid input drops silently to `undefined`", never a thrown error. See
- * `src/lib/inspector-deeplink.ts` for why `name` alone can't be fully
- * validated here (its catalog isn't loaded at parse time).
- */
+The inspector's deep-link query parameters (`?server=&tab=&name=`).
+
+The URL is public and shareable — a docs page, a bookmark, a hand-edited
+link — so every case here is either "valid input parses through" or
+"invalid input drops silently to `undefined`", never a thrown error. See
+`src/lib/inspector-deeplink.ts` for why `name` alone can't be fully
+validated here (its catalog isn't loaded at parse time).
+*/
 import assert from "node:assert/strict";
 import { test } from "node:test";
 

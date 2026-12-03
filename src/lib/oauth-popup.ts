@@ -1,19 +1,19 @@
 /**
- * Authorization Code + PKCE, run from the inspector in a popup.
- *
- * WHY A POPUP AND NOT A REDIRECT. A whole-page redirect would unmount the
- * island, so the PKCE `code_verifier` would have to survive in sessionStorage
- * and the authorization `code` would land in the inspector's own address bar.
- * Both break rules this component states in writing: nothing is persisted
- * anywhere, and `inspector-deeplink.ts` refuses credential parameters in the
- * URL. In a popup the island is never torn down — the verifier stays in this
- * module's local scope and dies with the tab.
- *
- * WHAT THIS DOES NOT DO. It never stores the token: it returns it to the
- * caller, which keeps it in component state exactly like a pasted one. There
- * is no refresh token handling on purpose — a refresh token is a durable
- * credential, and durable is the one thing the inspector promises not to be.
- */
+Authorization Code + PKCE, run from the inspector in a popup.
+
+WHY A POPUP AND NOT A REDIRECT. A whole-page redirect would unmount the
+island, so the PKCE `code_verifier` would have to survive in sessionStorage
+and the authorization `code` would land in the inspector's own address bar.
+Both break rules this component states in writing: nothing is persisted
+anywhere, and `inspector-deeplink.ts` refuses credential parameters in the
+URL. In a popup the island is never torn down — the verifier stays in this
+module's local scope and dies with the tab.
+
+WHAT THIS DOES NOT DO. It never stores the token: it returns it to the
+caller, which keeps it in component state exactly like a pasted one. There
+is no refresh token handling on purpose — a refresh token is a durable
+credential, and durable is the one thing the inspector promises not to be.
+*/
 
 /** How the caller learns what happened. */
 export type OauthResult =
@@ -46,12 +46,12 @@ function randomToken(): string {
 }
 
 /**
- * Runs the whole flow and resolves with an access token.
- *
- * @param config The server's OAuth facts.
- * @param redirectUri The registered callback, matched character for character.
- * @returns What happened, and the token when it worked.
- */
+Runs the whole flow and resolves with an access token.
+
+@param config The server's OAuth facts.
+@param redirectUri The registered callback, matched character for character.
+@returns What happened, and the token when it worked.
+*/
 export async function signInWithPopup(
   config: OauthConfig,
   redirectUri: string,

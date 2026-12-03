@@ -17,19 +17,19 @@ import {
 } from "../../src/lib/tool-schema.ts";
 
 /**
- * The messages the caller supplies. They used to be hardcoded Spanish inside
- * the module, which the panel then appended to a localised prefix.
- */
+The messages the caller supplies. They used to be hardcoded Spanish inside
+the module, which the panel then appended to a localised prefix.
+*/
 const ERRORS = {
   notANumber: '{field}: "{value}" is not a number',
   badJson: "{field}: malformed JSON — {detail}",
 };
 
 /**
- * The form is what separates "filling in a tool" from "knowing its schema by
- * heart". These tests pin down the decisions that keep the visitor's first
- * attempt from failing.
- */
+The form is what separates "filling in a tool" from "knowing its schema by
+heart". These tests pin down the decisions that keep the visitor's first
+attempt from failing.
+*/
 
 test("each schema type picks its control", () => {
   const fields = formFields({
@@ -245,11 +245,11 @@ test("-32601 is told apart from any other failure and from success", () => {
 });
 
 /**
- * libgen 2.0.1 declares JSON Schema `examples` on every tool's inputSchema,
- * and the inspector offers them as a one-click fill. What these pin is the
- * round trip: an example put into the form comes back out of it as the very
- * arguments the server published, so "fill, then run" sends what was shown.
- */
+libgen 2.0.1 declares JSON Schema `examples` on every tool's inputSchema,
+and the inspector offers them as a one-click fill. What these pin is the
+round trip: an example put into the form comes back out of it as the very
+arguments the server published, so "fill, then run" sends what was shown.
+*/
 test("only object examples are offered", () => {
   assert.deepEqual(
     schemaExamples({

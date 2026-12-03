@@ -1,26 +1,26 @@
 #!/usr/bin/env node
 /**
- * Atomic blue/green deploy swap for the static build. Ported from jmrp.io,
- * which already used it; it was brought here for a specific reason.
- *
- * WHY: the vhost serves `root /var/www/mcp.jmrp.io/dist`, so while `dist` was
- * a real directory, ANY `astro build` published instantly, including the one
- * that runs inside `pnpm check`. The origin ended up with the new content and
- * the Cloudflare edge with the old one, because the purge lives in the deploy
- * and nobody had called it. The 2026-08-22 GEO audit caught the site exactly
- * like that: `/` serving an earlier version with a climbing `age`, and the
- * sitemap advertising a `lastmod` 3 h newer than the page itself.
- *
- * With blue/green, `dist` is a symlink and a bare build writes to the INACTIVE
- * colour: it publishes nothing. Publishing is the `swap`, a rename(2) over the
- * symlink: atomic, so Nginx never sees a half-written root.
- *
- * `prepare`: picks the inactive color dir (builds/blue|builds/green),
- *   empties it, and prints its relative path to stdout.
- * `swap <dir>`: atomically retargets the `dist` symlink to <dir> using
- *   ln -sfn + rename(2) (via `fs.renameSync`), so Nginx never sees a missing
- *   root. Migrates a legacy `dist` directory to `builds/<color>` on first run.
- */
+Atomic blue/green deploy swap for the static build. Ported from jmrp.io,
+which already used it; it was brought here for a specific reason.
+
+WHY: the vhost serves `root /var/www/mcp.jmrp.io/dist`, so while `dist` was
+a real directory, ANY `astro build` published instantly, including the one
+that runs inside `pnpm check`. The origin ended up with the new content and
+the Cloudflare edge with the old one, because the purge lives in the deploy
+and nobody had called it. The 2026-08-22 GEO audit caught the site exactly
+like that: `/` serving an earlier version with a climbing `age`, and the
+sitemap advertising a `lastmod` 3 h newer than the page itself.
+
+With blue/green, `dist` is a symlink and a bare build writes to the INACTIVE
+colour: it publishes nothing. Publishing is the `swap`, a rename(2) over the
+symlink: atomic, so Nginx never sees a half-written root.
+
+`prepare`: picks the inactive color dir (builds/blue|builds/green),
+  empties it, and prints its relative path to stdout.
+`swap <dir>`: atomically retargets the `dist` symlink to <dir> using
+  ln -sfn + rename(2) (via `fs.renameSync`), so Nginx never sees a missing
+  root. Migrates a legacy `dist` directory to `builds/<color>` on first run.
+*/
 import fs from "node:fs";
 import path from "node:path";
 
@@ -32,11 +32,11 @@ const DIST = path.join(ROOT, "dist");
 const COLORS = ["blue", "green"];
 
 /**
- * Resolves what `dist` currently points to.
- * @returns {string | null} The resolved absolute path of the symlink target,
- *   the literal string "legacy-dir" if `dist` exists as a real directory, or
- *   `null` if `dist` does not exist.
- */
+Resolves what `dist` currently points to.
+@returns {string | null} The resolved absolute path of the symlink target,
+  the literal string "legacy-dir" if `dist` exists as a real directory, or
+  `null` if `dist` does not exist.
+*/
 function currentTarget() {
   try {
     if (fs.lstatSync(DIST).isSymbolicLink()) {
@@ -53,13 +53,13 @@ function currentTarget() {
 }
 
 /**
- * Removes orphaned `.dist.tmp-*` symlinks left behind by a `swap` run that
- * crashed between creating the temp symlink and renaming it over `dist`
- * (see {@link swap}). Best-effort: a file that can't be removed (already
- * gone, permission issue) is silently skipped since it isn't in the way of
- * a fresh `prepare`/`swap` cycle using a new PID-suffixed name.
- * @returns {void}
- */
+Removes orphaned `.dist.tmp-*` symlinks left behind by a `swap` run that
+crashed between creating the temp symlink and renaming it over `dist`
+(see {@link swap}). Best-effort: a file that can't be removed (already
+gone, permission issue) is silently skipped since it isn't in the way of
+a fresh `prepare`/`swap` cycle using a new PID-suffixed name.
+@returns {void}
+*/
 function cleanupOrphanedTmpLinks() {
   let entries;
   try {
@@ -78,10 +78,10 @@ function cleanupOrphanedTmpLinks() {
 }
 
 /**
- * Picks the inactive color directory, empties it, and prints its
- * repo-relative path to stdout for the caller to use as `astro build --outDir`.
- * @returns {void}
- */
+Picks the inactive color directory, empties it, and prints its
+repo-relative path to stdout for the caller to use as `astro build --outDir`.
+@returns {void}
+*/
 function prepare() {
   fs.mkdirSync(BUILDS, { recursive: true });
   cleanupOrphanedTmpLinks();
@@ -94,16 +94,16 @@ function prepare() {
 }
 
 /**
- * Gives every unchanged file in the new build the modification time it has in
- * the live one. Before the retarget, so nginx never serves a file mid-change.
- *
- * Never fatal: a failure here costs clients a full download instead of a 304,
- * which is no reason to keep a finished build from going live.
- * @param {string | null} activeDir The tree being replaced, `null` on a first
- *   deploy, when there is nothing to compare with.
- * @param {string} outDir The tree about to go live.
- * @returns {void}
- */
+Gives every unchanged file in the new build the modification time it has in
+the live one. Before the retarget, so nginx never serves a file mid-change.
+
+Never fatal: a failure here costs clients a full download instead of a 304,
+which is no reason to keep a finished build from going live.
+@param {string | null} activeDir The tree being replaced, `null` on a first
+  deploy, when there is nothing to compare with.
+@param {string} outDir The tree about to go live.
+@returns {void}
+*/
 function restoreMtimesFrom(activeDir, outDir) {
   if (!activeDir || activeDir === outDir) return;
   try {
@@ -119,11 +119,11 @@ function restoreMtimesFrom(activeDir, outDir) {
 }
 
 /**
- * Atomically retargets the `dist` symlink to the freshly built directory.
- * @param {string} outDirArg Repo-relative or absolute path to the new build
- *   output directory (as produced by `prepare`).
- * @returns {void}
- */
+Atomically retargets the `dist` symlink to the freshly built directory.
+@param {string} outDirArg Repo-relative or absolute path to the new build
+  output directory (as produced by `prepare`).
+@returns {void}
+*/
 function swap(outDirArg) {
   const outDir = path.resolve(ROOT, outDirArg);
   if (!fs.existsSync(path.join(outDir, "index.html"))) {

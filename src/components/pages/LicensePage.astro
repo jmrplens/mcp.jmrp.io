@@ -1,17 +1,17 @@
 ---
 /**
- * License page — what on this site may be reused, and on what terms.
- *
- * Same shell as `PoliciesPage.astro` (kicker + h1 + intro, one section per
- * heading, the visible freshness line), because it is the same kind of page:
- * small print that every other page links to from the footer. It is NOT in
- * the main navigation, like jmrp.io's own /license/ — see `NAV_ORDER` in
- * `Base.astro`.
- *
- * Every link lives outside the i18n arrays (`*Link`/`*Href` keys, or the
- * data in `servers.ts`), because the bodies are printed as plain text —
- * the same split `PoliciesPage.astro` uses for `credentialNotice`.
- */
+License page — what on this site may be reused, and on what terms.
+
+Same shell as `PoliciesPage.astro` (kicker + h1 + intro, one section per
+heading, the visible freshness line), because it is the same kind of page:
+small print that every other page links to from the footer. It is NOT in
+the main navigation, like jmrp.io's own /license/ — see `NAV_ORDER` in
+`Base.astro`.
+
+Every link lives outside the i18n arrays (`*Link`/`*Href` keys, or the
+data in `servers.ts`), because the bodies are printed as plain text —
+the same split `PoliciesPage.astro` uses for `credentialNotice`.
+*/
 import { servers } from "../../data/servers";
 import { ui } from "../../i18n/ui";
 import { getLangFromUrl } from "../../i18n/utils";

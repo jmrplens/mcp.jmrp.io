@@ -1,20 +1,20 @@
 /**
- * Generates `/llms.txt` and `/llms-full.txt` (the llmstxt.org standard).
- *
- * The sibling site jmrp.io already publishes its own, so a generative engine
- * resolving the brand got a curated index for jmrp.io and NOTHING for the
- * domain where the MCP endpoints actually live. These two files close that
- * gap.
- *
- * They are generated from `src/data/servers.ts` and `src/i18n/ui.ts`, the same
- * sources that render the cards: a new MCP enters the site, the JSON-LD,
- * `/servers.json`, the social card and this, all in one go. Duplicating this
- * text by hand would guarantee it went stale.
- *
- * They are in English (an `llms.txt` is a document for machines, and English
- * is what the tool consuming it expects), but they link to and name the
- * site's Spanish version.
- */
+Generates `/llms.txt` and `/llms-full.txt` (the llmstxt.org standard).
+
+The sibling site jmrp.io already publishes its own, so a generative engine
+resolving the brand got a curated index for jmrp.io and NOTHING for the
+domain where the MCP endpoints actually live. These two files close that
+gap.
+
+They are generated from `src/data/servers.ts` and `src/i18n/ui.ts`, the same
+sources that render the cards: a new MCP enters the site, the JSON-LD,
+`/servers.json`, the social card and this, all in one go. Duplicating this
+text by hand would guarantee it went stale.
+
+They are in English (an `llms.txt` is a document for machines, and English
+is what the tool consuming it expects), but they link to and name the
+site's Spanish version.
+*/
 import type { ServerCardSummary } from "../data/server-cards";
 import {
   serverCardDocuments,
@@ -43,46 +43,46 @@ import {
 const LANG_NAMES: Record<string, string> = { en: "English", es: "Spanish" };
 
 /**
- * A card's version as a label: `v2.7.5`, but `branch:main` unprefixed.
- *
- * The `v` used to be hardcoded, which was right while every version was a
- * semver. gitlab now reports the branch it was built from, so the index read
- * that branch name with a stray `v` glued to its front.
- *
- * @param version The card's `serverInfo.version`.
- * @returns The version with a `v` only when it starts with a digit.
- */
+A card's version as a label: `v2.7.5`, but `branch:main` unprefixed.
+
+The `v` used to be hardcoded, which was right while every version was a
+semver. gitlab now reports the branch it was built from, so the index read
+that branch name with a stray `v` glued to its front.
+
+@param version The card's `serverInfo.version`.
+@returns The version with a `v` only when it starts with a digit.
+*/
 function versionLabel(version: string): string {
   return /^\d/.test(version) ? `v${version}` : version;
 }
 
 /**
- * Dynamic action catalogs with a committed snapshot in `src/data/surface/`
- * (today only gitlab) — the same source `/servers.json` and the
- * `/servers/<id>/actions.json` index emit from, so all three surfaces quote
- * the same figure.
- */
+Dynamic action catalogs with a committed snapshot in `src/data/surface/`
+(today only gitlab) — the same source `/servers.json` and the
+`/servers/<id>/actions.json` index emit from, so all three surfaces quote
+the same figure.
+*/
 const actionCatalogs: Record<string, GitlabActionsSnapshot | undefined> = {
   gitlab: getGitlabActions(),
 };
 
 /**
- * Title and one-line description of one page, in one language.
- *
- * Returns each entry's own absolute URL rather than a `PageId`: the two
- * server detail pages (`/servers/<id>/`) have no fixed `PageId` of their
- * own — see the comment on `PAGE_PATHS` in `src/lib/seo.ts` for why — so
- * `pageUrl` alone cannot address them. Fixed pages resolve theirs via
- * `pageUrl`, server pages via `serverPageUrl`.
- *
- * `internals` bypasses the merged `ui` object on purpose — see the header
- * comment on `src/i18n/ui.ts` for why — so its title and lede are read from
- * `internals[lang]` directly, exactly like `InternalsPage.astro` does.
- *
- * @param lang Language of the strings.
- * @returns One entry per page: the fixed pages in `PAGE_PATHS` order, then
- *   one per MCP server with a committed Server Card.
- */
+Title and one-line description of one page, in one language.
+
+Returns each entry's own absolute URL rather than a `PageId`: the two
+server detail pages (`/servers/<id>/`) have no fixed `PageId` of their
+own — see the comment on `PAGE_PATHS` in `src/lib/seo.ts` for why — so
+`pageUrl` alone cannot address them. Fixed pages resolve theirs via
+`pageUrl`, server pages via `serverPageUrl`.
+
+`internals` bypasses the merged `ui` object on purpose — see the header
+comment on `src/i18n/ui.ts` for why — so its title and lede are read from
+`internals[lang]` directly, exactly like `InternalsPage.astro` does.
+
+@param lang Language of the strings.
+@returns One entry per page: the fixed pages in `PAGE_PATHS` order, then
+  one per MCP server with a committed Server Card.
+*/
 function pageEntries(
   lang: Lang,
 ): { url: string; title: string; description: string }[] {
@@ -145,10 +145,10 @@ function pageEntries(
 }
 
 /**
- * The short index: what this is, and where each thing lives.
- *
- * @returns `/llms.txt`'s body.
- */
+The short index: what this is, and where each thing lives.
+
+@returns `/llms.txt`'s body.
+*/
 export function buildLlmsTxt(): string {
   // Seven page groups × two languages: every page an assistant can land on
   // gets its own line, not just the home page — the `/servers/` index and
@@ -188,13 +188,11 @@ export function buildLlmsTxt(): string {
   // with `cacheScope: "private"`, so the figure is that token's surface, not
   // the universal one.
   const catalogLines = servers
-    .flatMap((server) => {
+    .map((server) => {
       const catalog = actionCatalogs[server.id];
-      if (!catalog) return [];
+      if (!catalog) return "";
       const path = `/servers/${server.id}/actions.json`;
-      return [
-        `\n- [${path}](${SITE_ORIGIN}${path}): ${server.id}'s action catalog index — ${catalog.meta.actionCount} actions counted with a token gitlab.com resolves to the ${GITLAB_CATALOG_TIER} tier (tier and token permissions both move the count).`,
-      ];
+      return `\n- [${path}](${SITE_ORIGIN}${path}): ${server.id}'s action catalog index — ${catalog.meta.actionCount} actions counted with a token gitlab.com resolves to the ${GITLAB_CATALOG_TIER} tier (tier and token permissions both move the count).`;
     })
     .join("");
 
@@ -272,11 +270,11 @@ ${reference}
 }
 
 /**
- * Renders the credential headers of the HTTP example, if the server takes any.
- *
- * @param server The server the example belongs to.
- * @returns A leading newline plus one line per header, or an empty string.
- */
+Renders the credential headers of the HTTP example, if the server takes any.
+
+@param server The server the example belongs to.
+@returns A leading newline plus one line per header, or an empty string.
+*/
 function exampleHeaders(server: McpServer): string {
   if (server.requiredHeaders.length === 0) return "";
   return (
@@ -288,12 +286,12 @@ function exampleHeaders(server: McpServer): string {
 }
 
 /**
- * Renders a header list, marking which ones carry a credential.
- *
- * @param headers Headers declared in `src/data/servers.ts`.
- * @param kind The block's label (`Required` or `Optional`).
- * @returns The block's lines, or an empty string when there are none.
- */
+Renders a header list, marking which ones carry a credential.
+
+@param headers Headers declared in `src/data/servers.ts`.
+@param kind The block's label (`Required` or `Optional`).
+@returns The block's lines, or an empty string when there are none.
+*/
 function headerBlock(headers: McpHeader[], kind: string): string {
   if (headers.length === 0) return "";
   const lines = headers
@@ -306,17 +304,17 @@ function headerBlock(headers: McpHeader[], kind: string): string {
 }
 
 /**
- * Renders a capability block: prompts, resources or templates.
- *
- * It exists for the same reason as `headerBlock`: building these lists inside
- * `serverSection`'s template would nest one template literal in another, which
- * is what sonarjs/no-nested-template-literals forbids in `src/lib`.
- *
- * @param lead The sentence heading the block.
- * @param entries The key each entry is invoked with, and its purpose.
- * @returns The block in Markdown, or an empty string when there are no
- *   entries.
- */
+Renders a capability block: prompts, resources or templates.
+
+It exists for the same reason as `headerBlock`: building these lists inside
+`serverSection`'s template would nest one template literal in another, which
+is what sonarjs/no-nested-template-literals forbids in `src/lib`.
+
+@param lead The sentence heading the block.
+@param entries The key each entry is invoked with, and its purpose.
+@returns The block in Markdown, or an empty string when there are no
+  entries.
+*/
 function capabilityBlock(
   lead: string,
   entries: { key: string; what: string }[],
@@ -329,21 +327,21 @@ function capabilityBlock(
 }
 
 /**
- * Renders a server's subscription block, when its card declares the contract
- * (`subscriptions`).
- *
- * Each method's availability is generated from `card.subscriptions.methods`
- * and the count of subscribable templates comes from the `subscribable` flag
- * server-cards.ts curates out of `_meta` — the raw `_meta` never leaves the
- * data layer, so nothing in this block can drift from the committed snapshot
- * or from the other surfaces reading the same flag. The emitted text does name
- * the original `_meta` key: that is the one an MCP client will see in
- * `resources/templates/list`.
- *
- * @param card The card's curated summary, when there is one.
- * @returns The block in Markdown, or an empty string when there is no
- *   contract.
- */
+Renders a server's subscription block, when its card declares the contract
+(`subscriptions`).
+
+Each method's availability is generated from `card.subscriptions.methods`
+and the count of subscribable templates comes from the `subscribable` flag
+server-cards.ts curates out of `_meta` — the raw `_meta` never leaves the
+data layer, so nothing in this block can drift from the committed snapshot
+or from the other surfaces reading the same flag. The emitted text does name
+the original `_meta` key: that is the one an MCP client will see in
+`resources/templates/list`.
+
+@param card The card's curated summary, when there is one.
+@returns The block in Markdown, or an empty string when there is no
+  contract.
+*/
 function subscriptionsBlock(card: ServerCardSummary | undefined): string {
   if (!card?.subscriptions) return "";
   const lines = Object.entries(card.subscriptions.methods).map(
@@ -368,16 +366,16 @@ function subscriptionsBlock(card: ServerCardSummary | undefined): string {
 }
 
 /**
- * Renders a server's action-catalog block, when it has a committed snapshot in
- * `src/data/surface/`.
- *
- * The figures, the sample domains and the source URI come from the snapshot,
- * never from literals; the tier qualifier ALWAYS travels with the count
- * (the same reason as in `buildLlmsTxt`: `cacheScope: "private"`).
- *
- * @param serverId The server's id in `src/data/servers.ts`.
- * @returns The block in Markdown, or an empty string when there is no catalog.
- */
+Renders a server's action-catalog block, when it has a committed snapshot in
+`src/data/surface/`.
+
+The figures, the sample domains and the source URI come from the snapshot,
+never from literals; the tier qualifier ALWAYS travels with the count
+(the same reason as in `buildLlmsTxt`: `cacheScope: "private"`).
+
+@param serverId The server's id in `src/data/servers.ts`.
+@returns The block in Markdown, or an empty string when there is no catalog.
+*/
 function actionCatalogBlock(serverId: string): string {
   const catalog = actionCatalogs[serverId];
   if (!catalog) return "";
@@ -391,12 +389,12 @@ function actionCatalogBlock(serverId: string): string {
 }
 
 /**
- * A server's full entry: what it is called, what it asks for and how it is
- * invoked.
- *
- * @param server A server from `src/data/servers.ts`.
- * @returns The section in Markdown.
- */
+A server's full entry: what it is called, what it asks for and how it is
+invoked.
+
+@param server A server from `src/data/servers.ts`.
+@returns The section in Markdown.
+*/
 function serverSection(server: McpServer): string {
   const auth =
     server.requiredHeaders.length === 0
@@ -503,10 +501,10 @@ Mind the top-level key when you read them: Cursor reads \`mcpServers\` with no
 }
 
 /**
- * The long document: everything needed to call the servers.
- *
- * @returns `/llms-full.txt`'s body.
- */
+The long document: everything needed to call the servers.
+
+@returns `/llms-full.txt`'s body.
+*/
 export function buildLlmsFullTxt(): string {
   const sections = servers.map((server) => serverSection(server)).join("\n");
   // The scope the RFC 9728 document advertises, from the data the deploy

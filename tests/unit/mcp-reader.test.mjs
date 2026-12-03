@@ -1,16 +1,16 @@
 /**
- * The inspector's reader view, for every shape of answer.
- *
- * It replaced `readableText`, which laid out a `tools/call` text result and
- * returned `undefined` for everything else, on the rule that "the JSON IS the
- * answer" there and an empty reader would hide it. The reader is never empty
- * now, so that rule has nothing left to protect; the tests below pin what each
- * shape turns into instead, including the two that `readableText` covered.
- *
- * The safety tests run the output through the real `md.ts` parser, because
- * the property that matters is not what string this module writes but what
- * that string parses into once a hostile server has chosen the input.
- */
+The inspector's reader view, for every shape of answer.
+
+It replaced `readableText`, which laid out a `tools/call` text result and
+returned `undefined` for everything else, on the rule that "the JSON IS the
+answer" there and an empty reader would hide it. The reader is never empty
+now, so that rule has nothing left to protect; the tests below pin what each
+shape turns into instead, including the two that `readableText` covered.
+
+The safety tests run the output through the real `md.ts` parser, because
+the property that matters is not what string this module writes but what
+that string parses into once a hostile server has chosen the input.
+*/
 import assert from "node:assert/strict";
 import { test } from "node:test";
 

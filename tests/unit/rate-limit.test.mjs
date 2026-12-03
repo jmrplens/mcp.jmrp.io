@@ -8,10 +8,10 @@ import {
 } from "../../src/lib/rate-limit.ts";
 
 /**
- * The brake is tested by supplying instants by hand, which is exactly why
- * `attempt` returns state instead of mutating it: no fake clocks here, and no
- * twenty-second waits.
- */
+The brake is tested by supplying instants by hand, which is exactly why
+`attempt` returns state instead of mutating it: no fake clocks here, and no
+twenty-second waits.
+*/
 
 const CFG = DEFAULT_LIMITS;
 

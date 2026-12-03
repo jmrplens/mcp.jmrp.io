@@ -1,18 +1,18 @@
 /**
- * Anti-leak guards over the surface extracted from the MCP servers.
- *
- * The author's GitLab instance cannot appear in ANYTHING published or in
- * ANYTHING committed: the repo is public and its hostname lives only in `.env`
- * (MCP_SURFACE_FORBIDDEN_HOSTS). That is why this file contains the value
- * nowhere — not in fixtures, not in comments, not in failure messages: it is
- * read from `process.env` at run time and, when something fails, the assert
- * lists file PATHS, never what was being searched for.
- *
- * Without the variable (public CI, no `.env`) the scans skip with a note: that
- * is the intended behaviour, because the alternative would be writing the
- * hostname into the repo in order to search for it. On the author's machine
- * `.env` exists, so the guard always runs there.
- */
+Anti-leak guards over the surface extracted from the MCP servers.
+
+The author's GitLab instance cannot appear in ANYTHING published or in
+ANYTHING committed: the repo is public and its hostname lives only in `.env`
+(MCP_SURFACE_FORBIDDEN_HOSTS). That is why this file contains the value
+nowhere — not in fixtures, not in comments, not in failure messages: it is
+read from `process.env` at run time and, when something fails, the assert
+lists file PATHS, never what was being searched for.
+
+Without the variable (public CI, no `.env`) the scans skip with a note: that
+is the intended behaviour, because the alternative would be writing the
+hostname into the repo in order to search for it. On the author's machine
+`.env` exists, so the guard always runs there.
+*/
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -46,13 +46,13 @@ try {
 }
 
 /**
- * The needles to search for: MCP_SURFACE_FORBIDDEN_HOSTS' hosts in lowercase,
- * with and without a port (today's value carries no port, but the guard must
- * not depend on that). Returns `null` when the variable is absent — the caller
- * decides whether to skip.
- *
- * @returns {string[] | null} Substrings to detect, or `null` with no variable.
- */
+The needles to search for: MCP_SURFACE_FORBIDDEN_HOSTS' hosts in lowercase,
+with and without a port (today's value carries no port, but the guard must
+not depend on that). Returns `null` when the variable is absent — the caller
+decides whether to skip.
+
+@returns {string[] | null} Substrings to detect, or `null` with no variable.
+*/
 function resolveNeedles() {
   // The SAME variable as FORBIDDEN_HOSTS in scripts/sync-server-surface.mjs,
   // and not by taste: if the build and its safety net resolve different
@@ -97,13 +97,13 @@ function resolveNeedles() {
 const SKIP_EXTENSIONS = /\.(br|gz|png|ico|jpe?g|webp|woff2?)$/i;
 
 /**
- * Scans `rootDir` recursively and returns the relative paths of the text files
- * that contain one of the needles (case-insensitively).
- *
- * @param {string} rootDir The root directory to walk.
- * @param {string[]} needles Substrings, already lowercased.
- * @returns {string[]} Relative paths with a needle inside.
- */
+Scans `rootDir` recursively and returns the relative paths of the text files
+that contain one of the needles (case-insensitively).
+
+@param {string} rootDir The root directory to walk.
+@param {string[]} needles Substrings, already lowercased.
+@returns {string[]} Relative paths with a needle inside.
+*/
 function scanForNeedles(rootDir, needles) {
   const files = fs
     .readdirSync(rootDir, { recursive: true })

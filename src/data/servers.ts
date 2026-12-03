@@ -1,30 +1,30 @@
 /**
- * Única fuente de verdad de la lista de servidores MCP.
- *
- * La consumen las páginas (`src/pages/index.astro`, `src/pages/es/index.astro`),
- * el índice para máquinas (`/servers.json`) y el inspector. Añadir un MCP nuevo
- * empieza SIEMPRE por una entrada aquí.
- */
+Única fuente de verdad de la lista de servidores MCP.
+
+La consumen las páginas (`src/pages/index.astro`, `src/pages/es/index.astro`),
+el índice para máquinas (`/servers.json`) y el inspector. Añadir un MCP nuevo
+empieza SIEMPRE por una entrada aquí.
+*/
 
 export type McpHeader = {
   name: string;
   description: { en: string; es: string };
   /**
-   * La cabecera lleva una credencial. El inspector pinta esos campos como
-   * `type="password"` y nunca los persiste. Marcarlo aquí (y no por el nombre
-   * de la cabecera) evita que un MCP nuevo se quede con el token a la vista.
-   */
+  La cabecera lleva una credencial. El inspector pinta esos campos como
+  `type="password"` y nunca los persiste. Marcarlo aquí (y no por el nombre
+  de la cabecera) evita que un MCP nuevo se quede con el token a la vista.
+  */
   secret?: boolean;
   /** Ejemplo que se muestra en el campo del inspector. Nunca un valor real. */
   placeholder?: string;
   /**
-   * Prefijo fijo del valor, cuando la cabecera lo lleva (p. ej. `"Bearer "`).
-   *
-   * Existe porque el valor de la cabecera dejó de ser la credencial a secas:
-   * con `Authorization` es el esquema más el token. Lo antepone quien EMITE
-   * (los fragmentos por cliente y el inspector); lo que teclea el visitante
-   * sigue siendo solo el token, y por eso el `placeholder` no lo repite.
-   */
+  Prefijo fijo del valor, cuando la cabecera lo lleva (p. ej. `"Bearer "`).
+  
+  Existe porque el valor de la cabecera dejó de ser la credencial a secas:
+  con `Authorization` es el esquema más el token. Lo antepone quien EMITE
+  (los fragmentos por cliente y el inspector); lo que teclea el visitante
+  sigue siendo solo el token, y por eso el `placeholder` no lo repite.
+  */
   valuePrefix?: string;
 };
 
@@ -32,29 +32,29 @@ export type McpHeader = {
 export type Bilingual = { en: string; es: string };
 
 /**
- * Aviso que pertenece a UN servidor concreto.
- *
- * Va aquí y no en un bloque suelto de la página porque cada aviso solo aplica
- * a su servidor: la política del token es de gitlab y el descargo legal es de
- * libgen. Mezclarlos al final obligaba al visitante a averiguar cuál le
- * afectaba, y al añadir un tercer MCP habría empeorado.
- *
- * `kind` decide el tono con que se pinta, no el contenido.
- */
+Aviso que pertenece a UN servidor concreto.
+
+Va aquí y no en un bloque suelto de la página porque cada aviso solo aplica
+a su servidor: la política del token es de gitlab y el descargo legal es de
+libgen. Mezclarlos al final obligaba al visitante a averiguar cuál le
+afectaba, y al añadir un tercer MCP habría empeorado.
+
+`kind` decide el tono con que se pinta, no el contenido.
+*/
 export type McpNotice = {
   /**
-   * What the notice is about, which picks the tone it is painted in.
-   *
-   * `access` was added last and is the only one that is not a caution. The
-   * three before it (token policy, legal footing, limits) are the whole of
-   * what the `FAQPage` graph and the `speakable` selectors nominate for
-   * quotation, so the only structured answers this site offered an assistant
-   * were disclaimers. A live search for the domain came back with the no-SLA
-   * paragraph quoted verbatim under the heading "Important Note", which is
-   * the investment working exactly as built and aimed entirely at talking a
-   * reader out of it. Nothing answered "is it free" or "do I need an
-   * account", which is what a reader arrives asking.
-   */
+  What the notice is about, which picks the tone it is painted in.
+  
+  `access` was added last and is the only one that is not a caution. The
+  three before it (token policy, legal footing, limits) are the whole of
+  what the `FAQPage` graph and the `speakable` selectors nominate for
+  quotation, so the only structured answers this site offered an assistant
+  were disclaimers. A live search for the domain came back with the no-SLA
+  paragraph quoted verbatim under the heading "Important Note", which is
+  the investment working exactly as built and aimed entirely at talking a
+  reader out of it. Nothing answered "is it free" or "do I need an
+  account", which is what a reader arrives asking.
+  */
   kind: "security" | "legal" | "limits" | "access";
   title: Bilingual;
   /** Párrafos. Se pintan en orden. */
@@ -62,14 +62,14 @@ export type McpNotice = {
   /** Puntos de una lista, si el aviso los necesita. */
   bullets?: Bilingual[];
   /**
-   * Index into `body` of the paragraph that IS the answer, for `acceptedAnswer`
-   * and a read-aloud, when the rest of the body argues rather than answers.
-   * The token notice answers its question in its first paragraph and then
-   * makes the case for three more plus a list; the graph said all 290 words
-   * were the answer, against 56-110 for every other question (GEO audit #4).
-   * An index rather than a copy so the answer cannot drift from the page.
-   * Absent = paragraphs and bullets, in order, as before.
-   */
+  Index into `body` of the paragraph that IS the answer, for `acceptedAnswer`
+  and a read-aloud, when the rest of the body argues rather than answers.
+  The token notice answers its question in its first paragraph and then
+  makes the case for three more plus a list; the graph said all 290 words
+  were the answer, against 56-110 for every other question (GEO audit #4).
+  An index rather than a copy so the answer cannot drift from the page.
+  Absent = paragraphs and bullets, in order, as before.
+  */
   answerParagraph?: number;
 };
 
@@ -80,21 +80,21 @@ export type McpToolInfo = {
 };
 
 /**
- * An MCP prompt the server exposes: a canned plan a client can render.
- *
- * Modelled separately from tools because it is a different capability of the
- * protocol. It is documented here because the inspector lists prompts live,
- * but no crawler runs the inspector, and the 2026-08-22 audit found prompts
- * reaching no static surface at all: they are a differentiator against other
- * libgen MCP servers and nothing citable said so.
- *
- * They do reach that surface now, but by TWO routes and this type is only one
- * of them: the bilingual copy written by hand below. The other is the
- * committed Server Card snapshot (`src/data/cards/<id>.json`), which the
- * machine emitters fall back to for a server with no `prompts` here. So the
- * absence of this type on a server no longer means its prompts are invisible;
- * see the field's own doc for what it does mean.
- */
+An MCP prompt the server exposes: a canned plan a client can render.
+
+Modelled separately from tools because it is a different capability of the
+protocol. It is documented here because the inspector lists prompts live,
+but no crawler runs the inspector, and the 2026-08-22 audit found prompts
+reaching no static surface at all: they are a differentiator against other
+libgen MCP servers and nothing citable said so.
+
+They do reach that surface now, but by TWO routes and this type is only one
+of them: the bilingual copy written by hand below. The other is the
+committed Server Card snapshot (`src/data/cards/<id>.json`), which the
+machine emitters fall back to for a server with no `prompts` here. So the
+absence of this type on a server no longer means its prompts are invisible;
+see the field's own doc for what it does mean.
+*/
 export type McpPromptInfo = {
   name: string;
   what: Bilingual;
@@ -104,133 +104,133 @@ export type McpServer = {
   id: string;
   name: string;
   /**
-   * Reverse-DNS identifier, the same one the official MCP registry lists.
-   *
-   * Not derivable from `repo`: the registry namespaces by the publisher's
-   * GitHub identity, so it must match what is published there or a client
-   * reconciling the Server Card against the registry sees two servers.
-   */
+  Reverse-DNS identifier, the same one the official MCP registry lists.
+  
+  Not derivable from `repo`: the registry namespaces by the publisher's
+  GitHub identity, so it must match what is published there or a client
+  reconciling the Server Card against the registry sees two servers.
+  */
   registryName: string;
   /**
-   * What the Server Card says this server is called and does.
-   *
-   * Separate from `name`/`description` because the card answers to a schema
-   * the site does not: `ServerDetail.description` has `maxLength: 100`, and
-   * both cards were failing it (147 and 153 characters) while the site copy
-   * they borrowed is fine where it lives. Shortening the page to satisfy a
-   * JSON schema would have been the wrong trade.
-   *
-   * `title` is the running server's own `serverInfo.title`, read from a live
-   * `initialize`. The discovery spec asks that the card's descriptive fields
-   * "SHOULD NOT contradict" what the server reports, and calls a mismatch a
-   * downgrade vector; before this, the card said `gitlab` while the server
-   * said `GitLab MCP Server`.
-   */
+  What the Server Card says this server is called and does.
+  
+  Separate from `name`/`description` because the card answers to a schema
+  the site does not: `ServerDetail.description` has `maxLength: 100`, and
+  both cards were failing it (147 and 153 characters) while the site copy
+  they borrowed is fine where it lives. Shortening the page to satisfy a
+  JSON schema would have been the wrong trade.
+  
+  `title` is the running server's own `serverInfo.title`, read from a live
+  `initialize`. The discovery spec asks that the card's descriptive fields
+  "SHOULD NOT contradict" what the server reports, and calls a mismatch a
+  downgrade vector; before this, the card said `gitlab` while the server
+  said `GitLab MCP Server`.
+  */
   card: { title: string; description: string };
   /**
-   * FALLBACK version for the Server Card.
-   *
-   * The card prefers whatever the running server reports on `/health` at build
-   * time (see `src/lib/live-version.ts`); this value is what it falls back to
-   * when that read fails: an offline build, a stopped container, or a server
-   * that does not publish a version.
-   *
-   * Even the live read cannot make the card authoritative: an update between
-   * two site deploys still drifts. That is why the Server Card spec calls
-   * cards "advisory rather than binding" and tells clients to prefer the live
-   * `initialize` response where the two disagree.
-   */
+  FALLBACK version for the Server Card.
+  
+  The card prefers whatever the running server reports on `/health` at build
+  time (see `src/lib/live-version.ts`); this value is what it falls back to
+  when that read fails: an offline build, a stopped container, or a server
+  that does not publish a version.
+  
+  Even the live read cannot make the card authoritative: an update between
+  two site deploys still drifts. That is why the Server Card spec calls
+  cards "advisory rather than binding" and tells clients to prefer the live
+  `initialize` response where the two disagree.
+  */
   version: string;
   /**
-   * Protocol versions the running server accepts, newest first.
-   *
-   * The Server Card extension puts this on the remote and the discovery
-   * document says a card "SHOULD accurately reflect the server's runtime
-   * behavior", naming `supportedVersions` among the values that "SHOULD NOT
-   * contradict" what a connected client observes. Omitting it left a client
-   * with no way to pick a version before connecting.
-   *
-   * Per server, not shared: the two binaries can diverge on their next
-   * release, and a shared constant would hide that. Each entry carries the
-   * measurement that produced it.
-   *
-   * Only reaches the wire for servers WITHOUT {@link ownServerCard}, since
-   * that flag means the binary publishes the card itself and declares its own
-   * list. Kept for gitlab anyway: it is a measured fact about the running
-   * server, it is what the two values are compared against if they ever
-   * disagree, and deleting measurements because a consumer moved is how a
-   * repository forgets why a number was chosen.
-   */
+  Protocol versions the running server accepts, newest first.
+  
+  The Server Card extension puts this on the remote and the discovery
+  document says a card "SHOULD accurately reflect the server's runtime
+  behavior", naming `supportedVersions` among the values that "SHOULD NOT
+  contradict" what a connected client observes. Omitting it left a client
+  with no way to pick a version before connecting.
+  
+  Per server, not shared: the two binaries can diverge on their next
+  release, and a shared constant would hide that. Each entry carries the
+  measurement that produced it.
+  
+  Only reaches the wire for servers WITHOUT {@link ownServerCard}, since
+  that flag means the binary publishes the card itself and declares its own
+  list. Kept for gitlab anyway: it is a measured fact about the running
+  server, it is what the two values are compared against if they ever
+  disagree, and deleting measurements because a consumer moved is how a
+  repository forgets why a number was chosen.
+  */
   supportedProtocolVersions: string[];
   endpoint: string;
   /**
-   * What a plain GET to `endpoint` answers.
-   *
-   * Per server, because the two binaries disagree: libgen rejects the method
-   * (405), while gitlab checks credentials before it checks the method and so
-   * answers 401. Neither ever serves a page, which is the point every surface
-   * needs to make, but stating one number for both was simply false.
-   */
+  What a plain GET to `endpoint` answers.
+  
+  Per server, because the two binaries disagree: libgen rejects the method
+  (405), while gitlab checks credentials before it checks the method and so
+  answers 401. Neither ever serves a page, which is the point every surface
+  needs to make, but stating one number for both was simply false.
+  */
   getStatus: number;
   repo: string;
   /**
-   * The repository's README, and the FALLBACK for `docsSite`.
-   *
-   * Do NOT move it to the documentation site's address: that is another
-   * resource. Collapsing the two into one URL would leave `docsSite` a dead
-   * field and the `??` pointless. And as the fallback for an MCP with no
-   * documentation site, it must not depend on any redirect map: one broken
-   * entry there would take both routes down at once.
-   */
+  The repository's README, and the FALLBACK for `docsSite`.
+  
+  Do NOT move it to the documentation site's address: that is another
+  resource. Collapsing the two into one URL would leave `docsSite` a dead
+  field and the `??` pointless. And as the fallback for an MCP with no
+  documentation site, it must not depend on any redirect map: one broken
+  entry there would take both routes down at once.
+  */
   docs: string;
   /**
-   * The full documentation site, if there is one.
-   *
-   * Its final address, the one that answers 200: on docs.jmrp.io and with
-   * its trailing slash, as jmrp.io's `projects.yaml` names it, so the
-   * `documentation` both sites publish for the same `WebAPI` node is one
-   * URL. Each card's `websiteUrl` can still name an address that redirects
-   * here (libgen's card says `https://jmrp.io/docs/libgen-mcp`, gitlab 3.3.0's
-   * `https://docs.jmrp.io/gitlab-mcp-server`, both 301s); the server page
-   * then links this address for it (`websiteHref` in `src/lib/docs-site.ts`),
-   * so one destination never shows as two URLs. Until 2026-11-09 this field
-   * copied each card verbatim, which published those redirects.
-   */
+  The full documentation site, if there is one.
+  
+  Its final address, the one that answers 200: on docs.jmrp.io and with
+  its trailing slash, as jmrp.io's `projects.yaml` names it, so the
+  `documentation` both sites publish for the same `WebAPI` node is one
+  URL. Each card's `websiteUrl` can still name an address that redirects
+  here (libgen's card says `https://jmrp.io/docs/libgen-mcp`, a 301; gitlab's
+  named one too, without the trailing slash, up to 3.4.0); the server page
+  then links this address for it (`websiteHref` in `src/lib/docs-site.ts`),
+  so one destination never shows as two URLs. Until 2026-11-09 this field
+  copied each card verbatim, which published those redirects.
+  */
   docsSite?: string;
   /**
-   * Listings that describe THIS DEPLOYMENT, not the software. They go in the
-   * endpoint node's `sameAs`: these are the sites the models already crawl,
-   * and linking them ties the entity to its mentions.
-   *
-   * THE TEST FOR ENTRY, and it has to be measured rather than assumed: the
-   * listing must name `mcp.jmrp.io`. A `sameAs` the linked page does not
-   * corroborate is worse than none: it asserts an identity anyone can check
-   * is absent. Measure with a BROWSER, never with curl: mcp.so,
-   * cursor.directory and mcpservers.org all render client-side, and curl
-   * reported 0 for the three when mcpservers.org names the endpoint six times.
-   *
-   * What does NOT belong here, however well it describes the server: the
-   * repository (linked through `isBasedOn`), package registries (npm, Docker
-   * Hub, winget, the MCP registry) and listings that only cover the software.
-   * Those belong to the `#software` node, which jmrp.io/projects/ defines and
-   * which this graph reaches through `targetProduct`. Claiming one URL from
-   * two different `@id`s tells a crawler the endpoint and the software are the
-   * same thing, the very distinction this file maintains.
-   */
+  Listings that describe THIS DEPLOYMENT, not the software. They go in the
+  endpoint node's `sameAs`: these are the sites the models already crawl,
+  and linking them ties the entity to its mentions.
+  
+  THE TEST FOR ENTRY, and it has to be measured rather than assumed: the
+  listing must name `mcp.jmrp.io`. A `sameAs` the linked page does not
+  corroborate is worse than none: it asserts an identity anyone can check
+  is absent. Measure with a BROWSER, never with curl: mcp.so,
+  cursor.directory and mcpservers.org all render client-side, and curl
+  reported 0 for the three when mcpservers.org names the endpoint six times.
+  
+  What does NOT belong here, however well it describes the server: the
+  repository (linked through `isBasedOn`), package registries (npm, Docker
+  Hub, winget, the MCP registry) and listings that only cover the software.
+  Those belong to the `#software` node, which jmrp.io/projects/ defines and
+  which this graph reaches through `targetProduct`. Claiming one URL from
+  two different `@id`s tells a crawler the endpoint and the software are the
+  same thing, the very distinction this file maintains.
+  */
   sameAs?: string[];
   /**
-   * Cómo se obtiene la credencial cuando el servidor delega en OAuth, y no
-   * sólo qué cabecera la transporta.
-   *
-   * Ausente = no hay flujo que documentar y el visitante aporta su propia
-   * credencial (es el caso de libgen, que no pide ninguna). Presente = los
-   * fragmentos por cliente emiten PRIMERO el flujo OAuth y dejan el token
-   * pegado a mano como alternativa para headless y CI.
-   *
-   * `clientId` es público POR DISEÑO: viaja en la URL de autorización, a la
-   * vista del navegador de cualquiera. Lo que nunca sale de aquí es el secreto
-   * de la aplicación, que además esta no usa: es una app pública (PKCE).
-   */
+  Cómo se obtiene la credencial cuando el servidor delega en OAuth, y no
+  sólo qué cabecera la transporta.
+  
+  Ausente = no hay flujo que documentar y el visitante aporta su propia
+  credencial (es el caso de libgen, que no pide ninguna). Presente = los
+  fragmentos por cliente emiten PRIMERO el flujo OAuth y dejan el token
+  pegado a mano como alternativa para headless y CI.
+  
+  `clientId` es público POR DISEÑO: viaja en la URL de autorización, a la
+  vista del navegador de cualquiera. Lo que nunca sale de aquí es el secreto
+  de la aplicación, que además esta no usa: es una app pública (PKCE).
+  */
   oauth?: {
     /** Application ID de la aplicación OAuth registrada. */
     clientId: string;
@@ -241,39 +241,39 @@ export type McpServer = {
     /** El documento RFC 9728 del recurso, para quien quiera comprobarlo. */
     metadataUrl: string;
     /**
-     * Lo que ese documento anuncia en `scopes_supported`, copiado aquí para
-     * que la prosa que lo describe (`llms-full.txt`) salga del dato y no de
-     * memoria. Desde gitlab-mcp-server 3.1.0 es UN alcance, nunca los dos:
-     * un cliente que descubre alcances pide a GitLab todos los listados, y
-     * GitLab rechaza con `invalid_scope` cualquier petición que nombre uno
-     * que la aplicación no tenga marcado. `deploy-live-mcp.mjs` coteja esta
-     * lista con el documento vivo tras cada despliegue.
-     */
+    Lo que ese documento anuncia en `scopes_supported`, copiado aquí para
+    que la prosa que lo describe (`llms-full.txt`) salga del dato y no de
+    memoria. Desde gitlab-mcp-server 3.1.0 es UN alcance, nunca los dos:
+    un cliente que descubre alcances pide a GitLab todos los listados, y
+    GitLab rechaza con `invalid_scope` cualquier petición que nombre uno
+    que la aplicación no tenga marcado. `deploy-live-mcp.mjs` coteja esta
+    lista con el documento vivo tras cada despliegue.
+    */
     advertisedScopes: string[];
     /**
-     * Puerto de callback que hay que fijar en los clientes que lo permiten.
-     * No es libre: tiene que coincidir con un redirect URI registrado en la
-     * aplicación, y el de Claude Code es `http://localhost:<puerto>/callback`.
-     */
+    Puerto de callback que hay que fijar en los clientes que lo permiten.
+    No es libre: tiene que coincidir con un redirect URI registrado en la
+    aplicación, y el de Claude Code es `http://localhost:<puerto>/callback`.
+    */
     callbackPort: number;
     /**
-     * A SECOND OAuth application, used by nothing but the inspector's sign-in
-     * button, and registered with a read-only scope.
-     *
-     * It exists because the two callers want opposite things. An MCP client
-     * needs `api`: it is there to do work, including writing. The inspector is
-     * a page for looking at an endpoint, and handing a web page a token that
-     * can write to someone's whole GitLab is a worse deal than the pasted
-     * personal access token it would replace; a visitor can at least scope
-     * that one to `read_api` themselves.
-     *
-     * With its own application the button becomes strictly the better option:
-     * read-only, and gone in two hours, with nothing to create by hand.
-     *
-     * Absent = the button does not render at all. That is deliberate: a
-     * half-configured sign-in is worse than none, and this way the feature can
-     * ship before the application exists.
-     */
+    A SECOND OAuth application, used by nothing but the inspector's sign-in
+    button, and registered with a read-only scope.
+    
+    It exists because the two callers want opposite things. An MCP client
+    needs `api`: it is there to do work, including writing. The inspector is
+    a page for looking at an endpoint, and handing a web page a token that
+    can write to someone's whole GitLab is a worse deal than the pasted
+    personal access token it would replace; a visitor can at least scope
+    that one to `read_api` themselves.
+    
+    With its own application the button becomes strictly the better option:
+    read-only, and gone in two hours, with nothing to create by hand.
+    
+    Absent = the button does not render at all. That is deliberate: a
+    half-configured sign-in is worse than none, and this way the feature can
+    ship before the application exists.
+    */
     inspector?: {
       /** Application ID of the read-only app. Public, like the other one. */
       clientId: string;
@@ -288,90 +288,90 @@ export type McpServer = {
   optionalHeaders: McpHeader[];
   description: Bilingual;
   /**
-   * Las herramientas que expone, con una línea de propósito.
-   *
-   * Sin esto la página no puede responder "¿sirve para crear un merge
-   * request?", que es la pregunta que trae a la gente. `tools/list` lo dice,
-   * pero obliga a una llamada en vivo que ningún buscador hace.
-   */
+  Las herramientas que expone, con una línea de propósito.
+  
+  Sin esto la página no puede responder "¿sirve para crear un merge
+  request?", que es la pregunta que trae a la gente. `tools/list` lo dice,
+  pero obliga a una llamada en vivo que ningún buscador hace.
+  */
   tools: McpToolInfo[];
   /**
-   * Copia CURADA y bilingüe de los prompts, la que pinta la página.
-   *
-   * Que falte significa "nadie ha escrito esa copia aquí", NO "este servidor
-   * no tiene prompts". Leerlo del segundo modo es lo que dejó los 37 prompts
-   * de gitlab fuera de /servers.json y de llms-full.txt mientras su ficha HTML
-   * sí los listaba (esa los saca del Server Card, no de aquí). Poblarlo para
-   * gitlab exigiría inventar 74 textos que no existen en ninguna fuente, así
-   * que quien emita prompts debe caer al Server Card guardado en
-   * `src/data/cards/<id>.json` cuando este campo falte.
-   */
+  Copia CURADA y bilingüe de los prompts, la que pinta la página.
+  
+  Que falte significa "nadie ha escrito esa copia aquí", NO "este servidor
+  no tiene prompts". Leerlo del segundo modo es lo que dejó los 37 prompts
+  de gitlab fuera de /servers.json y de llms-full.txt mientras su ficha HTML
+  sí los listaba (esa los saca del Server Card, no de aquí). Poblarlo para
+  gitlab exigiría inventar 74 textos que no existen en ninguna fuente, así
+  que quien emita prompts debe caer al Server Card guardado en
+  `src/data/cards/<id>.json` cuando este campo falte.
+  */
   prompts?: McpPromptInfo[];
   /**
-   * The server publishes its OWN Server Card at
-   * `<endpoint>/.well-known/mcp/server-card.json`.
-   *
-   * That document is the SEP-1649 shape: it mirrors the `initialize`
-   * response, so it enumerates every tool, prompt, resource and resource
-   * template (41 KB for gitlab). It is NOT the same thing as the card this
-   * site publishes at `<endpoint>/server-card`, which is the current SEP-2127
-   * shape: small, carrying the reverse-DNS identity and how to connect, and
-   * deliberately WITHOUT the primitives.
-   *
-   * So the two are complementary, not duplicates, and both get announced in
-   * the RFC 9727 catalog. Flag per server because libgen does not implement it
-   * yet: it answers 405 there.
-   */
+  The server publishes its OWN Server Card at
+  `<endpoint>/.well-known/mcp/server-card.json`.
+  
+  That document is the SEP-1649 shape: it mirrors the `initialize`
+  response, so it enumerates every tool, prompt, resource and resource
+  template (41 KB for gitlab). It is NOT the same thing as the card this
+  site publishes at `<endpoint>/server-card`, which is the current SEP-2127
+  shape: small, carrying the reverse-DNS identity and how to connect, and
+  deliberately WITHOUT the primitives.
+  
+  So the two are complementary, not duplicates, and both get announced in
+  the RFC 9727 catalog. Flag per server because libgen does not implement it
+  yet: it answers 405 there.
+  */
   nativeCard?: boolean;
   /**
-   * The server publishes its OWN SEP-2127 Server Card at
-   * `<endpoint>/server-card`, so THIS SITE must not publish one there.
-   *
-   * Different fact from {@link nativeCard}, which is about the SEP-1649
-   * document at the `.well-known` path. This one is about the small,
-   * primitive-free card at the reserved location, and it decides who serves
-   * that URL: the site emits a static card for every server without this
-   * flag, and the vhost has a `location =` that beats the proxy for it.
-   *
-   * gitlab carried a static card until 2026-09-10 because its binary served
-   * the SEP-1649 enumerating document at BOTH of its paths. `3.0.0+41b95a8`
-   * fixed that: `/server-card` is now the SEP-2127 shape (1376 bytes, no
-   * primitives) and the enumerating one stays at the `.well-known` path.
-   * Measured against all three replicas over loopback before the vhost block
-   * was removed. Since 3.1.0 (#1061) the binary also answers the same card at
-   * `<endpoint>/mcp/server-card`, for a client that was given the `/mcp` form
-   * of the endpoint; the site announces only the `<endpoint>/server-card`
-   * spelling, which is the one its `endpoint` field makes canonical.
-   *
-   * The trade is deliberate. The site loses local verification of that card
-   * (the unit tests read build artifacts, never the network), and in
-   * exchange the document is published by the only party that knows the
-   * server's real state, which is what SEP-2127 asks for when it calls cards
-   * advisory and tells clients to prefer the live `initialize`.
-   *
-   * Before setting this for another server, MEASURE its binary: ask the
-   * replica directly over loopback and check the keys. libgen still answers
-   * `/server-card` with the 34952-byte enumerating shape on 1.7.2, so its
-   * static card is still load-bearing.
-   */
+  The server publishes its OWN SEP-2127 Server Card at
+  `<endpoint>/server-card`, so THIS SITE must not publish one there.
+  
+  Different fact from {@link nativeCard}, which is about the SEP-1649
+  document at the `.well-known` path. This one is about the small,
+  primitive-free card at the reserved location, and it decides who serves
+  that URL: the site emits a static card for every server without this
+  flag, and the vhost has a `location =` that beats the proxy for it.
+  
+  gitlab carried a static card until 2026-09-10 because its binary served
+  the SEP-1649 enumerating document at BOTH of its paths. `3.0.0+41b95a8`
+  fixed that: `/server-card` is now the SEP-2127 shape (1376 bytes, no
+  primitives) and the enumerating one stays at the `.well-known` path.
+  Measured against all three replicas over loopback before the vhost block
+  was removed. Since 3.1.0 (#1061) the binary also answers the same card at
+  `<endpoint>/mcp/server-card`, for a client that was given the `/mcp` form
+  of the endpoint; the site announces only the `<endpoint>/server-card`
+  spelling, which is the one its `endpoint` field makes canonical.
+  
+  The trade is deliberate. The site loses local verification of that card
+  (the unit tests read build artifacts, never the network), and in
+  exchange the document is published by the only party that knows the
+  server's real state, which is what SEP-2127 asks for when it calls cards
+  advisory and tells clients to prefer the live `initialize`.
+  
+  Before setting this for another server, MEASURE its binary: ask the
+  replica directly over loopback and check the keys. libgen still answers
+  `/server-card` with the 34952-byte enumerating shape on 1.7.2, so its
+  static card is still load-bearing.
+  */
   ownServerCard?: boolean;
   /** Avisos propios de este servidor. */
   notices: McpNotice[];
   /**
-   * El límite de peticiones de ESTE servidor, en una frase.
-   *
-   * No sustituye al aviso `limits` de arriba: ese vive en la ficha de la
-   * portada, plegado y con el contexto entero. Esta es la versión corta que
-   * pinta `/servers/<id>/`, que es la página a la que se llega desde un
-   * resultado de búsqueda y donde no había ni una de las cuatro advertencias
-   * que la portada considera imprescindibles. Escrita aparte y no recortando
-   * el aviso: dos páginas con el mismo párrafo palabra por palabra le dan a
-   * un recuperador dos trozos casi idénticos entre los que elegir, y elige él.
-   *
-   * Obligatorio, no opcional: un MCP nuevo sin límite declarado es
-   * exactamente el que hay que declarar, aunque la respuesta sea "ninguno
-   * propio", como la de gitlab.
-   */
+  El límite de peticiones de ESTE servidor, en una frase.
+  
+  No sustituye al aviso `limits` de arriba: ese vive en la ficha de la
+  portada, plegado y con el contexto entero. Esta es la versión corta que
+  pinta `/servers/<id>/`, que es la página a la que se llega desde un
+  resultado de búsqueda y donde no había ni una de las cuatro advertencias
+  que la portada considera imprescindibles. Escrita aparte y no recortando
+  el aviso: dos páginas con el mismo párrafo palabra por palabra le dan a
+  un recuperador dos trozos casi idénticos entre los que elegir, y elige él.
+  
+  Obligatorio, no opcional: un MCP nuevo sin límite declarado es
+  exactamente el que hay que declarar, aunque la respuesta sea "ninguno
+  propio", como la de gitlab.
+  */
   rateLimit: Bilingual;
 };
 
@@ -630,13 +630,13 @@ export const servers: McpServer[] = [
         "Free hosted GitLab MCP: 700+ operations with your own gitlab.com token, never written to disk.",
     },
     nativeCard: true,
-    version: "3.4.0",
+    version: "3.8.0",
     // Measured 2026-09-10 against 3.0.0+4d73bc0. Same probe as libgen and,
     // unlike what the audit assumed, no token is needed: the version check
     // runs before authorization, so the bad-version POST comes back
     // unauthenticated as a JSON-RPC -32022 whose `data.supported` is this
-    // list. Re-measured on 3.2.0+73f17e6 (2026-10-10), on 3.3.0 (2026-10-24)
-    // and on 3.4.0 (2026-11-01): unchanged.
+    // list. Re-measured on 3.2.0+73f17e6 (2026-10-10), on 3.3.0 (2026-10-24),
+    // on 3.4.0 (2026-11-01) and on 3.8.0 (2026-12-03): unchanged.
     supportedProtocolVersions: [
       "2026-07-28",
       "2025-11-25",
@@ -800,7 +800,8 @@ export const servers: McpServer[] = [
         "https://mcp.jmrp.io/.well-known/oauth-protected-resource/gitlab",
       // Measured on 3.1.0+17f13ba (2026-09-22), on the 3.1.0 release,
       // 3.1.0+6cf683b (2026-09-30), on 3.2.0+73f17e6 (2026-10-10), on 3.3.0
-      // (2026-10-24) and on 3.4.0 (2026-11-01): `["api"]`. See the type.
+      // (2026-10-24), on 3.4.0 (2026-11-01) and on 3.8.0 (2026-12-03):
+      // `["api"]`. See the type.
       advertisedScopes: ["api"],
       callbackPort: 8090,
       // The read-only application behind the inspector's sign-in button.

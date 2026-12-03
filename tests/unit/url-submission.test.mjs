@@ -1,17 +1,17 @@
 /**
- * What a deploy announces to IndexNow and Bing, and how much of it Bing takes.
- *
- * These rules are tested here rather than through `deploy-live-mcp.mjs`
- * because that script deploys: importing it copies snippets into /etc/nginx
- * and reloads the service. `scripts/lib/url-submission.mjs` exists so the
- * decisions can be exercised as plain functions.
- *
- * Both rules come from a real failure. The deploy of 2026-09-02 sent all 73
- * sitemap URLs to Bing against a daily quota of 27 and got back
- * `{"ErrorCode":2,"Message":"ERROR!!! Quota remaining for today: 27,
- * Submitted: 73"}` — an over-sized batch is rejected WHOLE, so the channel
- * published nothing while logging a bare "HTTP 400".
- */
+What a deploy announces to IndexNow and Bing, and how much of it Bing takes.
+
+These rules are tested here rather than through `deploy-live-mcp.mjs`
+because that script deploys: importing it copies snippets into /etc/nginx
+and reloads the service. `scripts/lib/url-submission.mjs` exists so the
+decisions can be exercised as plain functions.
+
+Both rules come from a real failure. The deploy of 2026-09-02 sent all 73
+sitemap URLs to Bing against a daily quota of 27 and got back
+`{"ErrorCode":2,"Message":"ERROR!!! Quota remaining for today: 27,
+Submitted: 73"}` — an over-sized batch is rejected WHOLE, so the channel
+published nothing while logging a bare "HTTP 400".
+*/
 import assert from "node:assert/strict";
 import { test } from "node:test";
 

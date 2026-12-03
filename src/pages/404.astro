@@ -1,14 +1,14 @@
 ---
 /**
- * A branded 404 page. nginx serves it through `error_page 404 /404.html` (the
- * vhost is edited by a human, like the whole allowlist); the status code is
- * still 404 — the page only puts a body on the error.
- *
- * It is ONE page for both languages: nginx does not know which language you
- * were browsing in, so the text is English with a Spanish line beside it and
- * links to both home pages. The `<p lang="es">` keeps screen-reader
- * pronunciation correct.
- */
+A branded 404 page. nginx serves it through `error_page 404 /404.html` (the
+vhost is edited by a human, like the whole allowlist); the status code is
+still 404 — the page only puts a body on the error.
+
+It is ONE page for both languages: nginx does not know which language you
+were browsing in, so the text is English with a Spanish line beside it and
+links to both home pages. The `<p lang="es">` keeps screen-reader
+pronunciation correct.
+*/
 import { ui } from "../i18n/ui";
 import Base from "../layouts/Base.astro";
 ---

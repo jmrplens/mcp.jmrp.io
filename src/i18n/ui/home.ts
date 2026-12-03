@@ -1,64 +1,64 @@
 /**
- * Home page strings: the hero, the comparison table and the server cards
- * (tools, prompts, per-client quick-start).
- *
- * Los nombres de los servidores, sus endpoints y los métodos MCP NO se
- * traducen: solo se traduce el texto que rodea a los datos de
- * `src/data/servers.ts`.
- */
+Home page strings: the hero, the comparison table and the server cards
+(tools, prompts, per-client quick-start).
+
+Los nombres de los servidores, sus endpoints y los métodos MCP NO se
+traducen: solo se traduce el texto que rodea a los datos de
+`src/data/servers.ts`.
+*/
 export const home = {
   en: {
     pill: "servers · streamable HTTP",
     /**
-     * Una frase que define MCP y nombra el dominio.
-     *
-     * El lede asume que el lector ya sabe qué es MCP; para el que llega desde
-     * una pregunta genérica («¿qué es un servidor MCP?») este es el único
-     * bloque autocontenido. Y lleva «mcp.jmrp.io» a propósito: los titulares
-     * son genéricos («MCP servers»), así que sin la marca en el primer texto
-     * extraíble, una cita de la página no dice de quién es.
-     */
+    Una frase que define MCP y nombra el dominio.
+    
+    El lede asume que el lector ya sabe qué es MCP; para el que llega desde
+    una pregunta genérica («¿qué es un servidor MCP?») este es el único
+    bloque autocontenido. Y lleva «mcp.jmrp.io» a propósito: los titulares
+    son genéricos («MCP servers»), así que sin la marca en el primer texto
+    extraíble, una cita de la página no dice de quién es.
+    */
     whatIsMcp:
       "The Model Context Protocol (MCP) is an open standard that lets AI assistants use external tools and data sources; mcp.jmrp.io hosts two such servers, libgen and gitlab.",
     /**
-     * Anchor text for the one outbound citation on this site that is not the
-     * author's own. The sentence above calls MCP "an open standard" and
-     * never says whose, or where it is written down — every other outbound
-     * link on the home page points at jmrplens repositories.
-     *
-     * It renders INSIDE the same `<p>` as the definition (see
-     * `HomePage.astro`), not in a block of its own, so the claim and its
-     * source stay in one extractable chunk;
-     * split apart, a retriever can lift the definition without the citation
-     * and the citation stops doing its job. `whatIsMcp` itself is left
-     * whole — see its own comment for why breaking it into fragments to
-     * host an `<a>` would cost more than the link is worth.
-     *
-     * The href is the UNDATED `/specification`, which 307s to the current
-     * revision; a dated one (`/specification/2026-07-28`) rots at the next
-     * revision, and nothing in this repo checks outbound links.
-     */
+    Anchor text for the one outbound citation on this site that is not the
+    author's own. The sentence above calls MCP "an open standard" and
+    never says whose, or where it is written down — every other outbound
+    link on the home page points at jmrplens repositories.
+    
+    It renders INSIDE the same `<p>` as the definition (see
+    `HomePage.astro`), not in a block of its own, so the claim and its
+    source stay in one extractable chunk;
+    split apart, a retriever can lift the definition without the citation
+    and the citation stops doing its job. `whatIsMcp` itself is left
+    whole — see its own comment for why breaking it into fragments to
+    host an `<a>` would cost more than the link is worth.
+    
+    The href is the UNDATED `/specification`, which 307s to the current
+    revision; a dated one (`/specification/2026-07-28`) rots at the next
+    revision, and nothing in this repo checks outbound links.
+    */
     specLink: "Read the specification at modelcontextprotocol.io",
     /**
-     * Hero link to `/inspector/`.
-     *
-     * `common.lede` used to promise "try them right here in the browser"; now
-     * that the inspector lives on its own page, the promise is fulfilled with
-     * a real link instead of markup forced into the lede string (which is
-     * also the meta description, the JSON-LD and llms.txt — see Ruling R6).
-     */
+    Hero link to `/inspector/`.
+    
+    `common.lede` used to promise "try them right here in the browser"; now
+    that the inspector lives on its own page, the promise is fulfilled with
+    a real link instead of markup forced into the lede string (which is
+    also the meta description, the JSON-LD and llms.txt — see Ruling R6).
+    */
     tryInBrowser: "Try them in the browser",
     serversEyebrow: "Servers",
     serversIntro:
       "Both servers speak streamable HTTP: one POST per JSON-RPC 2.0 call, stateless — no session header — answering JSON or an SSE stream depending on your Accept header (application/json, text/event-stream). Neither endpoint serves a page to a plain GET: libgen rejects the method with 405, gitlab checks credentials first and answers 401.",
     /** The `/internals/` callout. The page it points at is the one that
-     * answers "what actually happens to my request, and to my token" — the
-     * question a hosted endpoint owes an answer to — and nothing on this
-     * page pointed at it: it was reachable only from the header nav. The
-     * eyebrow/lead/link split matches the other blocks here rather than
-     * inventing a new shape, and the lead names the three things the page
-     * proves (encryption, three instances, exit country) instead of saying
-     * "learn more", which gives a reader nothing to decide with. */
+    answers "what actually happens to my request, and to my token" — the
+    question a hosted endpoint owes an answer to — and nothing on this
+    page pointed at it: it was reachable only from the header nav. The
+    eyebrow/lead/link split matches the other blocks here rather than
+    inventing a new shape, and the lead names the three things the page
+    proves (encryption, three instances, exit country) instead of saying
+    "learn more", which gives a reader nothing to decide with. */
     internalsEyebrow: "Under the hood",
     internalsTitle: "What happens to your request",
     internalsLead:
@@ -68,10 +68,10 @@ export const home = {
     /** Same idea as `machineIndex`, for the `/llms.txt` pointer below it. */
     machineLlms: "Context index for AI assistants",
     /**
-     * The comparison table under the servers intro (`ServerComparison`).
-     * Column labels and the three fixed cell values; the figures come from
-     * the cards and the catalog registry, never from here.
-     */
+    The comparison table under the servers intro (`ServerComparison`).
+    Column labels and the three fixed cell values; the figures come from
+    the cards and the catalog registry, never from here.
+    */
     compareCaption: "The two servers side by side",
     compareServer: "Server",
     compareCredential: "Credential",
@@ -91,13 +91,13 @@ export const home = {
     toolsHead: "Tools",
     mdCredentialsLabel: "Credentials",
     /**
-     * Opens every markdown twin, pointing back at the site's index.
-     *
-     * A twin is the one document here most likely to be read on its own,
-     * detached from the site that produced it, so it carries the way back to
-     * the rest: the index names every other page and every machine-readable
-     * file.
-     */
+    Opens every markdown twin, pointing back at the site's index.
+    
+    A twin is the one document here most likely to be read on its own,
+    detached from the site that produced it, so it carries the way back to
+    the rest: the index names every other page and every machine-readable
+    file.
+    */
     mdIndexPointer: "This page as plain markdown. Index",
     mdRequiresLabel: "Requires",
     mdPageLabel: "Page",
@@ -112,16 +112,16 @@ export const home = {
     promptsIntro:
       "Canned plans a client can render, beyond the tools above. Ask your assistant for one by name.",
     /**
-     * Título del plegable de configuración por cliente. `{server}` se
-     * sustituye por el nombre en ServerCard: las cadenas de este fichero son
-     * estáticas y el nombre del servidor no se traduce.
-     */
+    Título del plegable de configuración por cliente. `{server}` se
+    sustituye por el nombre en ServerCard: las cadenas de este fichero son
+    estáticas y el nombre del servidor no se traduce.
+    */
     clientHead: "How do I add {server} to an MCP client?",
     /**
-     * Los dos caminos del bloque de alta. El orden importa y es deliberado:
-     * OAuth primero porque es lo que el despliegue hace, y el token pegado a
-     * mano después porque es la salida para lo que no puede abrir un navegador.
-     */
+    Los dos caminos del bloque de alta. El orden importa y es deliberado:
+    OAuth primero porque es lo que el despliegue hace, y el token pegado a
+    mano después porque es la salida para lo que no puede abrir un navegador.
+    */
     clientCopy: "Copy",
     clientCopied: "Copied",
     clientOauthHead: "Sign in with OAuth (recommended)",
@@ -135,20 +135,20 @@ export const home = {
     optionalHeaders: "Optional headers",
     noCredentials: "No credentials required",
     /**
-     * Link from gitlab's security notice to `/internals/#affinity-h`: how
-     * the token becomes a routing decision, with the real nginx directive
-     * shown (salt value excluded). Added alongside the internals page
-     * (Task 7) so the notice that raises the token question has somewhere
-     * to answer it in full, instead of just asserting "it's not stored".
-     */
+    Link from gitlab's security notice to `/internals/#affinity-h`: how
+    the token becomes a routing decision, with the real nginx directive
+    shown (salt value excluded). Added alongside the internals page
+    (Task 7) so the notice that raises the token question has somewhere
+    to answer it in full, instead of just asserting "it's not stored".
+    */
     affinityLink: "How that hash is derived, with the code",
     /**
-     * Replaces the old tools/prompts `<details>` folds on this card: they
-     * moved to their own page (`/servers/<id>/`), one per server, with a
-     * direct link into the inspector for each entry — see
-     * `.superpowers/sdd/servers-section-spec.md`. This is the pointer from
-     * the (now lighter) home card to that page.
-     */
+    Replaces the old tools/prompts `<details>` folds on this card: they
+    moved to their own page (`/servers/<id>/`), one per server, with a
+    direct link into the inspector for each entry — see
+    `.superpowers/sdd/servers-section-spec.md`. This is the pointer from
+    the (now lighter) home card to that page.
+    */
     viewServerCard: "View the full server card",
   },
   es: {
@@ -157,9 +157,9 @@ export const home = {
     whatIsMcp:
       "El Model Context Protocol (MCP) es un estándar abierto que permite a los asistentes de IA usar herramientas y fuentes de datos externas; mcp.jmrp.io aloja dos de esos servidores, libgen y gitlab.",
     /**
-     * Ver `en.specLink`: la cita de la especificación, dentro del mismo
-     * párrafo que la definición.
-     */
+    Ver `en.specLink`: la cita de la especificación, dentro del mismo
+    párrafo que la definición.
+    */
     specLink: "Lee la especificación en modelcontextprotocol.io",
     /** See `en.tryInBrowser`: hero link to `/inspector/`. */
     tryInBrowser: "Pruébalos en el navegador",

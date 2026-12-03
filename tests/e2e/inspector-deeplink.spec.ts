@@ -9,14 +9,14 @@ import {
 } from "./helpers";
 
 /**
- * The inspector's deep link: `?server=&tab=&name=`, read once on entry so a
- * `/servers/` page can link straight into a preselected tool/prompt/resource
- * instead of "open the inspector, pick a server, pick a tab, find it".
- *
- * All responses are stubbed, same rationale as `inspector-ui.spec.ts`: these
- * tests are about what the URL does to the island's OWN state, not about what a
- * real MCP server answers.
- */
+The inspector's deep link: `?server=&tab=&name=`, read once on entry so a
+`/servers/` page can link straight into a preselected tool/prompt/resource
+instead of "open the inspector, pick a server, pick a tab, find it".
+
+All responses are stubbed, same rationale as `inspector-ui.spec.ts`: these
+tests are about what the URL does to the island's OWN state, not about what a
+real MCP server answers.
+*/
 
 const PROMPTS_LIST = {
   jsonrpc: "2.0",

@@ -1,17 +1,17 @@
 ---
 /**
- * Action-domain route: `/servers/<id>/actions/<domain>/`. One static page
- * per manifest domain of every server WITH a committed catalog snapshot
- * (today: gitlab) — data-driven like `actions.json.ts` next door, so a third
- * MCP with a catalog gains its pages by landing a snapshot, never a route.
- *
- * Canonical/hreflang come from `actionsDomainPageUrl`/`Alternates` for the
- * same reason the card uses `serverPageUrl`: `page="servers"` alone would
- * canonicalize every domain page to the `/servers/` INDEX. `actionsDomain`
- * (NOT `serverId`) is what Base forwards to the graph: these pages describe
- * a slice of the server's API and must not re-emit its `WebAPI` node — the
- * define-once rule the card owns.
- */
+Action-domain route: `/servers/<id>/actions/<domain>/`. One static page
+per manifest domain of every server WITH a committed catalog snapshot
+(today: gitlab) — data-driven like `actions.json.ts` next door, so a third
+MCP with a catalog gains its pages by landing a snapshot, never a route.
+
+Canonical/hreflang come from `actionsDomainPageUrl`/`Alternates` for the
+same reason the card uses `serverPageUrl`: `page="servers"` alone would
+canonicalize every domain page to the `/servers/` INDEX. `actionsDomain`
+(NOT `serverId`) is what Base forwards to the graph: these pages describe
+a slice of the server's API and must not re-emit its `WebAPI` node — the
+define-once rule the card owns.
+*/
 import type { GetStaticPaths } from "astro";
 
 import ActionsDomainPage from "../../../../components/pages/ActionsDomainPage.astro";

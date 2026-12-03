@@ -1,29 +1,29 @@
 /**
- * Each page's dates, from the git history of what that page is made of.
- *
- * ── Why this exists ───────────────────────────────────────────────────────
- * The sitemap used to stamp ONE date — `contentDate()`, the HEAD commit — on
- * all 73 URLs. Every commit therefore moved every `lastmod`, so the sitemap
- * asserted that the whole site changed whenever anything did. That is wrong on
- * its own terms, and it also made the deploy's differential submission
- * impossible: `scripts/deploy-live-mcp.mjs` diffs this value against a ledger
- * to work out what to announce to IndexNow and Bing, and a date that always
- * moves selects everything, every time. Bing's daily quota is smaller than the
- * sitemap, and it rejects an over-sized batch WHOLE, so "everything changed"
- * ended up announcing nothing at all.
- *
- * The approach is jmrp.io's (`src/integrations/sitemap-post-dates.ts`): key
- * each route to the files that actually hold its content and ask git when they
- * last moved.
- *
- * ── The deliberate trade-off ──────────────────────────────────────────────
- * The site's shell — `Base.astro`, the nav and footer strings in
- * `i18n/ui/common.ts` — is NOT a source of any page here. Including it would
- * put every page back on one shared date the first time a footer link changed,
- * which is the exact failure this module exists to undo. The cost is that a
- * purely-chrome edit is under-reported; the benefit is that `lastmod` means
- * "this page's own content moved", which is what a crawler is being told.
- */
+Each page's dates, from the git history of what that page is made of.
+
+── Why this exists ───────────────────────────────────────────────────────
+The sitemap used to stamp ONE date — `contentDate()`, the HEAD commit — on
+all 73 URLs. Every commit therefore moved every `lastmod`, so the sitemap
+asserted that the whole site changed whenever anything did. That is wrong on
+its own terms, and it also made the deploy's differential submission
+impossible: `scripts/deploy-live-mcp.mjs` diffs this value against a ledger
+to work out what to announce to IndexNow and Bing, and a date that always
+moves selects everything, every time. Bing's daily quota is smaller than the
+sitemap, and it rejects an over-sized batch WHOLE, so "everything changed"
+ended up announcing nothing at all.
+
+The approach is jmrp.io's (`src/integrations/sitemap-post-dates.ts`): key
+each route to the files that actually hold its content and ask git when they
+last moved.
+
+── The deliberate trade-off ──────────────────────────────────────────────
+The site's shell — `Base.astro`, the nav and footer strings in
+`i18n/ui/common.ts` — is NOT a source of any page here. Including it would
+put every page back on one shared date the first time a footer link changed,
+which is the exact failure this module exists to undo. The cost is that a
+purely-chrome edit is under-reported; the benefit is that `lastmod` means
+"this page's own content moved", which is what a crawler is being told.
+*/
 import { execFileSync } from "node:child_process";
 
 import { contentDate, publishedDate } from "./build-date";
@@ -41,12 +41,12 @@ export interface PageDates {
 const GIT = "/usr/bin/git";
 
 /**
- * Files that hold each route's content, by route shape.
- *
- * Paths are git pathspecs, so a directory covers everything under it. The
- * language prefix is stripped before matching: the two translations of a page
- * are rendered from the same sources, so they share a date.
- */
+Files that hold each route's content, by route shape.
+
+Paths are git pathspecs, so a directory covers everything under it. The
+language prefix is stripped before matching: the two translations of a page
+are rendered from the same sources, so they share a date.
+*/
 const STATIC_SOURCES: Record<string, string[]> = {
   "/": [
     "src/components/pages/HomePage.astro",
@@ -112,11 +112,11 @@ function actionsSources(id: string): string[] {
 }
 
 /**
- * When git last touched any of `pathspecs`.
- *
- * @param pathspecs Repository-relative paths or directories.
- * @returns An ISO date, or undefined when git says nothing about them.
- */
+When git last touched any of `pathspecs`.
+
+@param pathspecs Repository-relative paths or directories.
+@returns An ISO date, or undefined when git says nothing about them.
+*/
 function gitDate(pathspecs: string[]): string | undefined {
   try {
     const out = execFileSync(
@@ -131,18 +131,18 @@ function gitDate(pathspecs: string[]): string | undefined {
 }
 
 /**
- * When git FIRST added any of `pathspecs`.
- *
- * `--diff-filter=A` lists the commits that added a file, newest first, so the
- * last line is the oldest addition — the moment the page began to exist. The
- * whole-repo equivalent (`publishedDate()`) claimed 2026-08-06, the first
- * commit of the repository, for pages that did not exist until weeks later:
- * /license/ was published on the day it shipped, not on the day the repo
- * started.
- *
- * @param pathspecs Repository-relative paths or directories.
- * @returns An ISO date, or undefined when git says nothing about them.
- */
+When git FIRST added any of `pathspecs`.
+
+`--diff-filter=A` lists the commits that added a file, newest first, so the
+last line is the oldest addition — the moment the page began to exist. The
+whole-repo equivalent (`publishedDate()`) claimed 2026-08-06, the first
+commit of the repository, for pages that did not exist until weeks later:
+/license/ was published on the day it shipped, not on the day the repo
+started.
+
+@param pathspecs Repository-relative paths or directories.
+@returns An ISO date, or undefined when git says nothing about them.
+*/
 function gitAddedDate(pathspecs: string[]): string | undefined {
   try {
     const out = execFileSync(
@@ -159,26 +159,26 @@ function gitAddedDate(pathspecs: string[]): string | undefined {
 }
 
 /**
- * The file whose existence IS the page's existence, per route.
- *
- * `datePublished` asks when THIS file was added; `dateModified` keeps asking
- * the content sources. The two questions are different, and conflating them
- * is what made 64 of 72 pages claim they were published on 2026-08-06:
- * `serverSources()` and `actionsSources()` both list `src/data/servers.ts`,
- * which shipped with the repository, so the earliest add across a page's
- * sources was that data file's rather than the page's. The result was
- * /servers/gitlab/actions/issue/ claiming it was published twenty days
- * before its route existed, on a URL that answered 404 the whole time.
- *
- * Taking the LATEST add instead would only move the lie: `HomePage.astro`
- * was split out of `index.astro` on 2026-08-23, so the home page would then
- * claim a birthday two weeks after it started answering.
- *
- * Paths are relative to `src/pages/`; the Spanish page is the same path
- * under `es/`. Every route so far shipped both languages in one commit, but
- * the resolver asks for the language it was handed rather than assuming
- * that, so a language added later would date itself honestly.
- */
+The file whose existence IS the page's existence, per route.
+
+`datePublished` asks when THIS file was added; `dateModified` keeps asking
+the content sources. The two questions are different, and conflating them
+is what made 64 of 72 pages claim they were published on 2026-08-06:
+`serverSources()` and `actionsSources()` both list `src/data/servers.ts`,
+which shipped with the repository, so the earliest add across a page's
+sources was that data file's rather than the page's. The result was
+/servers/gitlab/actions/issue/ claiming it was published twenty days
+before its route existed, on a URL that answered 404 the whole time.
+
+Taking the LATEST add instead would only move the lie: `HomePage.astro`
+was split out of `index.astro` on 2026-08-23, so the home page would then
+claim a birthday two weeks after it started answering.
+
+Paths are relative to `src/pages/`; the Spanish page is the same path
+under `es/`. Every route so far shipped both languages in one commit, but
+the resolver asks for the language it was handed rather than assuming
+that, so a language added later would date itself honestly.
+*/
 const ROUTE_FILES: Record<string, string> = {
   "/": "index.astro",
   "/inspector/": "inspector.astro",
@@ -196,13 +196,13 @@ const SERVER_ROUTE_FILE = "servers/[server].astro";
 const ACTIONS_ROUTE_FILE = "servers/[server]/actions/[domain].astro";
 
 /**
- * Where a route file lives for one language.
- *
- * @param relative A path from {@link ROUTE_FILES} or one of the two dynamic
- *   route files, relative to `src/pages/`.
- * @param spanish Whether the page being dated is the Spanish one.
- * @returns The repository-relative path.
- */
+Where a route file lives for one language.
+
+@param relative A path from {@link ROUTE_FILES} or one of the two dynamic
+  route files, relative to `src/pages/`.
+@param spanish Whether the page being dated is the Spanish one.
+@returns The repository-relative path.
+*/
 function routeFilePath(relative: string, spanish: boolean): string {
   return `src/pages/${spanish ? "es/" : ""}${relative}`;
 }
@@ -230,16 +230,16 @@ function isDirty(): boolean {
 }
 
 /**
- * The route a URL path describes, with the language prefix removed.
- *
- * The language comes back with it: the route decides which sources describe
- * the page, and the language decides which of the two route files is the one
- * whose add date is that page's publication.
- *
- * @param pathname A path from the sitemap, e.g. `/es/servers/gitlab/`.
- * @returns The language-independent route (always with a trailing slash) and
- *   whether the path was the Spanish one.
- */
+The route a URL path describes, with the language prefix removed.
+
+The language comes back with it: the route decides which sources describe
+the page, and the language decides which of the two route files is the one
+whose add date is that page's publication.
+
+@param pathname A path from the sitemap, e.g. `/es/servers/gitlab/`.
+@returns The language-independent route (always with a trailing slash) and
+  whether the path was the Spanish one.
+*/
 function routeOf(pathname: string): { route: string; spanish: boolean } {
   const withSlash = pathname.endsWith("/") ? pathname : `${pathname}/`;
   // `/es/` is the Spanish HOME, so stripping the prefix has to leave "/" and
@@ -254,40 +254,40 @@ function routeOf(pathname: string): { route: string; spanish: boolean } {
 let sharedResolver: ((pathname: string) => PageDates) | undefined;
 
 /**
- * One page's dates, from the resolver every consumer shares.
- *
- * The sitemap's `lastmod`, the JSON-LD's `dateModified` and the `Updated:`
- * line of the markdown twin are the same claim about the same page, made to
- * three different audiences. Reading them from one memoized resolver is what
- * makes them the same VALUE rather than three computations that agree today.
- *
- * @param pathname A page path, e.g. `/es/servers/gitlab/`.
- * @returns That page's dates; fields are undefined when the caller should
- *   fall back to its own site-wide values.
- */
+One page's dates, from the resolver every consumer shares.
+
+The sitemap's `lastmod`, the JSON-LD's `dateModified` and the `Updated:`
+line of the markdown twin are the same claim about the same page, made to
+three different audiences. Reading them from one memoized resolver is what
+makes them the same VALUE rather than three computations that agree today.
+
+@param pathname A page path, e.g. `/es/servers/gitlab/`.
+@returns That page's dates; fields are undefined when the caller should
+  fall back to its own site-wide values.
+*/
 export function pageDatesOf(pathname: string): PageDates {
   sharedResolver ??= createPageDatesResolver();
   return sharedResolver(pathname);
 }
 
 /**
- * Builds the per-page `lastmod` resolver the sitemap serializer calls.
- *
- * git is asked once per distinct source set and the answer is memoized: the
- * sitemap has 73 URLs but only a handful of shapes, and a subprocess per URL
- * would be paid on every build. Most callers want {@link pageDatesOf}, which
- * shares one of these; this stays exported for the sitemap integration, which
- * builds its own for one pass.
- *
- * On a DIRTY tree (or with no git) it resolves nothing and the caller keeps
- * its single fallback date. That is deliberate: `build-date.ts` already treats
- * a dirty tree as "the commit date is not the content date", and inventing
- * per-page dates from a tree that does not match any commit would be worse
- * than the honest whole-site stamp.
- *
- * @returns A function from URL path to that page's dates; both fields are
- *   undefined when the caller should fall back to its own site-wide values.
- */
+Builds the per-page `lastmod` resolver the sitemap serializer calls.
+
+git is asked once per distinct source set and the answer is memoized: the
+sitemap has 73 URLs but only a handful of shapes, and a subprocess per URL
+would be paid on every build. Most callers want {@link pageDatesOf}, which
+shares one of these; this stays exported for the sitemap integration, which
+builds its own for one pass.
+
+On a DIRTY tree (or with no git) it resolves nothing and the caller keeps
+its single fallback date. That is deliberate: `build-date.ts` already treats
+a dirty tree as "the commit date is not the content date", and inventing
+per-page dates from a tree that does not match any commit would be worse
+than the honest whole-site stamp.
+
+@returns A function from URL path to that page's dates; both fields are
+  undefined when the caller should fall back to its own site-wide values.
+*/
 export function createPageDatesResolver(): (pathname: string) => PageDates {
   const dirty = isDirty();
   // The repository's own dates, used for a route with no entry of its own so a

@@ -23,6 +23,16 @@
   border-radius: var(--radius-md);
 }
 
+/* 16px absolute where there is a touch screen: below it iOS Safari zooms in on
+   focus. Not 1rem, which base.css makes 14.4px on mobile. See Inspector.css.
+   `any-pointer`, because an iPad with a mouse can report a fine primary
+   pointer and is still tapped. */
+@media (any-pointer: coarse) {
+  .domain-filter-input {
+    font-size: 16px;
+  }
+}
+
 .domain-filter-input:focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);

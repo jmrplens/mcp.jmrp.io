@@ -1,22 +1,22 @@
 /**
- * `/servers/` index and `/servers/<id>/` detail page strings.
- *
- * Kept OUT of the merged `ui` object, like `internals` — see the header
- * comment on `src/i18n/ui.ts` for why. This module needs its own
- * `title`/`metaTitle`-shaped keys for BOTH the index and every server's
- * detail page, and `common` already owns those names for the site's own
- * identity; spreading this in would silently mask one or the other, exactly
- * the bug the `internals` precedent documents.
- *
- * The tool/prompt/resource/resource-template NAMES, TITLES, DESCRIPTIONS and
- * URIs rendered from `src/data/server-cards.ts` are NOT translated here: they
- * are a direct pass-through of what each server's SEP-1649 Server Card
- * publishes, which is English-only and identical in both languages — the
- * same convention `src/data/servers.ts`'s header comment already states for
- * tool names and endpoints ("Los nombres de los servidores, sus endpoints y
- * los métodos MCP NO se traducen"). Only the CHROME around that data — this
- * file — needs EN/ES parity.
- */
+`/servers/` index and `/servers/<id>/` detail page strings.
+
+Kept OUT of the merged `ui` object, like `internals` — see the header
+comment on `src/i18n/ui.ts` for why. This module needs its own
+`title`/`metaTitle`-shaped keys for BOTH the index and every server's
+detail page, and `common` already owns those names for the site's own
+identity; spreading this in would silently mask one or the other, exactly
+the bug the `internals` precedent documents.
+
+The tool/prompt/resource/resource-template NAMES, TITLES, DESCRIPTIONS and
+URIs rendered from `src/data/server-cards.ts` are NOT translated here: they
+are a direct pass-through of what each server's SEP-1649 Server Card
+publishes, which is English-only and identical in both languages — the
+same convention `src/data/servers.ts`'s header comment already states for
+tool names and endpoints ("Los nombres de los servidores, sus endpoints y
+los métodos MCP NO se traducen"). Only the CHROME around that data — this
+file — needs EN/ES parity.
+*/
 export const serversPage = {
   en: {
     metaTitleIndex:
@@ -24,15 +24,15 @@ export const serversPage = {
     eyebrowIndex: "MCP servers",
     titleIndex: "Server directory",
     /**
-     * Also the index's meta description (`src/pages/servers/index.astro`
-     * hands it to `Base` verbatim), so it is kept inside the ~155-character
-     * snippet window. What survives is what distinguishes this index from
-     * any other list of servers — all four primitive kinds named, one page
-     * per server, and the inspector link. What was cut is that the link
-     * arrives preconfigured with the entry you clicked: that is a property
-     * of the deep link a visitor discovers by using it, and spending
-     * characters on it pushed the primitive names toward the cut.
-     */
+    Also the index's meta description (`src/pages/servers/index.astro`
+    hands it to `Base` verbatim), so it is kept inside the ~155-character
+    snippet window. What survives is what distinguishes this index from
+    any other list of servers — all four primitive kinds named, one page
+    per server, and the inspector link. What was cut is that the link
+    arrives preconfigured with the entry you clicked: that is a property
+    of the deep link a visitor discovers by using it, and spending
+    characters on it pushed the primitive names toward the cut.
+    */
     ledeIndex:
       "Every tool, prompt, resource and resource template each MCP server publishes, one page per server; the callable ones link into the inspector.",
     indexEntryCta: "View the full server card",
@@ -41,17 +41,17 @@ export const serversPage = {
 
     eyebrowServer: "MCP server card",
     /**
-     * Appended after the server's own name to build the document `<title>`,
-     * e.g. "gitlab — MCP server card · mcp.jmrp.io". The server name itself
-     * is data (`McpServer.name`), not translated — see the module doc above.
-     */
+    Appended after the server's own name to build the document `<title>`,
+    e.g. "gitlab — MCP server card · mcp.jmrp.io". The server name itself
+    is data (`McpServer.name`), not translated — see the module doc above.
+    */
     metaTitleServerSuffix: "— MCP server card · mcp.jmrp.io",
 
     /**
-     * La sección que abre la página, y la única que no describe al servidor
-     * sino cómo llegar a él. Está PRIMERO a propósito: lo que sigue es lo que
-     * el binario declara de sí mismo, y no sirve de nada hasta poder llamarlo.
-     */
+    La sección que abre la página, y la única que no describe al servidor
+    sino cómo llegar a él. Está PRIMERO a propósito: lo que sigue es lo que
+    el binario declara de sí mismo, y no sirve de nada hasta poder llamarlo.
+    */
     connectHead: "Connect it to your client",
     overviewHead: "Overview",
     serverInfoLabel: "Server name",
@@ -80,39 +80,39 @@ export const serversPage = {
       "Parameterised resources: the same shape as the resources above, with a placeholder in the URI a client fills in before reading it.",
 
     /**
-     * Link from every tool/prompt/resource entry to the inspector,
-     * preconfigured with that entry already selected. Resource templates
-     * have no matching inspector tab (the deep link's `tab` is one of
-     * tools/prompts/resources), so they render without this link.
-     */
+    Link from every tool/prompt/resource entry to the inspector,
+    preconfigured with that entry already selected. Resource templates
+    have no matching inspector tab (the deep link's `tab` is one of
+    tools/prompts/resources), so they render without this link.
+    */
     tryInInspector: "Try in the inspector",
 
     tocLabel: "On this page",
     tocFabLabel: "On this page",
     /**
-     * The TOC is rendered TWICE (desktop rail, mobile panel) — see
-     * `ServerToc.astro`'s header comment for why. Only ever ONE of the two is
-     * visible at any viewport width, but static analysis of the raw HTML
-     * cannot know that: two `<nav>` landmarks with the SAME accessible name
-     * fail html-validate's `unique-landmark` rule regardless. This gives the
-     * panel copy its own label so both pass, without claiming they mean
-     * anything different to a person who only ever encounters one of them.
-     */
+    The TOC is rendered TWICE (desktop rail, mobile panel) — see
+    `ServerToc.astro`'s header comment for why. Only ever ONE of the two is
+    visible at any viewport width, but static analysis of the raw HTML
+    cannot know that: two `<nav>` landmarks with the SAME accessible name
+    fail html-validate's `unique-landmark` rule regardless. This gives the
+    panel copy its own label so both pass, without claiming they mean
+    anything different to a person who only ever encounters one of them.
+    */
     tocPanelLabel: "On this page — menu",
     tocClose: "Close",
 
     requiredArg: "required",
     /** Tool schema headings. Tools carried `inputSchema`/`outputSchema` in the
-     * card all along and the page threw both away, so a tool showed what it
-     * was for and never what to send it — while a prompt right below listed
-     * every argument. The counts go in the heading because they are the first
-     * thing anyone wants ("is this a one-field call or a twelve-field one?"). */
+    card all along and the page threw both away, so a tool showed what it
+    was for and never what to send it — while a prompt right below listed
+    every argument. The counts go in the heading because they are the first
+    thing anyone wants ("is this a one-field call or a twelve-field one?"). */
     toolArgsHead: "Arguments",
     toolNoArgs: "This tool takes no arguments.",
     toolReturnsHead: "What it returns",
     /** Both lists are collapsed and both count their fields in the summary:
-     * a tool carries two of them where a prompt carries one, and open at once
-     * they buried the description they belong to. */
+    a tool carries two of them where a prompt carries one, and open at once
+    they buried the description they belong to. */
     toolFieldsToggle: "fields",
     noArguments: "This prompt takes no arguments.",
     mimeTypeLabel: "Type",
@@ -120,22 +120,22 @@ export const serversPage = {
     chipIndexLabel: "Quick index",
 
     /**
-     * "Service context" — the block a server card had none of.
-     *
-     * `/servers/libgen/` is 1,300 words of tools, prompts and arguments, and
-     * carried not one of the four things this site treats as non-negotiable
-     * about these endpoints: the rate limit, the legal position, the absence
-     * of an SLA, and how many nodes sit behind them. All four are on the home
-     * page — and a visitor arriving from a search result lands HERE, on the
-     * page that answers "what can it do?" without ever answering "what
-     * happens when I lean on it?".
-     *
-     * Three sentences and two links, not a second copy of `/policies/`: the
-     * full statements have a page of their own, and repeating them verbatim
-     * would hand a retriever two near-identical chunks and let it pick. The
-     * rate-limit sentence is the one piece that differs per server, so it
-     * comes from the data (`McpServer.rateLimit`) rather than from here.
-     */
+    "Service context" — the block a server card had none of.
+    
+    `/servers/libgen/` is 1,300 words of tools, prompts and arguments, and
+    carried not one of the four things this site treats as non-negotiable
+    about these endpoints: the rate limit, the legal position, the absence
+    of an SLA, and how many nodes sit behind them. All four are on the home
+    page — and a visitor arriving from a search result lands HERE, on the
+    page that answers "what can it do?" without ever answering "what
+    happens when I lean on it?".
+    
+    Three sentences and two links, not a second copy of `/policies/`: the
+    full statements have a page of their own, and repeating them verbatim
+    would hand a retriever two near-identical chunks and let it pick. The
+    rate-limit sentence is the one piece that differs per server, so it
+    comes from the data (`McpServer.rateLimit`) rather than from here.
+    */
     contextHead: "Before you rely on this",
     contextService:
       "This endpoint is a personal service, run by one person and offered as-is: no SLA, no support channel, and no promise it is still here — or unchanged — next week. Both servers are open source and ship as a single static binary, so anything you cannot afford to lose is better run on your own instance.",
@@ -147,13 +147,13 @@ export const serversPage = {
     contextPoliciesLink: "Privacy, logging and legal position",
 
     /**
-     * Label introducing the card's own `serverInfo.description`, shown
-     * alongside — never replacing — this page's own bilingual intro
-     * (`serverMeta.description`, which also feeds the meta description and
-     * carries citable facts this site controls the wording of). The card's
-     * description is SEP-1649 data the server itself publishes, English
-     * only, so it is quoted as-is rather than translated.
-     */
+    Label introducing the card's own `serverInfo.description`, shown
+    alongside — never replacing — this page's own bilingual intro
+    (`serverMeta.description`, which also feeds the meta description and
+    carries citable facts this site controls the wording of). The card's
+    description is SEP-1649 data the server itself publishes, English
+    only, so it is quoted as-is rather than translated.
+    */
     cardDescriptionLabel: "In the server's own words",
     /** Link label for `serverInfo.websiteUrl`, alongside Repository/Documentation. */
     websiteLabel: "Official website",
@@ -167,33 +167,33 @@ export const serversPage = {
     /** `annotations.idempotentHint` — repeat calls with the same input have no extra effect. */
     annotationIdempotent: "idempotent",
     /**
-     * `annotations.openWorldHint` — the server declares this tool's domain of
-     * interaction as OPEN rather than closed. It is not by itself a claim
-     * that the tool reaches the network: MCP defaults the hint to true, and
-     * `gitlab_find_action` carries it while its own description says "Read-only
-     * and no GitLab API call". The chip used to read "external network", which
-     * contradicted the sentence printed under it.
-     */
+    `annotations.openWorldHint` — the server declares this tool's domain of
+    interaction as OPEN rather than closed. It is not by itself a claim
+    that the tool reaches the network: MCP defaults the hint to true, and
+    `gitlab_find_action` carries it while its own description says "Read-only
+    and no GitLab API call". The chip used to read "external network", which
+    contradicted the sentence printed under it.
+    */
     annotationExternalNetwork: "open world",
 
     /**
-     * ---- `server/discover` instructions ----------------------------------
-     * The connect-time text the server hands every client, quoted verbatim
-     * on its page from the committed surface snapshot (`src/data/surface.ts`).
-     * It is DATA, not chrome, so it is never translated — the ES intro
-     * carries "(en inglés)" for the same reason `cardDescriptionLabel` does.
-     */
+    ---- `server/discover` instructions ----------------------------------
+    The connect-time text the server hands every client, quoted verbatim
+    on its page from the committed surface snapshot (`src/data/surface.ts`).
+    It is DATA, not chrome, so it is never translated — the ES intro
+    carries "(en inglés)" for the same reason `cardDescriptionLabel` does.
+    */
     instructionsHead: "Usage instructions",
     instructionsIntro:
       "What the server itself tells every client on connect (server/discover), quoted verbatim.",
 
     /**
-     * ---- Subscriptions (gitlab) ------------------------------------------
-     * Availability is per METHOD and per DEPLOYMENT: the page reads it from
-     * the card's `subscriptions.methods` instead of asserting it here, and
-     * the `requires`/`since_protocol` values it appends are verbatim server
-     * data (English, like every other protocol identifier on these pages).
-     */
+    ---- Subscriptions (gitlab) ------------------------------------------
+    Availability is per METHOD and per DEPLOYMENT: the page reads it from
+    the card's `subscriptions.methods` instead of asserting it here, and
+    the `requires`/`since_protocol` values it appends are verbatim server
+    data (English, like every other protocol identifier on these pages).
+    */
     subscriptionsHead: "Subscriptions",
     subscriptionsIntro:
       "Whether a client can watch a resource for changes instead of polling it, and which of the URI templates above accept a subscription — those carry a chip.",
@@ -205,14 +205,14 @@ export const serversPage = {
     subscribableChip: "subscribable",
 
     /**
-     * ---- Action catalog (gitlab) -----------------------------------------
-     * The by-domain count table plus the progressive search island over the
-     * `gitlab://tools` manifest snapshot. `catalogTokenNote` is the caveat
-     * that must stay ALWAYS visible: the manifest is scoped to the token
-     * that asks (`cacheScope: "private"`), so every count on the page is the
-     * surface of the build's token — the tier gitlab.com resolves it to,
-     * `GITLAB_CATALOG_TIER` in src/data/surface.ts — not a universal one.
-     */
+    ---- Action catalog (gitlab) -----------------------------------------
+    The by-domain count table plus the progressive search island over the
+    `gitlab://tools` manifest snapshot. `catalogTokenNote` is the caveat
+    that must stay ALWAYS visible: the manifest is scoped to the token
+    that asks (`cacheScope: "private"`), so every count on the page is the
+    surface of the build's token — the tier gitlab.com resolves it to,
+    `GITLAB_CATALOG_TIER` in src/data/surface.ts — not a universal one.
+    */
     catalogHead: "Action catalog",
     // The markdown twins' heading and count word. They were inline
     // `lang === "es" ? … : …` ternaries in page-markdown.ts, which put Spanish
@@ -223,42 +223,44 @@ export const serversPage = {
     mdDomainOne: "domain",
     mdDomainMany: "domains",
     /**
-     * The twin's counterpart to the page's catalog section. The twins had no
-     * word for the catalog at all, so the machine-readable view of gitlab was
-     * a two-tool endpoint — while the page gives the catalog a section, a TOC
-     * entry and a 28-row table. The token caveat travels INSIDE this string
-     * for the reason `catalogTokenNote`'s comment gives: the count is the
-     * asking token's surface, and it may not be published without it.
-     */
+    The twin's counterpart to the page's catalog section. The twins had no
+    word for the catalog at all, so the machine-readable view of gitlab was
+    a two-tool endpoint — while the page gives the catalog a section, a TOC
+    entry and a 28-row table. The token caveat travels INSIDE this string
+    for the reason `catalogTokenNote`'s comment gives: the count is the
+    asking token's surface, and it may not be published without it.
+    */
     mdCatalogBody:
       "The tools above front a catalog of {count} {actions} across {domains} {domainWord}: they are found and called through those tools, not exposed one by one. Counted with a token gitlab.com resolves to the Ultimate tier — both the tier and the token's permissions move the figure. Index: {index}. One reference page per domain under {base}.",
     catalogIntro:
       "Behind the tools above sits a catalog of fine-grained actions, invoked through gitlab_execute_action and published as the gitlab://tools resource. This table only counts it, by domain — the full list is the resource itself.",
     /**
-     * The figure, its scope, and why it disagrees with every other figure the
-     * author publishes.
-     *
-     * Five surfaces named five different counts — "over 700" in this site's
-     * descriptions, `{count}` here (the live `meta.actionCount`, 768 as of
-     * 2026-09-30; it was 747 when this was written, and the hand-typed figure
-     * outlived the catalog by three weeks), 851 in the upstream README's Free/CE surface,
-     * "850+ (1,000+ Enterprise)" in the repository description and 1,006 in
-     * the documentation site and the awesome-list. As of the 3.3.0 release
-     * (2026-10-20) the documentation site says 872 on Free/CE and up to
-     * 1,099 on GitLab.com (868 and 1,094 on 3.1.0), and the note below
-     * quotes those two. Each is right about its
-     * own vantage point, and this site never named the other two, so a model
-     * reconciling them had this one as the outlier and the README as the
-     * consensus. Naming all three here turns a contradiction into something
-     * quotable.
-     *
-     * It also says what the endpoint talks to. The count is a fact about
-     * gitlab.com, and this deployment reaches nothing else — a self-managed
-     * instance is a reason to run the server yourself, not a gap in the
-     * catalog.
-     */
+    The figure, its scope, and why it disagrees with every other figure the
+    author publishes.
+    
+    Five surfaces named five different counts — "over 700" in this site's
+    descriptions, `{count}` here (the live `meta.actionCount`, 768 as of
+    2026-09-30; it was 747 when this was written, and the hand-typed figure
+    outlived the catalog by three weeks), 851 in the upstream README's Free/CE surface,
+    "850+ (1,000+ Enterprise)" in the repository description and 1,006 in
+    the documentation site and the awesome-list. The 3.8.0 release
+    (2026-11-22) says 879 on Free/CE and up to 1,106 on Ultimate (872 and
+    1,099 on 3.3.0), and the note below quotes those two. Take them from
+    the release's own server card: the documentation site is built from
+    main and can already count unreleased actions (941 and 1,194 on
+    2026-12-03). Each is right about its
+    own vantage point, and this site never named the other two, so a model
+    reconciling them had this one as the outlier and the README as the
+    consensus. Naming all three here turns a contradiction into something
+    quotable.
+    
+    It also says what the endpoint talks to. The count is a fact about
+    gitlab.com, and this deployment reaches nothing else — a self-managed
+    instance is a reason to run the server yourself, not a gap in the
+    catalog.
+    */
     catalogTokenNote:
-      "Counted against gitlab.com, which is the only host this endpoint talks to, with a token it resolves to the Ultimate tier: to use it against a self-managed instance, run the server yourself — its documentation covers that. The catalog is scoped to the token that asks, so the count moves with both its tier and its permissions: a Free token sees fewer actions, a member of a group on a paid plan sees that plan's, and administration domains only appear to tokens allowed to use them. That is why the figures differ elsewhere: the upstream project counts 872 operations on Community Edition and up to 1,099 on GitLab.com's top tier, while this deployment publishes {count} because it is OAuth-only and acts with your token, so the administration domains a non-admin account cannot call never appear. All three describe the same catalog, counted from three vantage points.",
+      "Counted against gitlab.com, which is the only host this endpoint talks to, with a token it resolves to the Ultimate tier: to use it against a self-managed instance, run the server yourself — its documentation covers that. The catalog is scoped to the token that asks, so the count moves with both its tier and its permissions: a Free token sees fewer actions, a member of a group on a paid plan sees that plan's, and administration domains only appear to tokens allowed to use them. That is why the figures differ elsewhere: the upstream project counts 879 operations on Community Edition and up to 1,106 on GitLab.com's top tier, while this deployment publishes {count} because it is OAuth-only and acts with your token, so the administration domains a non-admin account cannot call never appear. All three describe the same catalog, counted from three vantage points.",
     catalogTableCaption: "Actions by domain",
     catalogColDomain: "Domain",
     catalogColTotal: "Actions",
@@ -276,17 +278,17 @@ export const serversPage = {
     /** aria-label of the search island's live results region. */
     searchResultsLabel: "Search results",
     /**
-     * ---- Action-domain pages (/servers/<id>/actions/<domain>/) ------------
-     * One page per manifest domain: the full reference list, one collapsed
-     * `<details>` per action, with a progressive filter on top. Domain names
-     * and action ids are protocol DATA and are never translated.
-     */
+    ---- Action-domain pages (/servers/<id>/actions/<domain>/) ------------
+    One page per manifest domain: the full reference list, one collapsed
+    `<details>` per action, with a progressive filter on top. Domain names
+    and action ids are protocol DATA and are never translated.
+    */
     domainPageTitleSuffix: "actions · mcp.jmrp.io",
     domainPageKicker: "Action domain",
     /**
-     * Meta description template; `{count}`/`{domain}` filled by the route.
-     * Budgeted for the 155-char snippet ceiling at the longest domain name.
-     */
+    Meta description template; `{count}`/`{domain}` filled by the route.
+    Budgeted for the 155-char snippet ceiling at the longest domain name.
+    */
     domainMetaDescription:
       "The {count} {domain} actions gitlab exposes via gitlab_execute_action, each with its full description and required parameters.",
     domainPageIntro:
@@ -310,14 +312,14 @@ export const serversPage = {
     /** Label of the alias marker; the target id follows as a link. */
     domainAliasOf: "alias of",
     /**
-     * ---- Fine-grained token line (gitlab 3.2.0+) ---------------------------
-     *
-     * What a GitLab fine-grained personal access token must hold for each
-     * action, from the `fine_grained` block of its gitlab://tools/{id}
-     * detail (see scripts/sync-server-surface.mjs). Permission names are
-     * GitLab's own and stay in English on both editions, like the
-     * descriptions; the boundaries and the connective words are translated.
-     */
+    ---- Fine-grained token line (gitlab 3.2.0+) ---------------------------
+    
+    What a GitLab fine-grained personal access token must hold for each
+    action, from the `fine_grained` block of its gitlab://tools/{id}
+    detail (see scripts/sync-server-surface.mjs). Permission names are
+    GitLab's own and stay in English on both editions, like the
+    descriptions; the boundaries and the connective words are translated.
+    */
     domainFineGrainedLabel: "Fine-grained token",
     /** Sits under the intro; `{version}` is the GitLab release judged at. */
     domainFineGrainedNote:
@@ -335,10 +337,10 @@ export const serversPage = {
     domainFineGrainedDenied:
       "none can run it at this GitLab release, which declares nothing for it; use a classic token",
     /**
-     * Since gitlab 3.3.0. Before what the requests an action sends on some
-     * calls only also need: "Branch: Protect at project. Some calls also
-     * need: Protected Branch: Read at project" (the upstream table's words).
-     */
+    Since gitlab 3.3.0. Before what the requests an action sends on some
+    calls only also need: "Branch: Protect at project. Some calls also
+    need: Protected Branch: Read at project" (the upstream table's words).
+    */
     domainFineGrainedAlsoNeed: "Some calls also need",
     /** After the ways that run: an input that selects a refused one. */
     domainFineGrainedDeniedWays:
@@ -347,10 +349,10 @@ export const serversPage = {
     domainFineGrainedOptionalDenied:
       "Some calls send a request none can pass at this release",
     /**
-     * The second line: the parts of the answer GitLab serves empty to a
-     * fine-grained token, each as its GraphQL selection, "(always)" or
-     * "(without <what the grant must also hold>)".
-     */
+    The second line: the parts of the answer GitLab serves empty to a
+    fine-grained token, each as its GraphQL selection, "(always)" or
+    "(without <what the grant must also hold>)".
+    */
     domainFineGrainedEmptyLabel: "Served empty to a fine-grained token",
     domainFineGrainedAlways: "always",
     domainFineGrainedWithout: "without",
@@ -513,7 +515,7 @@ export const serversPage = {
       "Detrás de las tools de arriba hay un catálogo de acciones de grano fino, invocadas vía gitlab_execute_action y publicadas como el resource gitlab://tools. Esta tabla solo lo cuenta, por dominio — la lista completa es el propio resource.",
     /** Ver `en.catalogTokenNote`: la cifra, su alcance, y por qué las otras difieren. */
     catalogTokenNote:
-      "Contado contra gitlab.com, que es el único host con el que habla este endpoint, con un token que resuelve como Ultimate: para usarlo contra una instancia self-managed, levanta tú el servidor — su documentación lo cubre. El catálogo depende del token que pregunta, así que el recuento se mueve con su tier y con sus permisos: un token Free ve menos acciones, quien es miembro de un grupo con plan de pago ve las de ese plan, y los dominios de administración solo aparecen a tokens autorizados a usarlos. Por eso las cifras difieren en otros sitios: el proyecto upstream cuenta 872 operaciones en Community Edition y hasta 1.099 en el tier más alto de GitLab.com, mientras que este despliegue publica {count} porque es solo-OAuth y actúa con tu token, así que los dominios de administración que una cuenta sin admin no puede llamar no aparecen nunca. Las tres describen el mismo catálogo, contado desde tres sitios distintos.",
+      "Contado contra gitlab.com, que es el único host con el que habla este endpoint, con un token que resuelve como Ultimate: para usarlo contra una instancia self-managed, levanta tú el servidor — su documentación lo cubre. El catálogo depende del token que pregunta, así que el recuento se mueve con su tier y con sus permisos: un token Free ve menos acciones, quien es miembro de un grupo con plan de pago ve las de ese plan, y los dominios de administración solo aparecen a tokens autorizados a usarlos. Por eso las cifras difieren en otros sitios: el proyecto upstream cuenta 879 operaciones en Community Edition y hasta 1.106 en el tier más alto de GitLab.com, mientras que este despliegue publica {count} porque es solo-OAuth y actúa con tu token, así que los dominios de administración que una cuenta sin admin no puede llamar no aparecen nunca. Las tres describen el mismo catálogo, contado desde tres sitios distintos.",
     /** Ver `en.catalogTableCaption`. */
     catalogTableCaption: "Acciones por dominio",
     /** Ver `en.catalogColDomain`. */

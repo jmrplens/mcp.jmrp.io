@@ -1,21 +1,21 @@
 ---
 /**
- * One server's notices, as the folds that carry them.
- *
- * The four question-shaped blocks — where libgen searches and its legal
- * footing, where a GitLab token goes, what each server costs, what its limits
- * are — used to render only inside `ServerCard.astro`, which only the home
- * page uses. So a reader who arrived at `/servers/gitlab/` from a search, on
- * the page that describes that server in the most detail, could not find out
- * where their token ends up without going to the home page first.
- *
- * Extracting this is what lets the server's own page carry them, and it is
- * also what makes a `FAQPage` on that page honest: the graph nominates these
- * exact DOM ids, so they have to be on the document that claims them.
- *
- * The markup and its styles moved here whole rather than being copied — the
- * notices were the only `.fold` consumer in `ServerCard.astro`.
- */
+One server's notices, as the folds that carry them.
+
+The four question-shaped blocks — where libgen searches and its legal
+footing, where a GitLab token goes, what each server costs, what its limits
+are — used to render only inside `ServerCard.astro`, which only the home
+page uses. So a reader who arrived at `/servers/gitlab/` from a search, on
+the page that describes that server in the most detail, could not find out
+where their token ends up without going to the home page first.
+
+Extracting this is what lets the server's own page carry them, and it is
+also what makes a `FAQPage` on that page honest: the graph nominates these
+exact DOM ids, so they have to be on the document that claims them.
+
+The markup and its styles moved here whole rather than being copied — the
+notices were the only `.fold` consumer in `ServerCard.astro`.
+*/
 import type { McpServer } from "../data/servers";
 import type { Lang } from "../i18n/config";
 import { ui } from "../i18n/ui";
@@ -26,15 +26,15 @@ interface Props {
   server: McpServer;
   lang: Lang;
   /**
-   * Heading level for the fold labels.
-   *
-   * The label is a real heading — it is the question, and retrievers chunk by
-   * heading — so its level has to follow the document it lands in rather than
-   * be fixed. On the home page the folds sit under the card's `<h3>` server
-   * name, so `4` is right. On a server's own card page the enclosing section
-   * title is an `<h2>`, and an `<h4>` there skips a level: invalid, and worse
-   * for the outline a screen reader builds.
-   */
+  Heading level for the fold labels.
+  
+  The label is a real heading — it is the question, and retrievers chunk by
+  heading — so its level has to follow the document it lands in rather than
+  be fixed. On the home page the folds sit under the card's `<h3>` server
+  name, so `4` is right. On a server's own card page the enclosing section
+  title is an `<h2>`, and an `<h4>` there skips a level: invalid, and worse
+  for the outline a screen reader builds.
+  */
   level?: 3 | 4;
 }
 

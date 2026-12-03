@@ -1,17 +1,17 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * The SEO/GEO files are SERVED, not only generated.
- *
- * The unit tests look at `dist/`; these ask for the same deployed artifact over
- * HTTP. The difference matters: a file can be in the build and reach nobody —
- * the vhost serves by allowlist and ends in a generic 404 — and looking at the
- * directory does not catch that mismatch.
- *
- * What these tests can NOT check is the production vhost: `astro preview`
- * serves the whole of `dist/`. nginx's allowlist is checked at deploy time
- * (scripts/deploy-live-mcp.mjs warns about files with no `location`).
- */
+The SEO/GEO files are SERVED, not only generated.
+
+The unit tests look at `dist/`; these ask for the same deployed artifact over
+HTTP. The difference matters: a file can be in the build and reach nobody —
+the vhost serves by allowlist and ends in a generic 404 — and looking at the
+directory does not catch that mismatch.
+
+What these tests can NOT check is the production vhost: `astro preview`
+serves the whole of `dist/`. nginx's allowlist is checked at deploy time
+(scripts/deploy-live-mcp.mjs warns about files with no `location`).
+*/
 
 /** Paths that have to answer 200 with their type, besides the two pages. */
 const RESOURCES = [

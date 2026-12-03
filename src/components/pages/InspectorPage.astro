@@ -1,14 +1,14 @@
 ---
 /**
- * Inspector page — the interactive island that talks to the MCP servers from
- * the visitor's browser.
- *
- * Split out of the home page so the home page ships zero JavaScript: the URL
- * search engines crawl and assistants cite must not depend on a client-side
- * island being hydrated. See `home.tryInBrowser` for the link that sends
- * visitors here from the hero, and `common.lede` (Ruling R6) for why the
- * home page's promise stayed true without embedding this page in it.
- */
+Inspector page — the interactive island that talks to the MCP servers from
+the visitor's browser.
+
+Split out of the home page so the home page ships zero JavaScript: the URL
+search engines crawl and assistants cite must not depend on a client-side
+island being hydrated. See `home.tryInBrowser` for the link that sends
+visitors here from the hero, and `common.lede` (Ruling R6) for why the
+home page's promise stayed true without embedding this page in it.
+*/
 import { servers } from "../../data/servers";
 import { ui } from "../../i18n/ui";
 import { getLangFromUrl } from "../../i18n/utils";

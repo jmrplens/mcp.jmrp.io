@@ -1,25 +1,25 @@
 /**
- * A minimal MCP client for the inspector.
- *
- * The servers speak streamable HTTP and answer `text/event-stream`
- * (`event: message\ndata: {...}`), so `res.json()` fails: the last `data:`
- * line is what has to be kept. Plain JSON is accepted too, in case a server
- * is started with --json-response.
- *
- * A GET is rejected in stateless mode: POST is always used here.
- *
- * `callMcp` does NOT throw when the server answers badly. It always returns an
- * `McpResponse` with the code, the timing and the size, and `classifyMcp` is
- * what decides which kind of failure it was. The reason is that there are
- * THREE kinds of failure and two of them arrive as HTTP 200: a JSON-RPC
- * `error`, and — the worst — a `result` with `isError: true`, which without
- * looking inside is indistinguishable from a success. Throwing a string lost
- * that distinction and the inspector painted all three cases, and success,
- * exactly the same.
- *
- * No DOM dependencies, on purpose: it is tested with `node --test` and
- * `fetchImpl` can be injected to keep the network out of it.
- */
+A minimal MCP client for the inspector.
+
+The servers speak streamable HTTP and answer `text/event-stream`
+(`event: message\ndata: {...}`), so `res.json()` fails: the last `data:`
+line is what has to be kept. Plain JSON is accepted too, in case a server
+is started with --json-response.
+
+A GET is rejected in stateless mode: POST is always used here.
+
+`callMcp` does NOT throw when the server answers badly. It always returns an
+`McpResponse` with the code, the timing and the size, and `classifyMcp` is
+what decides which kind of failure it was. The reason is that there are
+THREE kinds of failure and two of them arrive as HTTP 200: a JSON-RPC
+`error`, and — the worst — a `result` with `isError: true`, which without
+looking inside is indistinguishable from a success. Throwing a string lost
+that distinction and the inspector painted all three cases, and success,
+exactly the same.
+
+No DOM dependencies, on purpose: it is tested with `node --test` and
+`fetchImpl` can be injected to keep the network out of it.
+*/
 
 /** A JSON-RPC 2.0 body, in the part the inspector cares about. */
 export type JsonRpcBody = {
@@ -34,10 +34,10 @@ export type CallMcpOptions = {
   method: string;
   params?: unknown;
   /**
-   * Extra headers (for instance `Authorization: Bearer …`). Never logged and
-   * never stored. The caller composes the scheme: what arrives here is the
-   * complete header value, not the bare credential.
-   */
+  Extra headers (for instance `Authorization: Bearer …`). Never logged and
+  never stored. The caller composes the scheme: what arrives here is the
+  complete header value, not the bare credential.
+  */
   headers?: Record<string, string>;
   fetchImpl?: typeof fetch;
   /** For cancelling from the interface and for the client-side timeout. */
@@ -60,15 +60,15 @@ export type McpResponse = {
 };
 
 /**
- * What kind of result this is.
- *
- * - `ok`: the server did what it was asked.
- * - `transport`: there was no JSON-RPC response (HTTP != 2xx, or an unreadable
- *   body).
- * - `rpc`: there was a response and it carries `error` (unknown method,
- *   invalid params…).
- * - `tool`: the tool ran and failed (`result.isError`). Arrives as HTTP 200.
- */
+What kind of result this is.
+
+- `ok`: the server did what it was asked.
+- `transport`: there was no JSON-RPC response (HTTP != 2xx, or an unreadable
+  body).
+- `rpc`: there was a response and it carries `error` (unknown method,
+  invalid params…).
+- `tool`: the tool ran and failed (`result.isError`). Arrives as HTTP 200.
+*/
 export type McpOutcome = "ok" | "transport" | "rpc" | "tool";
 
 /** The verdict on a response, with the protocol datum that justifies it. */
@@ -110,16 +110,16 @@ function byteLength(text: string): number {
 }
 
 /**
- * Sends a JSON-RPC method to the MCP endpoint.
- *
- * It only rejects when the request never completes: a network failure, or a
- * cancellation (`AbortError`). A server that answers 400, or 200 with an error
- * inside, returns an ordinary `McpResponse` — looking at it is `classifyMcp`'s
- * job.
- *
- * @param opts The call's endpoint, method, parameters and headers.
- * @returns The response with its code, body, size and duration.
- */
+Sends a JSON-RPC method to the MCP endpoint.
+
+It only rejects when the request never completes: a network failure, or a
+cancellation (`AbortError`). A server that answers 400, or 200 with an error
+inside, returns an ordinary `McpResponse` — looking at it is `classifyMcp`'s
+job.
+
+@param opts The call's endpoint, method, parameters and headers.
+@returns The response with its code, body, size and duration.
+*/
 export async function callMcp(opts: CallMcpOptions): Promise<McpResponse> {
   const doFetch = opts.fetchImpl ?? fetch;
   const started = Date.now();
@@ -171,15 +171,15 @@ function firstContentText(result: Record<string, unknown> | undefined): string {
 }
 
 /**
- * Decides what kind a response is.
- *
- * The order matters: transport first (with no JSON-RPC there is nothing else to
- * look at), then the envelope's `error`, and only last the tool's `isError`,
- * which is the one that used to slip through as a success.
- *
- * @param res The response `callMcp` returned.
- * @returns The result's kind, with the server's code and message.
- */
+Decides what kind a response is.
+
+The order matters: transport first (with no JSON-RPC there is nothing else to
+look at), then the envelope's `error`, and only last the tool's `isError`,
+which is the one that used to slip through as a success.
+
+@param res The response `callMcp` returned.
+@returns The result's kind, with the server's code and message.
+*/
 export function classifyMcp(res: McpResponse): McpVerdict {
   if (!res.ok) {
     return {
@@ -215,15 +215,15 @@ export function classifyMcp(res: McpResponse): McpVerdict {
 export type ListedItems = { kind: string; count: number };
 
 /**
- * Counts what a listing method returned.
- *
- * It is what makes it possible to say "0 resources" instead of leaving a `[]`
- * on screen that the visitor cannot tell is correct or broken.
- *
- * @param body The parsed JSON-RPC body.
- * @returns What was listed and how many items, or `undefined` when it was not
- *   a listing.
- */
+Counts what a listing method returned.
+
+It is what makes it possible to say "0 resources" instead of leaving a `[]`
+on screen that the visitor cannot tell is correct or broken.
+
+@param body The parsed JSON-RPC body.
+@returns What was listed and how many items, or `undefined` when it was not
+  a listing.
+*/
 export function listedItems(
   body: JsonRpcBody | undefined,
 ): ListedItems | undefined {

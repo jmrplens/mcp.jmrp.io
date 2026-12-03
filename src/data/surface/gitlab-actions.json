@@ -4,9 +4,9 @@
     "resourceUri": "gitlab://tools",
     "surface": "dynamic",
     "uriTemplate": "gitlab://tools/{id}",
-    "sourceVersion": "3.4.0",
-    "entryCount": 978,
-    "actionCount": 977,
+    "sourceVersion": "3.8.0",
+    "entryCount": 981,
+    "actionCount": 980,
     "visibleTools": [
       {
         "name": "gitlab_execute_action",
@@ -23,13 +23,13 @@
     ],
     "ttlMs": 300000,
     "cacheScope": "private",
-    "generatedAt": "2026-11-01T17:58:13Z"
+    "generatedAt": "2026-11-26T08:20:38Z"
   },
   "domains": [
     {
       "domain": "access",
       "count": 48,
-      "destructiveCount": 9,
+      "destructiveCount": 17,
       "readOnlyCount": 19
     },
     {
@@ -100,14 +100,14 @@
     },
     {
       "domain": "environment",
-      "count": 23,
-      "destructiveCount": 5,
+      "count": 24,
+      "destructiveCount": 6,
       "readOnlyCount": 9
     },
     {
       "domain": "external_status_check",
       "count": 8,
-      "destructiveCount": 1,
+      "destructiveCount": 2,
       "readOnlyCount": 3
     },
     {
@@ -118,8 +118,8 @@
     },
     {
       "domain": "group",
-      "count": 158,
-      "destructiveCount": 31,
+      "count": 160,
+      "destructiveCount": 38,
       "readOnlyCount": 68
     },
     {
@@ -137,7 +137,7 @@
     {
       "domain": "issue",
       "count": 71,
-      "destructiveCount": 8,
+      "destructiveCount": 9,
       "readOnlyCount": 38
     },
     {
@@ -161,7 +161,7 @@
     {
       "domain": "merge_train",
       "count": 4,
-      "destructiveCount": 0,
+      "destructiveCount": 1,
       "readOnlyCount": 3
     },
     {
@@ -191,13 +191,13 @@
     {
       "domain": "pipeline",
       "count": 34,
-      "destructiveCount": 4,
+      "destructiveCount": 6,
       "readOnlyCount": 16
     },
     {
       "domain": "project",
       "count": 146,
-      "destructiveCount": 29,
+      "destructiveCount": 37,
       "readOnlyCount": 60
     },
     {
@@ -215,7 +215,7 @@
     {
       "domain": "runner",
       "count": 36,
-      "destructiveCount": 8,
+      "destructiveCount": 15,
       "readOnlyCount": 14
     },
     {
@@ -275,7 +275,7 @@
     {
       "domain": "user",
       "count": 76,
-      "destructiveCount": 14,
+      "destructiveCount": 19,
       "readOnlyCount": 37
     },
     {
@@ -368,9 +368,9 @@
       "id": "access.deploy_key_add",
       "title": "Deploy Key Add",
       "domain": "access",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Add a new SSH deploy key to a project. Returns: the created deploy key with id, title, fingerprint, can_push, and expiry. See also: access.deploy_key_get, access.deploy_key_list_project, access.deploy_key_enable.",
+      "description": "Add a new SSH deploy key to a project. Requires confirmation. Returns: the created deploy key with id, title, fingerprint, can_push, and expiry. See also: access.deploy_key_get, access.deploy_key_list_project, access.deploy_key_enable.",
       "required_params": [
         {
           "name": "key",
@@ -426,9 +426,9 @@
       "id": "access.deploy_key_enable",
       "title": "Deploy Key Enable",
       "domain": "access",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Enable an existing deploy key for a project. Returns: the enabled deploy key with id, title, fingerprint, and can_push. See also: access.deploy_key_list_all, access.deploy_key_list_project, access.deploy_key_get.",
+      "description": "Enable an existing deploy key for a project. Requires confirmation. Returns: the enabled deploy key with id, title, fingerprint, and can_push. See also: access.deploy_key_list_all, access.deploy_key_list_project, access.deploy_key_get.",
       "required_params": [
         {
           "name": "deploy_key_id",
@@ -860,9 +860,9 @@
       "id": "access.token_group_rotate",
       "title": "Group Access Token Rotate",
       "domain": "access",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Use for GitLab group access tokens: this action rotates a group-scoped API token.",
+      "description": "Rotate a group access token: GitLab revokes it and issues a new token value in one step, so the old token stops working at once. Optionally set a new expiry date. Requires confirmation. Returns: JSON with the rotated access token including the new token value, shown only once. See also: access.token_group_list, access.token_group_revoke.",
       "required_params": [
         {
           "name": "group_id",
@@ -878,9 +878,9 @@
       "id": "access.token_group_rotate_self",
       "title": "Group Access Token Rotate Self",
       "domain": "access",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Use for GitLab group access tokens: this action rotates the group-scoped token that authenticates this request itself, with no token_id parameter.",
+      "description": "Rotate the group access token used for the current request: GitLab revokes it and issues a new value in one step, so this token stops working at once. Requires confirmation. Returns: JSON with the rotated access token including the new token value, shown only once. See also: access.token_group_rotate, access.token_personal_rotate_self.",
       "required_params": [
         {
           "name": "group_id",
@@ -930,9 +930,9 @@
       "id": "access.token_personal_rotate",
       "title": "Personal Access Token Rotate",
       "domain": "access",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Use for GitLab personal access tokens: this action rotates a personal-scoped API token.",
+      "description": "Rotate a personal access token: GitLab revokes it and issues a new token value in one step, so the old token stops working at once. Optionally set a new expiry date. Requires confirmation. Returns: JSON with the rotated access token including the new token value, shown only once. See also: access.token_personal_list, access.token_personal_revoke.",
       "required_params": [
         {
           "name": "token_id",
@@ -944,9 +944,9 @@
       "id": "access.token_personal_rotate_self",
       "title": "Personal Access Token Rotate Self",
       "domain": "access",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Use for GitLab personal access tokens: this action rotates the personal-scoped token that authenticates this request itself, with no token_id parameter."
+      "description": "Rotate the personal access token used for the current request: GitLab revokes it and issues a new value in one step, so this token stops working at once. Requires confirmation. Returns: JSON with the rotated access token including the new token value, shown only once. See also: access.token_personal_rotate, access.token_project_rotate_self."
     },
     {
       "id": "access.token_project_create",
@@ -1024,9 +1024,9 @@
       "id": "access.token_project_rotate",
       "title": "Project Access Token Rotate",
       "domain": "access",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Use for GitLab project access tokens: this action rotates a project-scoped API token.",
+      "description": "Rotate a project access token: GitLab revokes it and issues a new token value in one step, so the old token stops working at once. Optionally set a new expiry date. Requires confirmation. Returns: JSON with the rotated access token including the new token value, shown only once. See also: access.token_project_list, access.token_project_revoke.",
       "required_params": [
         {
           "name": "project_id",
@@ -1042,9 +1042,9 @@
       "id": "access.token_project_rotate_self",
       "title": "Project Access Token Rotate Self",
       "domain": "access",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Use for GitLab project access tokens: this action rotates the project-scoped token that authenticates this request itself, with no token_id parameter.",
+      "description": "Rotate the project access token used for the current request: GitLab revokes it and issues a new value in one step, so this token stops working at once. Requires confirmation. Returns: JSON with the rotated access token including the new token value, shown only once. See also: access.token_project_rotate, access.token_personal_rotate_self.",
       "required_params": [
         {
           "name": "project_id",
@@ -1468,7 +1468,7 @@
       "domain": "branch",
       "destructive": false,
       "read_only": true,
-      "description": "List protected branches and wildcard rules for a project with optional search, ordering, and offset or keyset pagination. Returns: protected rules with push/merge/unprotect access-level arrays and pagination metadata. See also: branch.get_protected, branch.protect, branch.update_protected.",
+      "description": "List protected branches and wildcard rules for a project with optional search, ordering, and offset pagination. Returns: protected rules with push/merge/unprotect access-level arrays and pagination metadata. See also: branch.get_protected, branch.protect, branch.update_protected.",
       "required_params": [
         {
           "name": "project_id",
@@ -1682,7 +1682,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": true,
-      "description": "List a group's CI/CD variables with order_by, sort, and offset or keyset pagination. Returns: each variable's key, value, type, protected/masked/hidden/raw flags, environment scope, description, and pagination metadata. See also: ci_variable.group_get, ci_variable.group_create, ci_variable.group_update.",
+      "description": "List a group's CI/CD variables with order_by, sort, and offset pagination. Returns: each variable's key, value, type, protected/masked/hidden/raw flags, environment scope, description, and pagination metadata. See also: ci_variable.group_get, ci_variable.group_create, ci_variable.group_update.",
       "required_params": [
         {
           "name": "group_id",
@@ -1696,7 +1696,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": false,
-      "description": "Update a group CI/CD variable, selecting an environment-scoped instance via the filter. Returns: the updated variable's key, value, type, protected/masked/hidden/raw flags, environment scope, and description. See also: ci_variable.group_get, ci_variable.group_list, ci_variable.group_delete.",
+      "description": "Update a group CI/CD variable, selecting an environment-scoped instance via the filter. Replacing its value requires confirmation. Returns: the updated variable's key, value, type, protected/masked/hidden/raw flags, environment scope, and description. See also: ci_variable.group_get, ci_variable.group_list, ci_variable.group_delete.",
       "required_params": [
         {
           "name": "group_id",
@@ -1760,7 +1760,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": true,
-      "description": "List instance-level CI/CD variables with order_by, sort, and offset or keyset pagination (admin-only). Returns: each variable's key, value (raw even when masked, because masking redacts CI job logs, not this API), type, protected/masked/raw flags, description, and pagination metadata. See also: ci_variable.instance_get, ci_variable.instance_create, ci_variable.instance_update, ci_variable.instance_delete."
+      "description": "List instance-level CI/CD variables with order_by, sort, and offset pagination (admin-only). Returns: each variable's key, value (raw even when masked, because masking redacts CI job logs, not this API), type, protected/masked/raw flags, description, and pagination metadata. See also: ci_variable.instance_get, ci_variable.instance_create, ci_variable.instance_update, ci_variable.instance_delete."
     },
     {
       "id": "ci_variable.instance_update",
@@ -1768,7 +1768,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": false,
-      "description": "Update an instance-level CI/CD variable by key, with type and protected/masked/raw flags (admin-only). Returns: the updated variable's key, value (raw even when masked, because masking redacts CI job logs, not this API), type, protected/masked/raw flags, and description. See also: ci_variable.instance_get, ci_variable.instance_list, ci_variable.instance_delete.",
+      "description": "Update an instance-level CI/CD variable by key, with type and protected/masked/raw flags (admin-only). Replacing its value requires confirmation. Returns: the updated variable's key, value (raw even when masked, because masking redacts CI job logs, not this API), type, protected/masked/raw flags, and description. See also: ci_variable.instance_get, ci_variable.instance_list, ci_variable.instance_delete.",
       "required_params": [
         {
           "name": "key",
@@ -1782,7 +1782,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": true,
-      "description": "List a project's CI/CD variables with order_by, sort, and offset or keyset pagination. Returns: each variable's key, type, protected/masked/hidden/raw flags, environment scope, description, and pagination metadata. See also: ci_variable.get, ci_variable.create, ci_variable.update.",
+      "description": "List a project's CI/CD variables with order_by, sort, and offset pagination. Returns: each variable's key, type, protected/masked/hidden/raw flags, environment scope, description, and pagination metadata. See also: ci_variable.get, ci_variable.create, ci_variable.update.",
       "required_params": [
         {
           "name": "project_id",
@@ -1796,7 +1796,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": false,
-      "description": "Update a CI/CD variable, selecting an environment-scoped instance via the filter. Returns: the updated variable's key, value (redacted when masked or hidden), type, protected/masked/hidden/raw flags, environment scope, and description. See also: ci_variable.get, ci_variable.list, ci_variable.delete.",
+      "description": "Update a CI/CD variable, selecting an environment-scoped instance via the filter. Replacing its value requires confirmation. Returns: the updated variable's key, value (redacted when masked or hidden), type, protected/masked/hidden/raw flags, environment scope, and description. See also: ci_variable.get, ci_variable.list, ci_variable.delete.",
       "required_params": [
         {
           "name": "key",
@@ -2120,7 +2120,7 @@
       "domain": "environment",
       "destructive": false,
       "read_only": true,
-      "description": "List deployments in a project with environment, status, and date filters plus offset or keyset pagination. Returns: matching deployments with ref, sha, status, user, environment, and deployable (CI job) objects, and pagination metadata. See also: environment.deployment_get, environment.list, pipeline.get.",
+      "description": "List deployments in a project with environment, status, and date filters plus offset pagination. Returns: matching deployments with ref, sha, status, user, environment, and deployable (CI job) objects, and pagination metadata. See also: environment.deployment_get, environment.list, pipeline.get.",
       "required_params": [
         {
           "name": "project_id",
@@ -2134,7 +2134,7 @@
       "domain": "environment",
       "destructive": false,
       "read_only": true,
-      "description": "List the merge requests associated with a deployment, with merge-request filtering (state, approval, author, assignee, draft, created date) and offset or keyset pagination. Returns: matching merge requests with full metadata (author, assignees, reviewers, labels, milestone, pipelines, time stats, timestamps) and pagination metadata. See also: merge_request.get, merge_request.list, environment.deployment_list.",
+      "description": "List the merge requests associated with a deployment, with merge-request filtering (state, approval, author, assignee, draft, created date) and offset pagination. Returns: matching merge requests with full metadata (author, assignees, reviewers, labels, milestone, pipelines, time stats, timestamps) and pagination metadata. See also: merge_request.get, merge_request.list, environment.deployment_list.",
       "required_params": [
         {
           "name": "deployment_id",
@@ -2314,7 +2314,7 @@
       "domain": "environment",
       "destructive": false,
       "read_only": true,
-      "description": "List protected environments in a project with order_by/sort and offset or keyset pagination. Returns: protected environments with their deploy access levels, required approval count, approval rules, and pagination metadata. See also: environment.protected_get, environment.protected_protect, environment.list.",
+      "description": "List protected environments in a project with order_by/sort and offset pagination. Returns: protected environments with their deploy access levels, required approval count, approval rules, and pagination metadata. See also: environment.protected_get, environment.protected_protect, environment.list.",
       "required_params": [
         {
           "name": "project_id",
@@ -2399,6 +2399,24 @@
       ]
     },
     {
+      "id": "environment.stop_stale",
+      "title": "Environment Stop Stale",
+      "domain": "environment",
+      "destructive": true,
+      "read_only": false,
+      "description": "Stop every environment of a project last modified or deployed to before a time, protected environments excepted, and the stops run in the background. Returns: the request's status and GitLab's message. See also: environment.list, environment.stop, environment.delete.",
+      "required_params": [
+        {
+          "name": "before",
+          "type": "string"
+        },
+        {
+          "name": "project_id",
+          "type": "string|integer"
+        }
+      ]
+    },
+    {
       "id": "environment.update",
       "title": "Environment Update",
       "domain": "environment",
@@ -2420,9 +2438,9 @@
       "id": "external_status_check.create_project",
       "title": "Create Project External Status Check",
       "domain": "external_status_check",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Create an external status check service for a project. Returns: the created check with id, name, external_url, hmac, and protected branches. See also: external_status_check.list_project, external_status_check.update_project, external_status_check.delete_project.",
+      "description": "Create an external status check service for a project. Requires confirmation. Returns: the created check with id, name, external_url, hmac, and protected branches. See also: external_status_check.list_project, external_status_check.update_project, external_status_check.delete_project.",
       "required_params": [
         {
           "name": "external_url",
@@ -2560,7 +2578,7 @@
       "domain": "external_status_check",
       "destructive": false,
       "read_only": false,
-      "description": "Update a project external status check service. Returns: the updated check with id, name, external_url, hmac, and protected branches. See also: external_status_check.list_project, external_status_check.create_project, external_status_check.delete_project.",
+      "description": "Update a project external status check service. Sending external_url or shared_secret requires confirmation. Returns: the updated check with id, name, external_url, hmac, and protected branches. See also: external_status_check.list_project, external_status_check.create_project, external_status_check.delete_project.",
       "required_params": [
         {
           "name": "check_id",
@@ -2722,7 +2740,7 @@
       "domain": "feature_flags",
       "destructive": false,
       "read_only": true,
-      "description": "List feature flag user lists for a project with search, ordering, and offset or keyset pagination. Returns: each list's id, iid, project_id, name, user_xids, created_at, updated_at, plus pagination metadata. See also: feature_flags.ff_user_list_get, feature_flags.ff_user_list_create.",
+      "description": "List feature flag user lists for a project with search, ordering, and offset pagination. Returns: each list's id, iid, project_id, name, user_xids, created_at, updated_at, plus pagination metadata. See also: feature_flags.ff_user_list_get, feature_flags.ff_user_list_create.",
       "required_params": [
         {
           "name": "project_id",
@@ -2794,9 +2812,9 @@
       "id": "group.archive",
       "title": "Group Archive",
       "domain": "group",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Archive a GitLab group, making it and its projects read-only in GitLab. Returns: a success confirmation. See also: group.unarchive, group.get, group.update.",
+      "description": "Archive a GitLab group, making it and its projects read-only in GitLab. Requires confirmation. Returns: a success confirmation. See also: group.unarchive, group.get, group.update.",
       "required_params": [
         {
           "name": "group_id",
@@ -3614,7 +3632,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": false,
-      "description": "Create a new list (column) on a group issue board from a group label. Returns: the created list with its label and scope. See also: group.group_board_get_list, group.group_board_update_list, group.group_board_delete_list.",
+      "description": "Create a new list (column) on a group issue board scoped to a group label, or on Premium and Ultimate to an assignee, milestone, or iteration. Returns: the created list with its scope and position. See also: group.group_board_get_list, group.group_board_update_list, group.group_board_delete_list.",
       "required_params": [
         {
           "name": "board_id",
@@ -3623,10 +3641,6 @@
         {
           "name": "group_id",
           "type": "string|integer"
-        },
-        {
-          "name": "label_id",
-          "type": "integer"
         }
       ]
     },
@@ -4279,6 +4293,24 @@
       ]
     },
     {
+      "id": "group.group_upload",
+      "title": "Group Markdown Upload",
+      "domain": "group",
+      "destructive": false,
+      "read_only": false,
+      "description": "Upload a file (via local file_path or base64 content) to a group's Markdown attachments store. Returns: the upload's id, alt text, relative and full URLs, full path, and a Markdown embed reference. See also: group.group_upload_list, group.group_upload_delete_by_id, group.get.",
+      "required_params": [
+        {
+          "name": "filename",
+          "type": "string"
+        },
+        {
+          "name": "group_id",
+          "type": "string|integer"
+        }
+      ]
+    },
+    {
       "id": "group.group_upload_delete_by_id",
       "title": "Delete Group Markdown Upload By ID",
       "domain": "group",
@@ -4324,7 +4356,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List all Markdown uploads in a group. Returns: each upload's id, filename, size, creation time, and uploader (id, username, name, state, avatar, web URL), plus pagination metadata. See also: group.group_upload_delete_by_id, group.group_upload_delete_by_secret, group.get.",
+      "description": "List all Markdown uploads in a group. Returns: each upload's id, filename, size, creation time, and uploader (id, username, name, state, avatar, web URL), plus pagination metadata. See also: group.group_upload, group.group_upload_delete_by_id, group.group_upload_delete_by_secret, group.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -4336,9 +4368,9 @@
       "id": "group.hook_add",
       "title": "Group Hook Add",
       "domain": "group",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Create a webhook on a GitLab group. Returns: the created hook with URL, enabled events, and SSL/header metadata. See also: group.hook_list, group.hook_get, group.hook_delete.",
+      "description": "Create a webhook on a GitLab group. Requires confirmation. Returns: the created hook with URL, enabled events, and SSL/header metadata. See also: group.hook_list, group.hook_get, group.hook_delete.",
       "required_params": [
         {
           "name": "group_id",
@@ -4418,7 +4450,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": false,
-      "description": "Update a GitLab group webhook. Returns: the updated hook with URL, enabled events, and SSL/header metadata. See also: group.hook_list, group.hook_get, group.hook_delete.",
+      "description": "Update a GitLab group webhook. Pointing it at another URL or replacing a secret requires confirmation. Returns: the updated hook with URL, enabled events, and SSL/header metadata. See also: group.hook_list, group.hook_get, group.hook_delete.",
       "required_params": [
         {
           "name": "group_id",
@@ -4490,7 +4522,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": false,
-      "description": "Set a custom header on a GitLab group webhook. Returns: a success confirmation. See also: group.hook_delete_custom_header, group.hook_get.",
+      "description": "Set a custom header on a GitLab group webhook. Replacing a header the webhook already has requires confirmation. Returns: a success confirmation. See also: group.hook_delete_custom_header, group.hook_get.",
       "required_params": [
         {
           "name": "group_id",
@@ -4516,7 +4548,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": false,
-      "description": "Set a URL variable on a GitLab group webhook. Returns: a success confirmation. See also: group.hook_delete_url_variable, group.hook_get.",
+      "description": "Set a URL variable on a GitLab group webhook. Replacing a variable the webhook already has requires confirmation. Returns: a success confirmation. See also: group.hook_delete_url_variable, group.hook_get.",
       "required_params": [
         {
           "name": "group_id",
@@ -4578,7 +4610,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List issues across a group. Returns: matching issues from projects in the group with pagination metadata. See also: issue.list, group.get, search.issues.",
+      "description": "List issues across a group. Returns: matching issues from the group's projects that are not archived, with pagination metadata. See also: issue.list, group.get, search.issues.",
       "required_params": [
         {
           "name": "group_id",
@@ -4778,7 +4810,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List group-level protected branches with search and offset or keyset pagination. Returns: protected branches with push, merge, and unprotect access levels (access_level, access_level_description, user_id, group_id, member_role_id, member_role_name), force-push and code-owner-approval flags, plus pagination metadata. See also: group.protected_branch_get, group.protected_branch_protect, group.get.",
+      "description": "List group-level protected branches with search and offset pagination. Returns: protected branches with push, merge, and unprotect access levels (access_level, access_level_description, user_id, group_id, member_role_id, member_role_name), force-push and code-owner-approval flags, plus pagination metadata. See also: group.protected_branch_get, group.protected_branch_protect, group.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -4864,7 +4896,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List group-level protected environments with order_by/sort and offset or keyset pagination. Returns: group protected environments with their deploy access levels, required approval count, approval rules, and pagination metadata. See also: group.protected_env_get, group.protected_env_protect, group.get.",
+      "description": "List group-level protected environments with order_by/sort and offset pagination. Returns: group protected environments with their deploy access levels, required approval count, approval rules, and pagination metadata. See also: group.protected_env_get, group.protected_env_protect, group.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -4964,7 +4996,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": false,
-      "description": "Edit a GitLab group's push rules. Returns: the updated push-rule configuration. See also: group.push_rule_get, group.push_rule_add.",
+      "description": "Edit a GitLab group's push rules. Relaxing a rule requires confirmation. Returns: the updated push-rule configuration. See also: group.push_rule_get, group.push_rule_add.",
       "required_params": [
         {
           "name": "group_id",
@@ -4992,7 +5024,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List releases across all projects in a group with pagination, ordering, and keyset support. Returns: tag names, release names, dates, author, commit, assets, milestones, evidences, and _links per release. See also: group.get, release.list, release.get.",
+      "description": "List releases across all projects in a group with ordering and offset pagination. Returns: tag names, release names, dates, author, commit, assets, milestones, evidences, and _links per release. See also: group.get, release.list, release.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -5092,7 +5124,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List SAML SSO-provisioned users of a top-level GitLab group, with keyset pagination. Returns: matching users with full profile (id, username, name, state, email, identities, scim_identities, custom_attributes, created_by) plus pagination metadata. See also: group.saml_link_list, group.members, group.get.",
+      "description": "List SAML SSO-provisioned users of a top-level GitLab group, with offset pagination. Returns: matching users with full profile (id, username, name, state, email, identities, scim_identities, custom_attributes, created_by) plus pagination metadata. See also: group.saml_link_list, group.members, group.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -5266,9 +5298,9 @@
       "id": "group.service_account_pat_rotate",
       "title": "Group Service Account Pat Rotate",
       "domain": "group",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Rotate a group service account's personal access token: revokes the supplied token_id and issues a replacement in one step (all tiers, Owner role).\nReturns: the new personal access token object (id, name, scopes, active, revoked, created_at, expires_at, and the one-time token value, which must be captured immediately because it is not retrievable later).\nSee also: group.service_account_pat_create, group.service_account_pat_revoke, group.service_account_pat_list.",
+      "description": "Rotate a group service account's personal access token: revokes the supplied token_id and issues a replacement in one step (all tiers, Owner role). Requires confirmation.\nReturns: the new personal access token object (id, name, scopes, active, revoked, created_at, expires_at, and the one-time token value, which must be captured immediately because it is not retrievable later).\nSee also: group.service_account_pat_create, group.service_account_pat_revoke, group.service_account_pat_list.",
       "required_params": [
         {
           "name": "group_id",
@@ -5325,12 +5357,30 @@
       ]
     },
     {
+      "id": "group.shared_project_delete",
+      "title": "Group Shared Project Delete",
+      "domain": "group",
+      "destructive": true,
+      "read_only": false,
+      "description": "Remove a project shared with a GitLab group, from the group's side. Returns: a success confirmation. See also: group.shared_projects, project.delete_shared_group, project.share_with_group, group.get.",
+      "required_params": [
+        {
+          "name": "group_id",
+          "type": "string|integer"
+        },
+        {
+          "name": "project_id",
+          "type": "integer"
+        }
+      ]
+    },
+    {
       "id": "group.shared_projects",
       "title": "Group Shared Projects List",
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List projects shared with a GitLab group. Returns: compact project rows with names and paths, web and clone URLs, visibility, default branch, topics, star and fork counts, archived status, and created and last-activity times. See also: group.projects, group.shared_with, group.get.",
+      "description": "List projects shared with a GitLab group. Returns: compact project rows with names and paths, web and clone URLs, visibility, default branch, topics, star and fork counts, archived status, and created and last-activity times. See also: group.projects, group.shared_project_delete, group.shared_with, group.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -5356,9 +5406,9 @@
       "id": "group.ssh_cert_create",
       "title": "Create Group SSH Certificate",
       "domain": "group",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Register a new SSH CA certificate on a group from a CA public key and title. Returns: the created certificate's id, title, public key, and creation timestamp. See also: group.ssh_cert_list, group.ssh_cert_delete, group.get.",
+      "description": "Register a new SSH CA certificate on a group from a CA public key and title. Requires confirmation. Returns: the created certificate's id, title, public key, and creation timestamp. See also: group.ssh_cert_list, group.ssh_cert_delete, group.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -5398,7 +5448,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List the SSH CA certificates registered on a group. Returns: each certificate's id, title, public key, and creation timestamp, with offset/keyset pagination. See also: group.ssh_cert_create, group.ssh_cert_delete, group.get.",
+      "description": "List the SSH CA certificates registered on a group. Returns: each certificate's id, title, public key, and creation timestamp, with offset pagination. See also: group.ssh_cert_create, group.ssh_cert_delete, group.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -5424,9 +5474,9 @@
       "id": "group.transfer",
       "title": "Group Transfer",
       "domain": "group",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Transfer a GitLab group under a new parent (or to top level), waiting up to 45 seconds for GitLab to apply the move. Returns: the group under its new parent, or with transfer_queued set and its current parent when GitLab has not applied the move yet, or an error when GitLab reports the move failed, with GitLab's reason from 19.5. See also: group.transfer_locations, group.get, group.subgroups.",
+      "description": "Transfer a GitLab group under a new parent (or to top level), waiting up to 45 seconds for GitLab to apply the move. Requires confirmation. Returns: the group under its new parent, or with transfer_queued set and its current parent when GitLab has not applied the move yet, or an error when GitLab reports the move failed, with GitLab's reason from 19.5. See also: group.transfer_locations, group.get, group.subgroups.",
       "required_params": [
         {
           "name": "group_id",
@@ -5452,9 +5502,9 @@
       "id": "group.transfer_project",
       "title": "Group Transfer Project",
       "domain": "group",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Transfer a project into a GitLab group namespace (administrators only). Returns: the destination group's metadata, not the project's. See also: group.transfer_locations, group.get, group.projects.",
+      "description": "Transfer a project into a GitLab group namespace (administrators only). Requires confirmation. Returns: the destination group's metadata, not the project's. See also: group.transfer_locations, group.get, group.projects.",
       "required_params": [
         {
           "name": "group_id",
@@ -5898,7 +5948,7 @@
       "domain": "issue",
       "destructive": false,
       "read_only": true,
-      "description": "List discussion threads on an issue with ordering and keyset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state) and pagination metadata. See also: issue.discussion_get, issue.discussion_create, issue.get, issue.note_list.",
+      "description": "List discussion threads on an issue with ordering and offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state) and pagination metadata. See also: issue.discussion_get, issue.discussion_create, issue.get, issue.note_list.",
       "required_params": [
         {
           "name": "issue_iid",
@@ -6470,7 +6520,7 @@
       "domain": "issue",
       "destructive": false,
       "read_only": true,
-      "description": "List issues across projects: only the ones the caller created when scope is omitted, since GitLab defaults to scope=created_by_me, and every issue the caller can see with scope=all. Returns: the matching issues with project context and pagination metadata. See also: issue.list, issue.list_group, search.issues."
+      "description": "List issues across projects that are not archived: only the ones the caller created when scope is omitted, since GitLab defaults to scope=created_by_me, and every one the caller can see with scope=all, which GitLab.com may refuse on this list (if it does, pass scope=created_by_me or scope=assigned_to_me, or list a group's or a project's issues). An archived project's issues are listed by project. Returns: the matching issues with project context and pagination metadata. See also: issue.list, issue.list_group, search.issues."
     },
     {
       "id": "issue.list_group",
@@ -6478,7 +6528,7 @@
       "domain": "issue",
       "destructive": false,
       "read_only": true,
-      "description": "List issues across a group and its subgroups and projects. Use when work is scoped to a group rather than a single project.",
+      "description": "List issues across a group and its subgroups and projects. Use when work is scoped to a group rather than a single project. GitLab leaves out the issues of archived projects and this action cannot ask for them, so list an archived project's issues with issue.list.",
       "required_params": [
         {
           "name": "group_id",
@@ -6491,9 +6541,9 @@
       "id": "issue.move",
       "title": "Issue Move",
       "domain": "issue",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Move an issue to another project. Returns: the issue in its new project. See also: issue.get, issue.update.",
+      "description": "Move an issue to another project. Requires confirmation. Returns: the issue in its new project. See also: issue.get, issue.update.",
       "required_params": [
         {
           "name": "issue_iid",
@@ -6737,7 +6787,7 @@
       "domain": "issue",
       "destructive": false,
       "read_only": true,
-      "description": "Get global issue count statistics: of the issues the caller created when scope is omitted, since GitLab defaults to scope=created_by_me, and of every issue the caller can see with scope=all. Returns: a statistics object with nested counts (all, opened, closed). See also: issue.statistics_get_group, issue.statistics_get_project, issue.list."
+      "description": "Get global issue count statistics: of the issues the caller created when scope is omitted, since GitLab defaults to scope=created_by_me, and of every issue the caller can see with scope=all, which GitLab.com may refuse here (if it does, pass scope=created_by_me or scope=assigned_to_me, or count a group's or a project's issues). Returns: a statistics object with nested counts (all, opened, closed). See also: issue.statistics_get_group, issue.statistics_get_project, issue.list."
     },
     {
       "id": "issue.statistics_get_group",
@@ -6867,7 +6917,7 @@
       "domain": "issue",
       "destructive": false,
       "read_only": false,
-      "description": "Update issue fields. To close or reopen an issue with issue.update, set params.state_event to close or reopen. Dynamic execute also accepts issue.close and issue.reopen aliases that fill state_event automatically.",
+      "description": "Update issue fields. To close or reopen an issue with issue.update, set params.state_event to close or reopen. Dynamic execute also accepts issue.close and issue.reopen aliases that fill state_event automatically. epic_id 0 takes the issue out of its epic and requires confirm=true (or an approved elicitation prompt). assignee_ids [], an assignee_ids list that begins with 0, or assignee_id 0 removes every assignee and requires confirm=true unless the issue has none.",
       "required_params": [
         {
           "name": "issue_iid",
@@ -7291,7 +7341,7 @@
       "domain": "job",
       "destructive": false,
       "read_only": true,
-      "description": "List CI jobs for one pipeline with status filters, keyset pagination, and ordering. Returns: job summaries with status, stage, ref, and pipeline association. See also: job.get, job.trace, pipeline.get.",
+      "description": "List CI jobs for one pipeline, newest first, with status filters, retried jobs on request, and pagination. Returns: job summaries with status, stage, ref, and pipeline association. See also: job.get, job.trace, pipeline.get.",
       "required_params": [
         {
           "name": "pipeline_id",
@@ -7327,7 +7377,7 @@
       "domain": "job",
       "destructive": false,
       "read_only": true,
-      "description": "List CI jobs in one project with filters, keyset pagination, and ordering. Returns: job summaries, status, stage, ref, and pipeline associations. See also: job.get, job.trace, pipeline.get.",
+      "description": "List CI jobs in one project, newest first and retried jobs included, with status filters and keyset pagination. Returns: job summaries, status, stage, ref, and pipeline associations. See also: job.get, job.trace, pipeline.get.",
       "required_params": [
         {
           "name": "project_id",
@@ -7381,7 +7431,7 @@
       "required_params": [
         {
           "name": "project_id",
-          "type": "string|integer"
+          "type": "integer"
         },
         {
           "name": "target_group_id",
@@ -7399,7 +7449,7 @@
       "required_params": [
         {
           "name": "project_id",
-          "type": "string|integer"
+          "type": "integer"
         },
         {
           "name": "target_project_id",
@@ -7477,7 +7527,7 @@
       "required_params": [
         {
           "name": "project_id",
-          "type": "string|integer"
+          "type": "integer"
         },
         {
           "name": "target_group_id",
@@ -7495,7 +7545,7 @@
       "required_params": [
         {
           "name": "project_id",
-          "type": "string|integer"
+          "type": "integer"
         },
         {
           "name": "target_project_id",
@@ -8735,9 +8785,9 @@
       "id": "merge_train.add",
       "title": "Add Merge Request To Merge Train",
       "domain": "merge_train",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Add a merge request to a merge train. Returns: the resulting merge train entries with the merge request, user, pipeline, target branch, status, and duration. See also: merge_train.get, merge_train.list_branch, merge_train.list_project.",
+      "description": "Add a merge request to a merge train. Requires confirmation. Returns: the resulting merge train entries with the merge request, user, pipeline, target branch, status, and duration. See also: merge_train.get, merge_train.list_branch, merge_train.list_project.",
       "required_params": [
         {
           "name": "merge_request_iid",
@@ -8929,7 +8979,7 @@
       "domain": "mr_review",
       "destructive": false,
       "read_only": true,
-      "description": "List discussion threads on a merge request with ordering and keyset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state, diff position) and pagination metadata. See also: mr_review.discussion_get, mr_review.discussion_create, merge_request.get, mr_review.note_list.",
+      "description": "List discussion threads on a merge request with ordering and offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state, diff position) and pagination metadata. See also: mr_review.discussion_get, mr_review.discussion_create, merge_request.get, mr_review.note_list.",
       "required_params": [
         {
           "name": "merge_request_iid",
@@ -9175,7 +9225,7 @@
       "domain": "mr_review",
       "destructive": false,
       "read_only": false,
-      "description": "Update a pending draft note's body or position. Returns: the updated draft note. See also: mr_review.draft_note_get, mr_review.draft_note_publish.",
+      "description": "Update a pending draft note's body, position or both, keeping the one left out. Returns: the updated draft note. See also: mr_review.draft_note_get, mr_review.draft_note_publish.",
       "required_params": [
         {
           "name": "merge_request_iid",
@@ -9189,6 +9239,20 @@
           "name": "project_id",
           "type": "string|integer"
         }
+      ],
+      "required_params_any_of": [
+        [
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ],
+        [
+          {
+            "name": "position",
+            "type": "object"
+          }
+        ]
       ]
     },
     {
@@ -10263,9 +10327,9 @@
       "id": "pipeline.schedule_edit_variable",
       "title": "Pipeline Schedule Edit Variable",
       "domain": "pipeline",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Edit a pipeline schedule variable. Returns: the updated variable with key, value, variable_type, and raw. See also: pipeline.schedule_create_variable, pipeline.schedule_delete_variable.",
+      "description": "Edit a pipeline schedule variable. Requires confirmation. Returns: the updated variable with key, value, variable_type, and raw. See also: pipeline.schedule_create_variable, pipeline.schedule_delete_variable.",
       "required_params": [
         {
           "name": "key",
@@ -10357,9 +10421,9 @@
       "id": "pipeline.schedule_take_ownership",
       "title": "Pipeline Schedule Take Ownership",
       "domain": "pipeline",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Take ownership of a pipeline schedule. Returns: the schedule with the caller as owner. See also: pipeline.schedule_update, pipeline.schedule_run.",
+      "description": "Take ownership of a pipeline schedule. Requires confirmation. Returns: the schedule with the caller as owner. See also: pipeline.schedule_update, pipeline.schedule_run.",
       "required_params": [
         {
           "name": "project_id",
@@ -10713,9 +10777,9 @@
       "id": "project.archive",
       "title": "Project Archive",
       "domain": "project",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Archive a project, making it read-only in GitLab. Returns: the project with archived set to true. See also: project.unarchive, project.get.",
+      "description": "Archive a project, making it read-only in GitLab. Requires confirmation. Returns: the project with archived set to true. See also: project.unarchive, project.get.",
       "required_params": [
         {
           "name": "project_id",
@@ -11191,7 +11255,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": false,
-      "description": "Schedule an asynchronous project export. Returns: a confirmation message. See also: project.export_status, project.export_download.",
+      "description": "Schedule an asynchronous project export. Uploading it to a URL requires confirmation. Returns: a confirmation message. See also: project.export_status, project.export_download.",
       "required_params": [
         {
           "name": "project_id",
@@ -11245,9 +11309,9 @@
       "id": "project.hook_add",
       "title": "Project Hook Add",
       "domain": "project",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Add a webhook to a project. Returns: the created webhook with id, URL, and enabled events. See also: project.hook_list, project.hook_test.",
+      "description": "Add a webhook to a project. Requires confirmation. Returns: the created webhook with id, URL, and enabled events. See also: project.hook_list, project.hook_test.",
       "required_params": [
         {
           "name": "project_id",
@@ -11327,7 +11391,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": false,
-      "description": "Edit a project webhook. Returns: the updated webhook with URL and enabled events. See also: project.hook_get, project.hook_test.",
+      "description": "Edit a project webhook. Pointing it at another URL or replacing a secret requires confirmation. Returns: the updated webhook with URL and enabled events. See also: project.hook_get, project.hook_test.",
       "required_params": [
         {
           "name": "hook_id",
@@ -11377,7 +11441,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": false,
-      "description": "Set a custom header on a project webhook. Returns: a success confirmation naming the header and webhook. See also: project.hook_delete_custom_header, project.hook_get.",
+      "description": "Set a custom header on a project webhook. Replacing a header the webhook already has requires confirmation. Returns: a success confirmation naming the header and webhook. See also: project.hook_delete_custom_header, project.hook_get.",
       "required_params": [
         {
           "name": "hook_id",
@@ -11403,7 +11467,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": false,
-      "description": "Set a URL variable on a project webhook. Returns: a success confirmation naming the variable and webhook. See also: project.hook_delete_url_variable, project.hook_get.",
+      "description": "Set a URL variable on a project webhook. Replacing a variable the webhook already has requires confirmation. Returns: a success confirmation naming the variable and webhook. See also: project.hook_delete_url_variable, project.hook_get.",
       "required_params": [
         {
           "name": "hook_id",
@@ -11451,7 +11515,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": false,
-      "description": "Import a project from an export archive. Returns: the new project's import status, type, correlation id, any import error, and the relations that failed to import. See also: project.import_status, project.export_download.",
+      "description": "Import a project from an export archive. Overwriting an existing project requires confirmation. Returns: the new project's import status, type, correlation id, any import error, and the relations that failed to import. See also: project.import_status, project.export_download.",
       "required_params": [
         {
           "name": "path",
@@ -11605,9 +11669,9 @@
       "id": "project.integration_set",
       "title": "Set Integration",
       "domain": "project",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Configure (create or update) any project integration by slug, passing the integration's documented parameters in a free-form `config` object. Use this generic action for integrations without a dedicated tool (e.g. slack, harbor, jenkins, google-play, apple-app-store, prometheus, microsoft-teams, mattermost, discord).\n\nCommon slugs: slack, jira, discord, mattermost, microsoft-teams, telegram, datadog, jenkins, harbor, drone-ci, github, emails-on-push, pipelines-email, external-wiki, custom-issue-tracker, matrix, redmine, youtrack, slack-slash-commands, mattermost-slash-commands, google-play, apple-app-store, prometheus, bamboo, buildkite, campfire, confluence, packagist, pivotaltracker, pumble, pushover, teamcity, unify-circuit, webex-teams, zentao, gitlab-slack-application.\n\nThe `config` object is sent verbatim as the request body. See doc/api/integrations.md for the exact fields each integration accepts (for example slack expects `webhook`. Harbor expects `url`, `project_name`, `username`, `password`).\n\nReturns: JSON with the resulting integration details.\n\nSee also: project.integration_get, project.integration_list, project.integration_delete, project.integration_set_jira.",
+      "description": "Configure (create or update) any project integration by slug, passing the integration's documented parameters in a free-form `config` object. Use this generic action for integrations without a dedicated tool (e.g. slack, harbor, jenkins, google-play, apple-app-store, prometheus, microsoft-teams, mattermost, discord).\n\nCommon slugs: slack, jira, discord, mattermost, microsoft-teams, telegram, datadog, jenkins, harbor, drone-ci, github, emails-on-push, pipelines-email, external-wiki, custom-issue-tracker, matrix, redmine, youtrack, slack-slash-commands, mattermost-slash-commands, google-play, apple-app-store, prometheus, bamboo, buildkite, campfire, confluence, packagist, pivotaltracker, pumble, pushover, teamcity, unify-circuit, webex-teams, zentao, gitlab-slack-application.\n\nThe `config` object is sent verbatim as the request body. See doc/api/integrations.md for the exact fields each integration accepts (for example slack expects `webhook`. Harbor expects `url`, `project_name`, `username`, `password`). Requires confirmation.\n\nReturns: JSON with the resulting integration details.\n\nSee also: project.integration_get, project.integration_list, project.integration_delete, project.integration_set_jira.",
       "required_params": [
         {
           "name": "project_id",
@@ -11623,9 +11687,9 @@
       "id": "project.integration_set_group",
       "title": "Set Group Integration",
       "domain": "project",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Configure (create or update) any group integration by slug, passing the integration's documented parameters in a free-form `config` object. Requires Owner role on the group (some integrations require GitLab Premium/Ultimate).\n\nThe `config` object is sent verbatim as the request body. See doc/api/group_integrations.md and doc/api/integrations.md for the per-integration fields.\n\nReturns: JSON with the resulting group integration details.\n\nSee also: project.integration_get_group, project.integration_list_group, project.integration_delete_group.",
+      "description": "Configure (create or update) any group integration by slug, passing the integration's documented parameters in a free-form `config` object. Requires Owner role on the group (some integrations require GitLab Premium/Ultimate).\n\nThe `config` object is sent verbatim as the request body. See doc/api/group_integrations.md and doc/api/integrations.md for the per-integration fields. Requires confirmation.\n\nReturns: JSON with the resulting group integration details.\n\nSee also: project.integration_get_group, project.integration_list_group, project.integration_delete_group.",
       "required_params": [
         {
           "name": "group_id",
@@ -11641,9 +11705,9 @@
       "id": "project.integration_set_group_datadog",
       "title": "Set Group Datadog Integration",
       "domain": "project",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Create or update the Datadog integration on a group. Requires Owner role and GitLab Premium/Ultimate (self-managed EE or GitLab.com). api_key is required on every call, use_inherited_settings=true included. api_url, datadog_env, datadog_service, datadog_site, datadog_tags, datadog_ci_visibility and archive_trace_events are optional.\n\nReturns: JSON with the updated Datadog integration details, whose configuration lives in the nested properties object.\n\nSee also: project.integration_get_group_datadog, project.integration_delete_group_datadog.",
+      "description": "Create or update the Datadog integration on a group. Requires Owner role and GitLab Premium/Ultimate (self-managed EE or GitLab.com). api_key is required on every call, use_inherited_settings=true included. api_url, datadog_env, datadog_service, datadog_site, datadog_tags, datadog_ci_visibility and archive_trace_events are optional. Requires confirmation.\n\nReturns: JSON with the updated Datadog integration details, whose configuration lives in the nested properties object.\n\nSee also: project.integration_get_group_datadog, project.integration_delete_group_datadog.",
       "required_params": [
         {
           "name": "api_key",
@@ -11659,9 +11723,9 @@
       "id": "project.integration_set_jira",
       "title": "Set Jira Integration",
       "domain": "project",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Configure the Jira integration for a project. Sets up the connection to a Jira instance with URL, credentials, and event triggers.\n\nReturns: JSON with the configured Jira integration details.\n\nSee also: project.integration_list, project.integration_get.",
+      "description": "Configure the Jira integration for a project. Sets up the connection to a Jira instance with URL, credentials, and event triggers. Requires confirmation.\n\nReturns: JSON with the configured Jira integration details.\n\nSee also: project.integration_list, project.integration_get.",
       "required_params": [
         {
           "name": "password",
@@ -11751,7 +11815,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": true,
-      "description": "List labels in a project with optional search, counts, ancestor-group inclusion, ordering, and offset or keyset pagination. Returns: id, name, color, text_color, description, priority, subscribed, is_project_label, archived, the open/closed issue and open MR counts when with_counts is true, and pagination metadata. See also: project.label_get, project.label_create, issue.list.",
+      "description": "List labels in a project with optional search, counts, ancestor-group inclusion, ordering, and offset pagination. Returns: id, name, color, text_color, description, priority, subscribed, is_project_label, archived, the open/closed issue and open MR counts when with_counts is true, and pagination metadata. See also: project.label_get, project.label_create, issue.list.",
       "required_params": [
         {
           "name": "project_id",
@@ -11763,9 +11827,9 @@
       "id": "project.label_promote",
       "title": "Label Promote",
       "domain": "project",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Promote a project label to a group label, sharing it across the group's projects. Returns: no content on success. Requires group-level Maintainer or higher access. See also: project.label_get, project.label_list, group.group_label_list.",
+      "description": "Promote a project label to a group label, sharing it across the group's projects. Requires confirmation. Returns: no content on success. Requires group-level Maintainer or higher access. See also: project.label_get, project.label_list, group.group_label_list.",
       "required_params": [
         {
           "name": "label_id",
@@ -12089,7 +12153,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": true,
-      "description": "List a project's members (direct plus inherited from parent groups). Returns: each member's id, username, name, state, access level, member role, created_by, seat usage, and web URL. Supports query/user_ids/show_seat_info filtering, order_by/sort, and offset or keyset pagination. See also: project.member_get, project.member_add, project.get.",
+      "description": "List a project's members (direct plus inherited from parent groups). Returns: each member's id, username, name, state, access level, member role, created_by, seat usage, and web URL. Supports query/user_ids/show_seat_info filtering, order_by/sort, and offset pagination. See also: project.member_get, project.member_add, project.get.",
       "required_params": [
         {
           "name": "project_id",
@@ -12519,7 +12583,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": false,
-      "description": "Configure a project's pull mirror. Arming mirror_overwrites_diverged_branches replaces this project's diverged branches with the source's and requires confirmation. Returns: the updated mirror configuration. See also: project.pull_mirror_get, project.start_mirroring.",
+      "description": "Configure a project's pull mirror. Arming mirror_overwrites_diverged_branches replaces each diverged branch the mirror pulls with the source's version and requires confirmation. Returns: the updated mirror configuration. See also: project.pull_mirror_get, project.start_mirroring.",
       "required_params": [
         {
           "name": "project_id",
@@ -12575,7 +12639,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": false,
-      "description": "Edit a project's push rules. Returns: the updated push-rule configuration. See also: project.push_rule_get, project.push_rule_add.",
+      "description": "Edit a project's push rules. Relaxing a rule requires confirmation. Returns: the updated push-rule configuration. See also: project.push_rule_get, project.push_rule_add.",
       "required_params": [
         {
           "name": "project_id",
@@ -12791,9 +12855,9 @@
       "id": "project.service_account_pat_rotate",
       "title": "Project Service Account Pat Rotate",
       "domain": "project",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Rotate a personal access token for a GitLab project service account. Returns: the rotated token record and token value when GitLab returns it. See also: project.service_account_pat_list, project.service_account_pat_revoke.",
+      "description": "Rotate a personal access token for a GitLab project service account. Requires confirmation. Returns: the rotated token record and token value when GitLab returns it. See also: project.service_account_pat_list, project.service_account_pat_revoke.",
       "required_params": [
         {
           "name": "project_id",
@@ -13007,7 +13071,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": false,
-      "description": "Update a project's settings. Returns: the updated project with its current configuration and web URL. See also: project.get, project.archive, project.transfer.",
+      "description": "Update a project's settings. Returns: the updated project with its current configuration and web URL. See also: project.get, project.archive, project.transfer, project.pull_mirror_configure.",
       "required_params": [
         {
           "name": "project_id",
@@ -13271,7 +13335,7 @@
       "domain": "release",
       "destructive": false,
       "read_only": true,
-      "description": "List asset links for a release with offset or keyset pagination. Returns: matching links (id, name, url, direct_asset_url, link_type) and pagination metadata. See also: release.link_get, release.link_create, release.link_create_batch.",
+      "description": "List asset links for a release with offset pagination. Returns: matching links (id, name, url, direct_asset_url, link_type) and pagination metadata. See also: release.link_get, release.link_create, release.link_create_batch.",
       "required_params": [
         {
           "name": "project_id",
@@ -13487,7 +13551,7 @@
       "domain": "repository",
       "destructive": false,
       "read_only": false,
-      "description": "Create a commit with multiple file actions (create/update/delete/move/chmod) on a branch in one call. Returns: the created commit with SHA, title, author/committer, dates, parent IDs, stats, trailers, and web URL. See also: branch.list, repository.tree, repository.commit_get.",
+      "description": "Create a commit with multiple file actions (create/update/delete/move/chmod) on a branch in one call. Creating it with force requires confirmation. Returns: the created commit with SHA, title, author/committer, dates, parent IDs, stats, trailers, and web URL. See also: branch.list, repository.tree, repository.commit_get.",
       "required_params": [
         {
           "name": "actions",
@@ -13627,7 +13691,7 @@
       "domain": "repository",
       "destructive": false,
       "read_only": true,
-      "description": "List discussion threads on a commit with ordering and keyset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state, diff position) and pagination metadata. See also: repository.commit_discussion_get, repository.commit_discussion_create, repository.commit_get.",
+      "description": "List discussion threads on a commit with ordering and offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state, diff position) and pagination metadata. See also: repository.commit_discussion_get, repository.commit_discussion_create, repository.commit_get.",
       "required_params": [
         {
           "name": "commit_sha",
@@ -14224,7 +14288,7 @@
       "domain": "runner",
       "destructive": false,
       "read_only": true,
-      "description": "List registered runner controllers (admin-only, experimental API) with offset or keyset pagination. Returns: controllers with id, description, state, created/updated timestamps, plus pagination metadata. See also: runner.controller_get, runner.controller_create, runner.controller_update."
+      "description": "List registered runner controllers (admin-only, experimental API) with offset pagination. Returns: controllers with id, description, state, created/updated timestamps, plus pagination metadata. See also: runner.controller_get, runner.controller_create, runner.controller_update."
     },
     {
       "id": "runner.controller_scope_add_instance",
@@ -14372,9 +14436,9 @@
       "id": "runner.controller_token_rotate",
       "title": "Runner Controller Token Rotate",
       "domain": "runner",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Rotate a runner controller token (admin-only). Returns: the token with its newly issued one-time secret value and unchanged id. See also: runner.controller_token_get, runner.controller_token_list, runner.controller_token_revoke.",
+      "description": "Rotate a runner controller token (admin-only). Requires confirmation. Returns: the token with its newly issued one-time secret value and unchanged id. See also: runner.controller_token_get, runner.controller_token_list, runner.controller_token_revoke.",
       "required_params": [
         {
           "name": "controller_id",
@@ -14450,9 +14514,9 @@
       "id": "runner.enable_project",
       "title": "Runner Enable Project",
       "domain": "runner",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Assign an existing runner to a project by project_id and runner_id. Returns: the enabled runner. See also: runner.disable_project, runner.list_project.",
+      "description": "Assign an existing runner to a project by project_id and runner_id. Requires confirmation. Returns: the enabled runner. See also: runner.disable_project, runner.list_project.",
       "required_params": [
         {
           "name": "project_id",
@@ -14582,9 +14646,9 @@
       "id": "runner.reset_group_reg_token",
       "title": "Runner Reset Group Reg Token",
       "domain": "runner",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Reset a group's runner registration token by group_id (deprecated). Returns: the new registration token and its expiry. See also: runner.reset_instance_reg_token, runner.reset_project_reg_token.",
+      "description": "Reset a group's runner registration token by group_id (deprecated). Requires confirmation. Returns: the new registration token and its expiry. See also: runner.reset_instance_reg_token, runner.reset_project_reg_token.",
       "required_params": [
         {
           "name": "group_id",
@@ -14596,17 +14660,17 @@
       "id": "runner.reset_instance_reg_token",
       "title": "Runner Reset Instance Reg Token",
       "domain": "runner",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Reset the instance-level runner registration token (deprecated, admin only). Returns: the new registration token and its expiry. See also: runner.reset_group_reg_token, runner.reset_project_reg_token."
+      "description": "Reset the instance-level runner registration token (deprecated, admin only). Requires confirmation. Returns: the new registration token and its expiry. See also: runner.reset_group_reg_token, runner.reset_project_reg_token."
     },
     {
       "id": "runner.reset_project_reg_token",
       "title": "Runner Reset Project Reg Token",
       "domain": "runner",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Reset a project's runner registration token by project_id (deprecated). Returns: the new registration token and its expiry. See also: runner.reset_instance_reg_token, runner.reset_group_reg_token.",
+      "description": "Reset a project's runner registration token by project_id (deprecated). Requires confirmation. Returns: the new registration token and its expiry. See also: runner.reset_instance_reg_token, runner.reset_group_reg_token.",
       "required_params": [
         {
           "name": "project_id",
@@ -14618,9 +14682,9 @@
       "id": "runner.reset_token",
       "title": "Runner Reset Token",
       "domain": "runner",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Reset a runner's authentication token by runner_id. Returns: the new token and its expiry. See also: runner.verify, runner.get.",
+      "description": "Reset a runner's authentication token by runner_id. Requires confirmation. Returns: the new token and its expiry. See also: runner.verify, runner.get.",
       "required_params": [
         {
           "name": "runner_id",
@@ -14632,9 +14696,9 @@
       "id": "runner.reset_token_by_token",
       "title": "Runner Reset Token By Token",
       "domain": "runner",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Reset a runner's authentication token with its current authentication token. Returns: the new token and its expiry. See also: runner.verify, runner.reset_token.",
+      "description": "Reset a runner's authentication token with its current authentication token. Requires confirmation. Returns: the new token and its expiry. See also: runner.verify, runner.reset_token.",
       "required_params": [
         {
           "name": "token",
@@ -15124,7 +15188,7 @@
       "domain": "server",
       "destructive": false,
       "read_only": true,
-      "description": "Check MCP server connectivity, GitLab reachability, and authenticated identity details. Returns: the server and GitLab health diagnostics, with the GitLab version, revision, edition and agent server, and the authenticated user. See also: user.me."
+      "description": "Check MCP server connectivity, GitLab reachability, and authenticated identity details. Returns: the server and GitLab health diagnostics, with the GitLab version, revision, edition, licensed plan (GitLab 19.6 and later) and agent server, and the authenticated user. See also: user.me."
     },
     {
       "id": "snippet.content",
@@ -15288,7 +15352,7 @@
       "domain": "snippet",
       "destructive": false,
       "read_only": true,
-      "description": "List discussion threads on a project snippet with ordering and keyset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state) and pagination metadata. See also: snippet.discussion_get, snippet.discussion_create, snippet.project_get, snippet.note_list.",
+      "description": "List discussion threads on a project snippet with ordering and offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state) and pagination metadata. See also: snippet.discussion_get, snippet.discussion_create, snippet.project_get, snippet.note_list.",
       "required_params": [
         {
           "name": "project_id",
@@ -15934,7 +15998,7 @@
       "domain": "tag",
       "destructive": false,
       "read_only": true,
-      "description": "List protected tags in one project with offset or keyset pagination. Returns: protected tag patterns with their create access levels and pagination metadata. See also: tag.get_protected, tag.protect, tag.list.",
+      "description": "List protected tags in one project with offset pagination. Returns: protected tag patterns with their create access levels and pagination metadata. See also: tag.get_protected, tag.protect, tag.list.",
       "required_params": [
         {
           "name": "project_id",
@@ -16042,7 +16106,7 @@
       "domain": "template",
       "destructive": false,
       "read_only": true,
-      "description": "List available .gitignore templates with order_by, sort, and offset or keyset pagination. Returns: each template's key and name, plus pagination metadata. See also: template.gitignore_get, repository.file_create."
+      "description": "List available .gitignore templates with order_by, sort, and offset pagination. Returns: each template's key and name, plus pagination metadata. See also: template.gitignore_get, repository.file_create."
     },
     {
       "id": "template.license_get",
@@ -16064,7 +16128,7 @@
       "domain": "template",
       "destructive": false,
       "read_only": true,
-      "description": "List available license templates with an optional popular filter, order_by/sort, and offset or keyset pagination. Returns: each template's key, name, nickname, featured flag, source/HTML URLs, description, conditions, permissions, limitations, and content, with pagination metadata. See also: template.license_get, repository.file_create."
+      "description": "List available license templates with an optional popular filter, order_by/sort, and offset pagination. Returns: each template's key, name, nickname, featured flag, source/HTML URLs, description, conditions, permissions, limitations, and content, with pagination metadata. See also: template.license_get, repository.file_create."
     },
     {
       "id": "template.lint",
@@ -16126,7 +16190,7 @@
       "domain": "template",
       "destructive": false,
       "read_only": true,
-      "description": "List project templates of a given template_type with optional id/type filters, order_by/sort, and offset or keyset pagination. Returns: each template's key, name, nickname, popularity, and source/HTML URLs. See also: template.project_template_get, project.create.",
+      "description": "List project templates of a given template_type with optional id/type filters, order_by/sort, and offset pagination. Returns: each template's key, name, nickname, popularity, and source/HTML URLs. See also: template.project_template_get, project.create.",
       "required_params": [
         {
           "name": "project_id",
@@ -16164,9 +16228,9 @@
       "id": "user.add_email",
       "title": "Add Email",
       "domain": "user",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Add an email address to the authenticated user's account. Returns: the created email's ID, address, and confirmation timestamp. See also: user.get_email, user.delete_email, user.add_email_for_user.",
+      "description": "Add an email address to the authenticated user's account. Requires confirmation. Returns: the created email's ID, address, and confirmation timestamp. See also: user.get_email, user.delete_email, user.add_email_for_user.",
       "required_params": [
         {
           "name": "email",
@@ -16178,9 +16242,9 @@
       "id": "user.add_email_for_user",
       "title": "Add Email For User",
       "domain": "user",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Add an email address to a specific user's account (admin only). Returns: the created email's ID, address, and confirmation timestamp. See also: user.emails_for_user, user.delete_email_for_user, user.add_email.",
+      "description": "Add an email address to a specific user's account (admin only). Requires confirmation. Returns: the created email's ID, address, and confirmation timestamp. See also: user.emails_for_user, user.delete_email_for_user, user.add_email.",
       "required_params": [
         {
           "name": "email",
@@ -16228,9 +16292,9 @@
       "id": "user.add_ssh_key",
       "title": "Add SSH Key",
       "domain": "user",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Add an SSH key to the current user. Returns: created key ID, title, usage type, and expiry. See also: user.ssh_keys, user.get_ssh_key, user.delete_ssh_key.",
+      "description": "Add an SSH key to the current user. Requires confirmation. Returns: created key ID, title, usage type, and expiry. See also: user.ssh_keys, user.get_ssh_key, user.delete_ssh_key.",
       "required_params": [
         {
           "name": "key",
@@ -16246,9 +16310,9 @@
       "id": "user.add_ssh_key_for_user",
       "title": "Add SSH Key For User",
       "domain": "user",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Add an SSH key to a specific user. Returns: created key ID, title, usage type, and expiry. Requires admin token. See also: user.ssh_keys_for_user, user.get_ssh_key_for_user, user.delete_ssh_key_for_user.",
+      "description": "Add an SSH key to a specific user. Requires confirmation. Returns: created key ID, title, usage type, and expiry. Requires admin token. See also: user.ssh_keys_for_user, user.get_ssh_key_for_user, user.delete_ssh_key_for_user.",
       "required_params": [
         {
           "name": "key",
@@ -16340,11 +16404,11 @@
       "domain": "user",
       "destructive": false,
       "read_only": true,
-      "description": "List a user's contribution events. Returns: event entries with action, target type/title and link, project, author, timestamp, the push, note or wiki page the event concerns, and its import origin. See also: user.get, user.activities, user.associations_count.",
+      "description": "List a user's contribution events by ID or username. Returns: event entries with action, target type/title and link, project, author, timestamp, the push, note or wiki page the event concerns, and its import origin. See also: user.get, user.activities, user.associations_count.",
       "required_params": [
         {
           "name": "user_id",
-          "type": "integer"
+          "type": "string|integer"
         }
       ]
     },
@@ -16376,16 +16440,26 @@
       "domain": "user",
       "destructive": false,
       "read_only": false,
-      "description": "Create a personal access token for the current user. Returns: token ID, the secret token, scopes, and expiry. See also: user.me, user.create_runner.",
+      "description": "Create a personal access token for the current user, classic or fine-grained. Returns: token ID, the secret token, scopes or granular scopes, and expiry. See also: user.me, user.create_runner.",
       "required_params": [
         {
           "name": "name",
           "type": "string"
-        },
-        {
-          "name": "scopes",
-          "type": "array"
         }
+      ],
+      "required_params_any_of": [
+        [
+          {
+            "name": "scopes",
+            "type": "array"
+          }
+        ],
+        [
+          {
+            "name": "granular_scopes",
+            "type": "array"
+          }
+        ]
       ]
     },
     {
@@ -16394,20 +16468,30 @@
       "domain": "user",
       "destructive": false,
       "read_only": false,
-      "description": "Create an impersonation token for a user with the given scopes and optional expiry. Returns: the new token's id, name, active flag, scopes, revoked flag, created_at, expires_at, and the secret token value (shown once). See also: user.list_impersonation_tokens, user.revoke_impersonation_token, user.create_personal_access_token.",
+      "description": "Create an impersonation token for a user with classic scopes or a fine-grained granular_scopes grant, an optional description and an optional expiry. Returns: the new token's id, name, active flag, scopes or granular scopes, description, revoked flag, created_at, expires_at, and the secret token value (shown once). See also: user.list_impersonation_tokens, user.revoke_impersonation_token, user.create_personal_access_token.",
       "required_params": [
         {
           "name": "name",
           "type": "string"
         },
         {
-          "name": "scopes",
-          "type": "array"
-        },
-        {
           "name": "user_id",
           "type": "integer"
         }
+      ],
+      "required_params_any_of": [
+        [
+          {
+            "name": "scopes",
+            "type": "array"
+          }
+        ],
+        [
+          {
+            "name": "granular_scopes",
+            "type": "array"
+          }
+        ]
       ]
     },
     {
@@ -16416,20 +16500,30 @@
       "domain": "user",
       "destructive": false,
       "read_only": false,
-      "description": "Create a personal access token for a user with the given scopes, optional description, and optional expiry. Returns: the new token's id, name, active flag, scopes, revoked flag, description, user_id, created_at, expires_at, and the secret token value (shown once). See also: access.token_personal_list, access.token_personal_revoke, user.create_impersonation_token.",
+      "description": "Create a personal access token for a user with classic scopes or, from GitLab 19.6, a fine-grained granular_scopes grant, an optional description, and an optional expiry. Returns: the new token's id, name, active flag, scopes or granular scopes, revoked flag, description, user_id, created_at, expires_at, and the secret token value (shown once). See also: access.token_personal_list, access.token_personal_revoke, user.create_impersonation_token.",
       "required_params": [
         {
           "name": "name",
           "type": "string"
         },
         {
-          "name": "scopes",
-          "type": "array"
-        },
-        {
           "name": "user_id",
           "type": "integer"
         }
+      ],
+      "required_params_any_of": [
+        [
+          {
+            "name": "scopes",
+            "type": "array"
+          }
+        ],
+        [
+          {
+            "name": "granular_scopes",
+            "type": "array"
+          }
+        ]
       ]
     },
     {
@@ -16786,11 +16880,11 @@
       "domain": "user",
       "destructive": false,
       "read_only": true,
-      "description": "Get a user's status by ID. Returns: emoji, message, availability, and clear-status time. See also: user.current_user_status, user.set_status, user.get.",
+      "description": "Get a user's status by ID or username. Returns: emoji, message, availability, and clear-status time. See also: user.current_user_status, user.set_status, user.get.",
       "required_params": [
         {
           "name": "user_id",
-          "type": "integer"
+          "type": "string|integer"
         }
       ]
     },
@@ -16903,7 +16997,7 @@
       "domain": "user",
       "destructive": false,
       "read_only": false,
-      "description": "Modify an existing user. Returns: the updated user profile metadata. See also: user.get, user.create, user.delete.",
+      "description": "Modify an existing user. Replacing the password, the email address or the external identity requires confirmation. Returns: the updated user profile metadata. See also: user.get, user.create, user.delete.",
       "required_params": [
         {
           "name": "user_id",
@@ -17087,11 +17181,11 @@
       "domain": "user",
       "destructive": false,
       "read_only": true,
-      "description": "List a specific user's SSH keys. Returns: key summaries with ID, title, fingerprint, usage type, and expiry. See also: user.get_ssh_key_for_user, user.add_ssh_key_for_user, user.delete_ssh_key_for_user.",
+      "description": "List a specific user's SSH keys by ID or username. Returns: key summaries with ID, title, fingerprint, usage type, and expiry. See also: user.get_ssh_key_for_user, user.add_ssh_key_for_user, user.delete_ssh_key_for_user.",
       "required_params": [
         {
           "name": "user_id",
-          "type": "integer"
+          "type": "string|integer"
         }
       ]
     },
@@ -17107,9 +17201,9 @@
       "id": "user.todo_mark_all_done",
       "title": "Todo Mark All Done",
       "domain": "user",
-      "destructive": false,
+      "destructive": true,
       "read_only": false,
-      "description": "Mark all pending to-do items as done. Returns: a confirmation that all items were cleared. See also: user.todo_list, user.todo_mark_done."
+      "description": "Mark all pending to-do items as done. Requires confirmation. Returns: a confirmation that all items were cleared. See also: user.todo_list, user.todo_mark_done."
     },
     {
       "id": "user.todo_mark_done",

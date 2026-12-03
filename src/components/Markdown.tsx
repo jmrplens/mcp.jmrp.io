@@ -1,23 +1,21 @@
-import type { JSX } from "preact";
-
 import type { Block, Inline } from "../lib/md";
 import { parseMarkdown } from "../lib/md";
 
 /**
- * Renders the tree `md.ts` produces as Preact nodes.
- *
- * Everything drawn here is text written by a third party — the Library
- * Genesis mirror, GitLab — so nothing is assembled as HTML: every block comes
- * from JSX and the text goes in as a child, which is how Preact escapes it.
- * `innerHTML` does not appear in this file, and that is the point.
- */
+Renders the tree `md.ts` produces as Preact nodes.
+
+Everything drawn here is text written by a third party — the Library
+Genesis mirror, GitLab — so nothing is assembled as HTML: every block comes
+from JSX and the text goes in as a child, which is how Preact escapes it.
+`innerHTML` does not appear in this file, and that is the point.
+*/
 
 /**
- * Renders the formatted runs of one line.
- *
- * @param props.spans The runs, already parsed.
- * @returns The matching nodes.
- */
+Renders the formatted runs of one line.
+
+@param props.spans The runs, already parsed.
+@returns The matching nodes.
+*/
 function Spans({ spans }: Readonly<{ spans: Inline[] }>) {
   return (
     <>
@@ -57,19 +55,19 @@ function Spans({ spans }: Readonly<{ spans: Inline[] }>) {
 }
 
 /**
- * Renders one block.
- *
- * @param props.block The block to render.
- * @returns The matching node.
- */
+Renders one block.
+
+@param props.block The block to render.
+@returns The matching node.
+*/
 function BlockNode({ block }: Readonly<{ block: Block }>) {
   switch (block.kind) {
     case "heading": {
       // The level comes from a third party's text, so it is clamped to
       // h3..h6: this island lives inside a page that already has its h1 and
       // h2s, and a `#` in a response must not rewrite the page's outline.
-      const Tag =
-        `h${Math.min(6, block.level + 2)}` as keyof JSX.IntrinsicElements;
+      const Tag = `h${Math.min(6, block.level + 2)}` as
+        "h3" | "h4" | "h5" | "h6";
       return (
         <Tag>
           <Spans spans={block.spans} />
@@ -133,16 +131,16 @@ function BlockNode({ block }: Readonly<{ block: Block }>) {
 }
 
 /**
- * Renders a whole Markdown text.
- *
- * `source` is optional so the caller does not have to narrow it. The panel
- * only mounts this when there IS readable text, but that condition lives in a
- * helper, which puts it out of reach of the type checker — taking the
- * undefined here keeps the check honest without a guard at the call site.
- *
- * @param props.source The text exactly as the server sent it.
- * @returns The rendered document, or nothing when there is no text.
- */
+Renders a whole Markdown text.
+
+`source` is optional so the caller does not have to narrow it. The panel
+only mounts this when there IS readable text, but that condition lives in a
+helper, which puts it out of reach of the type checker — taking the
+undefined here keeps the check honest without a guard at the call site.
+
+@param props.source The text exactly as the server sent it.
+@returns The rendered document, or nothing when there is no text.
+*/
 export default function Markdown({ source }: Readonly<{ source?: string }>) {
   if (!source) return null;
   const blocks = parseMarkdown(source);

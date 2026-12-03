@@ -2,17 +2,17 @@ import fs from "node:fs";
 import path from "node:path";
 
 /**
- * Fetch SonarCloud Issues
- *
- * Queries the SonarCloud API for open issues and security hotspots
- * and prints them to the terminal for developer action.
- */
+Fetch SonarCloud Issues
+
+Queries the SonarCloud API for open issues and security hotspots
+and prints them to the terminal for developer action.
+*/
 
 /**
- * Resolve the SonarCloud project key: env var first, then the public
- * `sonar.projectKey` from sonar-project.properties (single source of truth) so
- * local runs work without exporting SONAR_PROJECT_KEY.
- */
+Resolve the SonarCloud project key: env var first, then the public
+`sonar.projectKey` from sonar-project.properties (single source of truth) so
+local runs work without exporting SONAR_PROJECT_KEY.
+*/
 function resolveProjectKey() {
   if (process.env.SONAR_PROJECT_KEY) return process.env.SONAR_PROJECT_KEY;
   try {
@@ -55,12 +55,12 @@ if (!PROJECT_KEY) {
 const PAGE_SIZE = 100;
 
 /**
- * Fetches one page of a SonarCloud search endpoint.
- *
- * @param {string} baseUrl The endpoint, with its query.
- * @param {number} page The 1-based page.
- * @returns {Promise<object>} The parsed body.
- */
+Fetches one page of a SonarCloud search endpoint.
+
+@param {string} baseUrl The endpoint, with its query.
+@param {number} page The 1-based page.
+@returns {Promise<object>} The parsed body.
+*/
 async function fetchPage(baseUrl, page) {
   const separator = baseUrl.includes("?") ? "&" : "?";
   const res = await fetch(`${baseUrl}${separator}ps=${PAGE_SIZE}&p=${page}`, {
@@ -74,15 +74,15 @@ async function fetchPage(baseUrl, page) {
 }
 
 /**
- * Fetches every page of a SonarCloud search endpoint.
- *
- * The first page carries `paging.total`, so the rest are requested at once
- * rather than one after another.
- *
- * @param {string} baseUrl The endpoint, with its query.
- * @param {string} dataKey The array to collect (`issues`, `hotspots`).
- * @returns {Promise<object[]>} Every item, in page order.
- */
+Fetches every page of a SonarCloud search endpoint.
+
+The first page carries `paging.total`, so the rest are requested at once
+rather than one after another.
+
+@param {string} baseUrl The endpoint, with its query.
+@param {string} dataKey The array to collect (`issues`, `hotspots`).
+@returns {Promise<object[]>} Every item, in page order.
+*/
 async function fetchWithPagination(baseUrl, dataKey) {
   const first = await fetchPage(baseUrl, 1);
   const total = first.paging?.total ?? first.total ?? 0;
@@ -95,9 +95,7 @@ async function fetchWithPagination(baseUrl, dataKey) {
   return [first, ...rest].flatMap((data) => data[dataKey] || []);
 }
 
-/**
- * Checks if a file has a NOSONAR comment at a specific line.
- */
+/** Checks if a file has a NOSONAR comment at a specific line. */
 async function checkNoSonar(component, line) {
   if (!line) return false;
 
@@ -142,7 +140,7 @@ async function checkNoSonar(component, line) {
     const end = Math.min(lines.length, line + 2);
     const windowLines = lines.slice(start, end);
 
-    return windowLines.some((l) => (l || "").toUpperCase().includes("NOSONAR"));
+    return windowLines.some((l) => l.toUpperCase().includes("NOSONAR"));
   } catch (error) {
     logger.warn(
       `Failed to check NOSONAR for ${component}: ${error instanceof Error ? error.message : String(error)}`,
@@ -151,9 +149,7 @@ async function checkNoSonar(component, line) {
   }
 }
 
-/**
- * Prints open issues found in SonarCloud.
- */
+/** Prints open issues found in SonarCloud. */
 function reportIssues(issues) {
   if (issues.length === 0) {
     logger.info("\n✅ No open issues found.");
@@ -166,9 +162,7 @@ function reportIssues(issues) {
   }
 }
 
-/**
- * Prints security hotspots found in SonarCloud.
- */
+/** Prints security hotspots found in SonarCloud. */
 async function reportHotspots(hotspots) {
   if (hotspots.length === 0) {
     logger.info("\n✅ No security hotspots to review.");
@@ -206,9 +200,7 @@ async function reportHotspots(hotspots) {
   return unsuppressedCount;
 }
 
-/**
- * Main execution
- */
+/** Main execution */
 async function main() {
   try {
     // Give SonarCloud a few seconds to process the new analysis

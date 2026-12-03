@@ -1,35 +1,35 @@
 /**
- * jmrp.io's canonical `#person` node, resolved at BUILD time.
- *
- * Downloaded from GitHub like the other documentation sites do (libgen-mcp,
- * gitlab-mcp-server, phonometry…), with one difference: the fallback snapshot
- * is NOT versioned here. Every build that downloads the document rewrites
- * `identity/person.snapshot.json`, so the snapshot follows jmrp.io by itself
- * and no pull request is needed after each change to the canonical entity
- * (the author's decision, 2026-10-22). The cost is that a machine that has
- * never downloaded it has no fallback, and its build stops on a network
- * failure instead of publishing a stale identity.
- *
- * This used to read `/var/www/jmrp.io/public/identity/person.jsonld` off disk,
- * taking advantage of building on the same machine. That was dropped: GitHub
- * Actions' CI does NOT have that path, so the same commit would have produced
- * a build with an identity in production and without one in CI. Two paths
- * depending on where you build is exactly how one of the two rots without
- * anyone noticing.
- *
- * It is downloaded from `raw.githubusercontent.com` and not from
- * `https://jmrp.io` for the same reason as the other sites: jmrp.io sits
- * behind Cloudflare, CrowdSec and the MikroTik bouncer, where a blocked runner
- * IP would silently degrade the site to a stale snapshot. GitHub serves the
- * same bytes and is already a hard dependency of the build.
- *
- * `import … from "….jsonld"` is NOT used: Vite does not know that extension
- * and rolldown parses the file as JavaScript (PARSE_ERROR, verified).
- *
- * THIS MODULE MUST NEVER BE IMPORTED FROM AN ISLAND (`Inspector.tsx`):
- * `node:fs` in the client bundle breaks the build — which is, in fact, the
- * safety net that guarantees nobody does it by accident.
- */
+jmrp.io's canonical `#person` node, resolved at BUILD time.
+
+Downloaded from GitHub like the other documentation sites do (libgen-mcp,
+gitlab-mcp-server, phonometry…), with one difference: the fallback snapshot
+is NOT versioned here. Every build that downloads the document rewrites
+`identity/person.snapshot.json`, so the snapshot follows jmrp.io by itself
+and no pull request is needed after each change to the canonical entity
+(the author's decision, 2026-10-22). The cost is that a machine that has
+never downloaded it has no fallback, and its build stops on a network
+failure instead of publishing a stale identity.
+
+This used to read `/var/www/jmrp.io/public/identity/person.jsonld` off disk,
+taking advantage of building on the same machine. That was dropped: GitHub
+Actions' CI does NOT have that path, so the same commit would have produced
+a build with an identity in production and without one in CI. Two paths
+depending on where you build is exactly how one of the two rots without
+anyone noticing.
+
+It is downloaded from `raw.githubusercontent.com` and not from
+`https://jmrp.io` for the same reason as the other sites: jmrp.io sits
+behind Cloudflare, CrowdSec and the MikroTik bouncer, where a blocked runner
+IP would silently degrade the site to a stale snapshot. GitHub serves the
+same bytes and is already a hard dependency of the build.
+
+`import … from "….jsonld"` is NOT used: Vite does not know that extension
+and rolldown parses the file as JavaScript (PARSE_ERROR, verified).
+
+THIS MODULE MUST NEVER BE IMPORTED FROM AN ISLAND (`Inspector.tsx`):
+`node:fs` in the client bundle breaks the build — which is, in fact, the
+safety net that guarantees nobody does it by accident.
+*/
 import fs from "node:fs";
 import path from "node:path";
 
@@ -39,9 +39,9 @@ export const IDENTITY_URL =
   "https://raw.githubusercontent.com/jmrplens/jmrp.io/main/public/identity/person.jsonld";
 
 /**
- * The local, unversioned fallback (git-ignored). Rewritten by every build that
- * downloads the document; `pnpm run identity:sync` writes it without a build.
- */
+The local, unversioned fallback (git-ignored). Rewritten by every build that
+downloads the document; `pnpm run identity:sync` writes it without a build.
+*/
 export const SNAPSHOT_PATH = path.join(
   process.cwd(),
   "identity",
@@ -55,16 +55,16 @@ export const PERSON_ID = "https://jmrp.io/#person";
 export type PersonNode = Record<string, unknown>;
 
 /**
- * Checks the contract and strips the document's own `@context`.
- *
- * The `@context` is redundant because the node goes into a `@graph` that
- * already declares one, and a `@context` nested in a graph node is not valid
- * JSON-LD.
- *
- * @param parsed The already-parsed document.
- * @param origin Where it came from, for the error message.
- * @returns The normalized node.
- */
+Checks the contract and strips the document's own `@context`.
+
+The `@context` is redundant because the node goes into a `@graph` that
+already declares one, and a `@context` nested in a graph node is not valid
+JSON-LD.
+
+@param parsed The already-parsed document.
+@param origin Where it came from, for the error message.
+@returns The normalized node.
+*/
 function normalize(parsed: unknown, origin: string): PersonNode {
   if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
     throw new Error(`[identity] ${origin}: not a JSON-LD object`);
@@ -83,18 +83,18 @@ function normalize(parsed: unknown, origin: string): PersonNode {
 }
 
 /**
- * Writes the downloaded document to the local snapshot, in the same bytes
- * `scripts/sync-identity.mjs` writes, and only when they changed: the graph is
- * built once per page, and every page calls {@link loadPersonNode}.
- *
- * Atomic: the bytes go to a temporary file beside it, then a rename replaces
- * the snapshot in one step, so a full disk or a killed process leaves the
- * previous snapshot whole instead of truncated. Best effort: a snapshot that
- * cannot be written costs only the next offline build its fallback, so it
- * warns instead of failing this one.
- *
- * @param document The canonical document as downloaded, `@context` included.
- */
+Writes the downloaded document to the local snapshot, in the same bytes
+`scripts/sync-identity.mjs` writes, and only when they changed: the graph is
+built once per page, and every page calls {@link loadPersonNode}.
+
+Atomic: the bytes go to a temporary file beside it, then a rename replaces
+the snapshot in one step, so a full disk or a killed process leaves the
+previous snapshot whole instead of truncated. Best effort: a snapshot that
+cannot be written costs only the next offline build its fallback, so it
+warns instead of failing this one.
+
+@param document The canonical document as downloaded, `@context` included.
+*/
 function writeSnapshot(document: unknown): void {
   const bytes = `${JSON.stringify(document, null, 2)}\n`;
   try {
@@ -115,14 +115,14 @@ function writeSnapshot(document: unknown): void {
 }
 
 /**
- * Downloads the canonical document and refreshes the local snapshot with it;
- * on failure, falls back to that snapshot.
- *
- * The fallback's warning is deliberately loud: a stale identity must not be
- * published without anyone seeing it.
- *
- * @returns The Person node, ready for the graph.
- */
+Downloads the canonical document and refreshes the local snapshot with it;
+on failure, falls back to that snapshot.
+
+The fallback's warning is deliberately loud: a stale identity must not be
+published without anyone seeing it.
+
+@returns The Person node, ready for the graph.
+*/
 export async function loadPersonNode(): Promise<PersonNode> {
   try {
     const response = await fetch(IDENTITY_URL, {

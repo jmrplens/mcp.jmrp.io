@@ -4,9 +4,9 @@ import { test } from "node:test";
 import { parseInline, parseMarkdown } from "../../src/lib/md.ts";
 
 /**
- * The cases come from real responses: the table is the exact shape libgen's
- * `search` answers with, which is the reason the parser exists at all.
- */
+The cases come from real responses: the table is the exact shape libgen's
+`search` answers with, which is the reason the parser exists at all.
+*/
 
 test("a lone paragraph is a paragraph", () => {
   const [b] = parseMarkdown("Found 4 results on page 1.");

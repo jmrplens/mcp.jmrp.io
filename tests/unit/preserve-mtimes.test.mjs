@@ -1,8 +1,8 @@
 /**
- * The validators of an unchanged file survive a deploy, and those of a changed
- * one do not. The second half is the one that matters most: a changed file with
- * its old ETag answers 304 to a client holding the stale copy.
- */
+The validators of an unchanged file survive a deploy, and those of a changed
+one do not. The second half is the one that matters most: a changed file with
+its old ETag answers 304 to a client holding the stale copy.
+*/
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -20,12 +20,12 @@ const OLD = new Date("2026-01-02T03:04:05.000Z");
 const NEW = new Date("2026-06-07T08:09:10.000Z");
 
 /**
- * Writes a file with a known mtime, creating its directory.
- * @param {string} root Tree the file belongs to.
- * @param {string} rel Path inside the tree.
- * @param {string} content Its bytes.
- * @param {Date} mtime Modification time to give it.
- */
+Writes a file with a known mtime, creating its directory.
+@param {string} root Tree the file belongs to.
+@param {string} rel Path inside the tree.
+@param {string} content Its bytes.
+@param {Date} mtime Modification time to give it.
+*/
 function put(root, rel, content, mtime) {
   const file = path.join(root, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -34,20 +34,20 @@ function put(root, rel, content, mtime) {
 }
 
 /**
- * Reads a file's mtime.
- * @param {string} root Tree the file belongs to.
- * @param {string} rel Path inside the tree.
- * @returns {number} Milliseconds since the epoch.
- */
+Reads a file's mtime.
+@param {string} root Tree the file belongs to.
+@param {string} rel Path inside the tree.
+@returns {number} Milliseconds since the epoch.
+*/
 function mtimeOf(root, rel) {
   return fs.statSync(path.join(root, rel)).mtimeMs;
 }
 
 /**
- * Creates a throwaway directory, removed when the test ends.
- * @param {import("node:test").TestContext} t The running test.
- * @returns {string} Its path.
- */
+Creates a throwaway directory, removed when the test ends.
+@param {import("node:test").TestContext} t The running test.
+@returns {string} Its path.
+*/
 function scratch(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "preserve-mtimes-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));

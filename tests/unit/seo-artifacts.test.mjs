@@ -1,18 +1,18 @@
 /**
- * The SEO/GEO files have to COME OUT of the build, and come out with content.
- *
- * They are checked against `dist/` and not against the code because the failure
- * that matters is not a syntax one: it is a file that stops being generated.
- * Nobody sees `robots.txt`, `llms.txt`, the social cards or the favicon when
- * opening the page — no screen turns red — so their disappearance is invisible
- * until a crawler stops finding them, and by then nobody connects one thing
- * with the other.
- *
- * The vhost serves by ALLOWLIST: a new file here also needs its `location`.
- * That is why {@link SERVED_AT_ROOT} is a hand-written list and not a
- * `readdirSync`: when someone adds one, this test goes red and forces them to
- * remember nginx.
- */
+The SEO/GEO files have to COME OUT of the build, and come out with content.
+
+They are checked against `dist/` and not against the code because the failure
+that matters is not a syntax one: it is a file that stops being generated.
+Nobody sees `robots.txt`, `llms.txt`, the social cards or the favicon when
+opening the page — no screen turns red — so their disappearance is invisible
+until a crawler stops finding them, and by then nobody connects one thing
+with the other.
+
+The vhost serves by ALLOWLIST: a new file here also needs its `location`.
+That is why {@link SERVED_AT_ROOT} is a hand-written list and not a
+`readdirSync`: when someone adds one, this test goes red and forces them to
+remember nginx.
+*/
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -48,10 +48,10 @@ const ORIGIN = "https://mcp.jmrp.io";
 const VHOST = "/etc/nginx/sites-available/mcp.jmrp.io.conf";
 
 /**
- * The files at the root of `dist/` that nginx serves, each with its `location`
- * in /etc/nginx/sites-enabled/mcp.jmrp.io.conf. The `security_headers*_mcp.conf`
- * snippets are NOT here: they are copied to /etc/nginx, not served.
- */
+The files at the root of `dist/` that nginx serves, each with its `location`
+in /etc/nginx/sites-enabled/mcp.jmrp.io.conf. The `security_headers*_mcp.conf`
+snippets are NOT here: they are copied to /etc/nginx, not served.
+*/
 const SERVED_AT_ROOT = [
   // A branded error page. It is not served by its URL but through
   // `error_page 404 /404.html` in the vhost (with its `location = /404.html
@@ -96,12 +96,12 @@ const NGINX_SNIPPETS = new Set([
 const byName = (a, b) => a.localeCompare(b);
 
 /**
- * Reads a file from `dist/`, failing with a message that says what is missing.
- *
- * @param name The path relative to `dist/`.
- * @param encoding The encoding; `null` for raw bytes.
- * @returns The file's content.
- */
+Reads a file from `dist/`, failing with a message that says what is missing.
+
+@param name The path relative to `dist/`.
+@param encoding The encoding; `null` for raw bytes.
+@returns The file's content.
+*/
 function read(name, encoding = "utf8") {
   const url = new URL(name, DIST);
   assert.ok(
@@ -130,10 +130,10 @@ test("the root of dist/ is exactly the vhost's allowlist", () => {
 });
 
 /**
- * The page directories the vhost has to serve, each with its `location`.
- * Hand-written and not derived from `dist/`, for the same reason as
- * SERVED_AT_ROOT: so that adding a page forces you to remember nginx.
- */
+The page directories the vhost has to serve, each with its `location`.
+Hand-written and not derived from `dist/`, for the same reason as
+SERVED_AT_ROOT: so that adding a page forces you to remember nginx.
+*/
 const SERVED_PAGES = [
   "index.html",
   "es/index.html",
@@ -154,15 +154,15 @@ const SERVED_PAGES = [
 ];
 
 /**
- * Every HTML page the build wrote, except the two that decline an identity.
- *
- * `SERVED_PAGES` lists the sixteen hand-maintained ones; this walks the build
- * instead, so the 56 action-domain pages are covered too and a page added
- * tomorrow is covered the day it ships. The 404 is an error body, and
- * /inspector/callback/ is the OAuth landing step: both are `noindex` and
- * neither has a twin, which is exactly why they are excluded here and by the
- * guard in `Base.astro`.
- */
+Every HTML page the build wrote, except the two that decline an identity.
+
+`SERVED_PAGES` lists the sixteen hand-maintained ones; this walks the build
+instead, so the 56 action-domain pages are covered too and a page added
+tomorrow is covered the day it ships. The 404 is an error body, and
+/inspector/callback/ is the OAuth landing step: both are `noindex` and
+neither has a twin, which is exactly why they are excluded here and by the
+guard in `Base.astro`.
+*/
 function twinnedPages() {
   return fs
     .readdirSync(DIST, { recursive: true })
@@ -791,35 +791,35 @@ test("every sitemap entry declares ITS OWN x-default, not the home page's", () =
 });
 
 /**
- * Content of every generated HTML page, indexed by route.
- *
- * Fixed pages are derived from `PAGE_PATHS` — the same map the site itself
- * builds URLs from — so a page added there is automatically covered here
- * too. Per-server detail pages (`/servers/<id>/`) are NOT one of
- * `PAGE_PATHS`'s fixed entries — see the comment on `PAGE_PATHS` in
- * `src/lib/seo.ts` for why a per-server route cannot be expressed there —
- * so they are appended separately, one per id in `serverCards` (the same
- * set `getStaticPaths` in `src/pages/servers/[server].astro` builds pages
- * for).
- *
- * Every entry carries its OWN expected canonical/hreflang URLs
- * pre-resolved (`url`, `enUrl`, `esUrl`, `xDefaultUrl`) rather than leaving
- * each downstream test to call `pageUrl(lang, page)` itself: that call is
- * only correct for `PAGE_PATHS`'s fixed entries — for a server detail page
- * it would silently resolve back to the `/servers/` INDEX URL instead of
- * that server's own page. `id` is `undefined` for fixed pages and the
- * server id for detail pages, so a test can tell the two apart without
- * comparing strings.
- *
- * NOT every page the build emits: the action-domain pages under
- * `/servers/<id>/actions/<domain>/` are not here, because most assertions
- * below are about the fixed pages' own shape. The two LENGTH assertions do
- * cover them, through `domainPages()` right after this.
- *
- * @returns One entry per page/language the build emits from `PAGE_PATHS` and
- *   from the committed server cards: `PAGE_PATHS.length × LANGS` plus one per
- *   card per language.
- */
+Content of every generated HTML page, indexed by route.
+
+Fixed pages are derived from `PAGE_PATHS` — the same map the site itself
+builds URLs from — so a page added there is automatically covered here
+too. Per-server detail pages (`/servers/<id>/`) are NOT one of
+`PAGE_PATHS`'s fixed entries — see the comment on `PAGE_PATHS` in
+`src/lib/seo.ts` for why a per-server route cannot be expressed there —
+so they are appended separately, one per id in `serverCards` (the same
+set `getStaticPaths` in `src/pages/servers/[server].astro` builds pages
+for).
+
+Every entry carries its OWN expected canonical/hreflang URLs
+pre-resolved (`url`, `enUrl`, `esUrl`, `xDefaultUrl`) rather than leaving
+each downstream test to call `pageUrl(lang, page)` itself: that call is
+only correct for `PAGE_PATHS`'s fixed entries — for a server detail page
+it would silently resolve back to the `/servers/` INDEX URL instead of
+that server's own page. `id` is `undefined` for fixed pages and the
+server id for detail pages, so a test can tell the two apart without
+comparing strings.
+
+NOT every page the build emits: the action-domain pages under
+`/servers/<id>/actions/<domain>/` are not here, because most assertions
+below are about the fixed pages' own shape. The two LENGTH assertions do
+cover them, through `domainPages()` right after this.
+
+@returns One entry per page/language the build emits from `PAGE_PATHS` and
+  from the committed server cards: `PAGE_PATHS.length × LANGS` plus one per
+  card per language.
+*/
 function pages() {
   const found = [];
   for (const [page, dir] of Object.entries(PAGE_PATHS)) {
@@ -865,28 +865,28 @@ function attributesOf(raw) {
 }
 
 /**
- * A page's `<link>` tags, as attribute maps.
- *
- * They are read attribute by attribute rather than with a regex that pins their
- * order, because the post-build's minifier REORDERS them (`rel="icon" href=…`
- * comes out as `href=… rel="icon"`). A test tied to the order would go red the
- * day the minification changes, without anything having stopped working.
- *
- * @param html The already-minified HTML of a page in `dist/`.
- * @returns One object per `<link>`, with its attributes.
- */
+A page's `<link>` tags, as attribute maps.
+
+They are read attribute by attribute rather than with a regex that pins their
+order, because the post-build's minifier REORDERS them (`rel="icon" href=…`
+comes out as `href=… rel="icon"`). A test tied to the order would go red the
+day the minification changes, without anything having stopped working.
+
+@param html The already-minified HTML of a page in `dist/`.
+@returns One object per `<link>`, with its attributes.
+*/
 function linkTags(html) {
   return [...html.matchAll(/<link\b([^>]*)>/g)].map((m) => attributesOf(m[1]));
 }
 
 /**
- * The `content` attribute of a `<meta>`, looked up by `property`/`name`.
- *
- * @param html The already-minified HTML of a page in `dist/`.
- * @param attribute `property` for Open Graph, `name` for Twitter.
- * @param key The tag's name, e.g. `og:image`.
- * @returns The `content`, or `undefined` when that tag is absent.
- */
+The `content` attribute of a `<meta>`, looked up by `property`/`name`.
+
+@param html The already-minified HTML of a page in `dist/`.
+@param attribute `property` for Open Graph, `name` for Twitter.
+@param key The tag's name, e.g. `og:image`.
+@returns The `content`, or `undefined` when that tag is absent.
+*/
 function meta(html, attribute, key) {
   const tag = [...html.matchAll(/<meta\b([^>]*)>/g)]
     .map((m) => attributesOf(m[1]))
@@ -895,17 +895,17 @@ function meta(html, attribute, key) {
 }
 
 /**
- * Decodes the entities in an attribute value.
- *
- * The value comes out of the HTML already escaped — the post-build serializes
- * it again with cheerio after minifying — so an `&` travels as `&amp;` and
- * would count
- * five characters where a search engine counts one. No description carries
- * entities today; this is what keeps the count honest the day one does.
- *
- * @param value The raw attribute value, exactly as it sits in `dist/`.
- * @returns The text a search engine actually reads.
- */
+Decodes the entities in an attribute value.
+
+The value comes out of the HTML already escaped — the post-build serializes
+it again with cheerio after minifying — so an `&` travels as `&amp;` and
+would count
+five characters where a search engine counts one. No description carries
+entities today; this is what keeps the count honest the day one does.
+
+@param value The raw attribute value, exactly as it sits in `dist/`.
+@returns The text a search engine actually reads.
+*/
 function decodeEntities(value) {
   return (
     value
@@ -919,18 +919,18 @@ function decodeEntities(value) {
 }
 
 /**
- * The description a search engine would read from an already-built page.
- *
- * It goes through {@link meta} rather than a regex of its own because the
- * minifier ALPHABETIZES the attributes (`sortAttributes` in
- * `src/integrations/post-build/html.ts`), so in `dist/` it comes out as
- * `<meta content="…" name="description">`. A pattern that assumes `name` before
- * `content` finds NONE of the fourteen pages, and measuring what was never
- * found comes out green over an entire site with no descriptions.
- *
- * @param html The already-minified HTML of a page in `dist/`.
- * @returns The decoded text, or `undefined` when the tag is absent.
- */
+The description a search engine would read from an already-built page.
+
+It goes through {@link meta} rather than a regex of its own because the
+minifier ALPHABETIZES the attributes (`sortAttributes` in
+`src/integrations/post-build/html.ts`), so in `dist/` it comes out as
+`<meta content="…" name="description">`. A pattern that assumes `name` before
+`content` finds NONE of the fourteen pages, and measuring what was never
+found comes out green over an entire site with no descriptions.
+
+@param html The already-minified HTML of a page in `dist/`.
+@returns The decoded text, or `undefined` when the tag is absent.
+*/
 function descriptionOf(html) {
   const raw = meta(html, "name", "description");
   return raw === undefined ? undefined : decodeEntities(raw);
@@ -1019,10 +1019,10 @@ test("every page declares a favicon, a canonical and the JSON index", () => {
 });
 
 /**
- * What Google shows of a `<title>` before it truncates. It was a literal in
- * the fixed pages' assertion; the action-domain pages need the same number,
- * and two copies of a budget is how they end up different.
- */
+What Google shows of a `<title>` before it truncates. It was a literal in
+the fixed pages' assertion; the action-domain pages need the same number,
+and two copies of a budget is how they end up different.
+*/
 const MAX_TITLE_LENGTH = 65;
 
 test("the <title> leaves room for the phrase this is searched by", () => {
@@ -1065,14 +1065,14 @@ test("the <title> leaves room for the phrase this is searched by", () => {
 });
 
 /**
- * The meta description's budget, in characters.
- *
- * 155 is what Google shows before trimming with an ellipsis. Going over breaks
- * nothing visible — the page is served the same — so it only shows up in the
- * search result, with the sentence cut mid-word. The sibling site jmrp.io pins
- * the same number (tests/content-integrity.spec.ts), so that domain and
- * subdomain do not apply two different criteria.
- */
+The meta description's budget, in characters.
+
+155 is what Google shows before trimming with an ellipsis. Going over breaks
+nothing visible — the page is served the same — so it only shows up in the
+search result, with the sentence cut mid-word. The sibling site jmrp.io pins
+the same number (tests/content-integrity.spec.ts), so that domain and
+subdomain do not apply two different criteria.
+*/
 const MAX_DESCRIPTION = 155;
 
 test("the action-domain pages fit the same title and description budgets", () => {

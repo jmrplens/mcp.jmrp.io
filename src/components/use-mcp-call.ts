@@ -14,15 +14,15 @@ import {
 } from "../lib/rate-limit";
 
 /**
- * The inspector's request machine: at most one call in flight, with its state,
- * its clock and its cancellation.
- *
- * It lives outside the component because in there it mixed with the form —
- * which server is picked, which headers the visitor typed, which tool — and
- * between the two the component went past the cognitive complexity Sonar
- * allows. What is left here is "how an MCP server is called" and there "what
- * the form renders", and the two can now be read separately.
- */
+The inspector's request machine: at most one call in flight, with its state,
+its clock and its cancellation.
+
+It lives outside the component because in there it mixed with the form —
+which server is picked, which headers the visitor typed, which tool — and
+between the two the component went past the cognitive complexity Sonar
+allows. What is left here is "how an MCP server is called" and there "what
+the form renders", and the two can now be read separately.
+*/
 
 /** A call's result, exactly as the status line renders it. */
 export type Status = {
@@ -37,14 +37,14 @@ export type Status = {
 };
 
 /**
- * Our own ceiling, below Cloudflare's cut-off (100 s, see
- * /root/mcp_server_info.md).
- *
- * Cloudflare cutting and the inspector cutting look equally bad, but only one
- * of the two can be explained: waiting for 100 s hands the visitor an edge
- * error page and they conclude the server returns garbage. Giving up at 90 s
- * means we write the message.
- */
+Our own ceiling, below Cloudflare's cut-off (100 s, see
+/root/mcp_server_info.md).
+
+Cloudflare cutting and the inspector cutting look equally bad, but only one
+of the two can be explained: waiting for 100 s hands the visitor an edge
+error page and they conclude the server returns garbage. Giving up at 90 s
+means we write the message.
+*/
 const TIMEOUT_MS = 90_000;
 
 /** The texts the hook needs to write its own error messages. */
@@ -72,13 +72,13 @@ export interface McpCall {
   /** The last method fired, for the panel's prompt line. */
   lastCmd: string;
   /**
-   * The last response's body, as an object.
-   *
-   * `output` already holds that body through `JSON.stringify`, which is good
-   * for rendering but not for reading into. The reader view needs the object
-   * to pull `result.content[]` out, so it is kept separately instead of
-   * re-parsing the string we just produced.
-   */
+  The last response's body, as an object.
+  
+  `output` already holds that body through `JSON.stringify`, which is good
+  for rendering but not for reading into. The reader view needs the object
+  to pull `result.content[]` out, so it is kept separately instead of
+  re-parsing the string we just produced.
+  */
   lastBody: unknown;
   send: (
     endpoint: string,
@@ -88,20 +88,20 @@ export interface McpCall {
   ) => Promise<unknown>;
   cancel: () => void;
   /**
-   * Seconds of block left, or 0 when there is none.
-   *
-   * Exposed so the buttons can switch off and say why, rather than leaving
-   * someone pressing something that no longer goes anywhere.
-   */
+  Seconds of block left, or 0 when there is none.
+  
+  Exposed so the buttons can switch off and say why, rather than leaving
+  someone pressing something that no longer goes anywhere.
+  */
   cooldown: number;
 }
 
 /**
- * State and actions for talking to an MCP server.
- *
- * @param texts Error messages, already translated.
- * @returns The call in progress and the actions to fire or abort it.
- */
+State and actions for talking to an MCP server.
+
+@param texts Error messages, already translated.
+@returns The call in progress and the actions to fire or abort it.
+*/
 export function useMcpCall(texts: CallTexts): McpCall {
   const [output, setOutput] = useState("");
   const [status, setStatus] = useState<Status | null>(null);
@@ -112,10 +112,10 @@ export function useMcpCall(texts: CallTexts): McpCall {
   /** The request in flight, so the button can cancel it. */
   const abortRef = useRef<AbortController | null>(null);
   /**
-   * The brake's state. In a ref rather than component state because it
-   * changes on every attempt and none of those changes needs to repaint
-   * anything — the only thing rendered is the countdown below.
-   */
+  The brake's state. In a ref rather than component state because it
+  changes on every attempt and none of those changes needs to repaint
+  anything — the only thing rendered is the countdown below.
+  */
   const limiterRef = useRef<LimiterState>(initialLimiterState);
   const [cooldown, setCooldown] = useState(0);
 
@@ -138,14 +138,14 @@ export function useMcpCall(texts: CallTexts): McpCall {
   }
 
   /**
-   * Fires a call and leaves the state ready to render.
-   *
-   * @param endpoint The MCP server's URL.
-   * @param method The JSON-RPC method.
-   * @param params The method's parameters.
-   * @param headers The active server's authentication headers.
-   * @returns The response body, or `undefined` when it failed.
-   */
+  Fires a call and leaves the state ready to render.
+  
+  @param endpoint The MCP server's URL.
+  @param method The JSON-RPC method.
+  @param params The method's parameters.
+  @param headers The active server's authentication headers.
+  @returns The response body, or `undefined` when it failed.
+  */
   async function send(
     endpoint: string,
     method: string,

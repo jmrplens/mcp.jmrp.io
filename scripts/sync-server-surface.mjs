@@ -1,56 +1,56 @@
 #!/usr/bin/env node
 /**
- * Refreshes the committed snapshots of each MCP's live "surface"
- * (src/data/surface/*.json): the result of `server/discover` for libgen and
- * gitlab, the reduced `gitlab://tools` action manifest, and the fine-grained
- * token permissions of each action from its `gitlab://tools/{id}` detail.
- *
- * SAME PATTERN as src/lib/identity.ts and scripts/sync-server-cards.sh: the
- * live source is queried on every build and the committed snapshot is the
- * fallback for builds with no network or no secrets (CI). That is why a
- * network/token/shape failure is SOFT (warning + exit 0, snapshot untouched):
- * a CI build with no credentials has to keep compiling with what is in the
- * repo. A manifest counted at a tier other than GITLAB_CATALOG_TIER is the
- * same kind of failure: the server misjudged the token, the repo did not
- * change (see collectGitlabActions).
- *
- * PROJECTION BY ALLOWLIST, not passthrough: no unknown future field of the
- * response can slip into the repo (which is public), the icons already live
- * in src/data/cards/<id>.json and duplicating them invites divergence, and
- * the 516 KB manifest is reduced to what the site's surfaces consume: the
- * search box (id, title, domain, destructive, read_only) and, from the
- * per-domain pages, description and required_params as well. The full
- * inputSchema stays out.
- *
- * ANTI-LEAK GUARD (HARD failure, exit 1, before a single byte is written):
- * the author's GitLab instance must never appear in the repo. If any of the
- * hosts in MCP_SURFACE_FORBIDDEN_HOSTS shows up in any downloaded byte or in
- * any serialized snapshot, the whole build chain is aborted. No message in
- * this script prints that variable or the token.
- *
- * The guard has HAD ITS OWN VARIABLE since the endpoint moved to OAuth, and
- * the reason matters: the needles used to be derived from the instance being
- * called, so the moment it stopped calling the internal instance the guard
- * would have disarmed itself — exactly when nobody would be watching it. What
- * it watches is not "do not leak the host you call", it is "the internal host
- * must never get into the repo by any route", and that does not depend on who
- * is being queried. Decoupling it is what keeps it alive.
- *
- * WRITING: deterministic (fixed key order, lists sorted by byte comparison —
- * never localeCompare, which depends on ICU) and only when there is a REAL
- * change ignoring meta.generatedAt: that way `git diff` documents API
- * changes, not build passes, and generatedAt is left as the date of the last
- * real change. Atomic write (temporary file + rename in the same directory),
- * like sync_one in sync-server-cards.sh.
- *
- * The cache hints (ttlMs/cacheScope) are persisted as evidence and honoured
- * by refreshing per build, not per request. `cacheScope: "private"` on gitlab
- * means the catalog is the surface OF THE TOKEN used, not a universal one —
- * hence the site labelling the tier it was counted at (the site's i18n
- * copy, not this snapshot's: the manifest does not name the tier).
- *
- * Usage: node scripts/sync-server-surface.mjs
- */
+Refreshes the committed snapshots of each MCP's live "surface"
+(src/data/surface/*.json): the result of `server/discover` for libgen and
+gitlab, the reduced `gitlab://tools` action manifest, and the fine-grained
+token permissions of each action from its `gitlab://tools/{id}` detail.
+
+SAME PATTERN as src/lib/identity.ts and scripts/sync-server-cards.sh: the
+live source is queried on every build and the committed snapshot is the
+fallback for builds with no network or no secrets (CI). That is why a
+network/token/shape failure is SOFT (warning + exit 0, snapshot untouched):
+a CI build with no credentials has to keep compiling with what is in the
+repo. A manifest counted at a tier other than GITLAB_CATALOG_TIER is the
+same kind of failure: the server misjudged the token, the repo did not
+change (see collectGitlabActions).
+
+PROJECTION BY ALLOWLIST, not passthrough: no unknown future field of the
+response can slip into the repo (which is public), the icons already live
+in src/data/cards/<id>.json and duplicating them invites divergence, and
+the 516 KB manifest is reduced to what the site's surfaces consume: the
+search box (id, title, domain, destructive, read_only) and, from the
+per-domain pages, description and required_params as well. The full
+inputSchema stays out.
+
+ANTI-LEAK GUARD (HARD failure, exit 1, before a single byte is written):
+the author's GitLab instance must never appear in the repo. If any of the
+hosts in MCP_SURFACE_FORBIDDEN_HOSTS shows up in any downloaded byte or in
+any serialized snapshot, the whole build chain is aborted. No message in
+this script prints that variable or the token.
+
+The guard has HAD ITS OWN VARIABLE since the endpoint moved to OAuth, and
+the reason matters: the needles used to be derived from the instance being
+called, so the moment it stopped calling the internal instance the guard
+would have disarmed itself — exactly when nobody would be watching it. What
+it watches is not "do not leak the host you call", it is "the internal host
+must never get into the repo by any route", and that does not depend on who
+is being queried. Decoupling it is what keeps it alive.
+
+WRITING: deterministic (fixed key order, lists sorted by byte comparison —
+never localeCompare, which depends on ICU) and only when there is a REAL
+change ignoring meta.generatedAt: that way `git diff` documents API
+changes, not build passes, and generatedAt is left as the date of the last
+real change. Atomic write (temporary file + rename in the same directory),
+like sync_one in sync-server-cards.sh.
+
+The cache hints (ttlMs/cacheScope) are persisted as evidence and honoured
+by refreshing per build, not per request. `cacheScope: "private"` on gitlab
+means the catalog is the surface OF THE TOKEN used, not a universal one —
+hence the site labelling the tier it was counted at (the site's i18n
+copy, not this snapshot's: the manifest does not name the tier).
+
+Usage: node scripts/sync-server-surface.mjs
+*/
 import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
@@ -89,12 +89,12 @@ const TAG = "[sync-server-surface]";
 const GITLAB_TOKEN = process.env.MCP_PERSONAL_GITLAB_COM_TOKEN;
 
 /**
- * Hosts that cannot appear in anything downloaded, written or logged, in
- * lowercase and with their variants with and without a port. They are read
- * from MCP_SURFACE_FORBIDDEN_HOSTS (a comma-separated list) — its OWN
- * variable, not the transport's: see the note in the module header. Empty if
- * it is not defined, and then `main()` refuses to extract anything.
- */
+Hosts that cannot appear in anything downloaded, written or logged, in
+lowercase and with their variants with and without a port. They are read
+from MCP_SURFACE_FORBIDDEN_HOSTS (a comma-separated list) — its OWN
+variable, not the transport's: see the note in the module header. Empty if
+it is not defined, and then `main()` refuses to extract anything.
+*/
 const FORBIDDEN_HOSTS = (() => {
   const raw = process.env.MCP_SURFACE_FORBIDDEN_HOSTS;
   if (!raw) return [];
@@ -130,9 +130,9 @@ const FORBIDDEN_HOSTS = (() => {
 })();
 
 /**
- * Replaces the forbidden host in a text bound for a log. The server's error
- * messages could echo it; this guarantees not even a failure log prints it.
- */
+Replaces the forbidden host in a text bound for a log. The server's error
+messages could echo it; this guarantees not even a failure log prints it.
+*/
 function sanitizeForLog(text) {
   let out = String(text);
   for (const host of FORBIDDEN_HOSTS) {
@@ -158,17 +158,17 @@ function softWarn(file, reason) {
 }
 
 /**
- * The current instant in ISO-8601 UTC without milliseconds, the format of
- * meta.generatedAt in the snapshots (e.g. "2026-08-26T10:04:00Z").
- */
+The current instant in ISO-8601 UTC without milliseconds, the format of
+meta.generatedAt in the snapshots (e.g. "2026-08-26T10:04:00Z").
+*/
 function nowIso() {
   return new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
 }
 
 /**
- * Pulls the JSON-RPC out of a body that may arrive as SSE: if it does not
- * start with "{", the first "data: " line is taken and the prefix stripped.
- */
+Pulls the JSON-RPC out of a body that may arrive as SSE: if it does not
+start with "{", the first "data: " line is taken and the prefix stripped.
+*/
 function parseJsonRpc(raw) {
   const trimmed = raw.trimStart();
   if (trimmed.startsWith("{")) return JSON.parse(trimmed);
@@ -180,10 +180,10 @@ function parseJsonRpc(raw) {
 }
 
 /**
- * A JSON-RPC POST to the given MCP endpoint. Returns the raw text (for the
- * anti-leak guard) and the already-parsed JSON-RPC object. Native fetch and
- * not curl: the token must not appear in any process's command line.
- */
+A JSON-RPC POST to the given MCP endpoint. Returns the raw text (for the
+anti-leak guard) and the already-parsed JSON-RPC object. Native fetch and
+not curl: the token must not appear in any process's command line.
+*/
 async function postRpc(endpoint, method, params, extraHeaders = {}) {
   const response = await fetch(endpoint, {
     method: "POST",
@@ -230,13 +230,13 @@ const isPlainObject = (v) =>
 const isNonEmptyString = (v) => typeof v === "string" && v.length > 0;
 
 /**
- * Validates the server/discover result and projects it onto the snapshot's
- * contract. Explicit allowlist: serverInfo is flattened out of _meta and
- * loses `icons` (they already live in src/data/cards/); resultType is
- * required to be "complete" and then discarded (it is a transport detail).
- * Throws when the shape is not the expected one (the caller degrades that to
- * a soft failure).
- */
+Validates the server/discover result and projects it onto the snapshot's
+contract. Explicit allowlist: serverInfo is flattened out of _meta and
+loses `icons` (they already live in src/data/cards/); resultType is
+required to be "complete" and then discarded (it is a transport detail).
+Throws when the shape is not the expected one (the caller degrades that to
+a soft failure).
+*/
 function buildDiscoverSnapshot(endpoint, result, generatedAt) {
   if (!isPlainObject(result)) throw new Error("result is not an object");
   if (result.resultType !== "complete") {
@@ -291,11 +291,11 @@ function buildDiscoverSnapshot(endpoint, result, generatedAt) {
 }
 
 /**
- * Validates the resources/read JSON-RPC envelope and returns the manifest
- * parsed out of contents[0].text. Extracted from buildActionsSnapshot for
- * S3776: each validation layer with its own name instead of one 29-line
- * function.
- */
+Validates the resources/read JSON-RPC envelope and returns the manifest
+parsed out of contents[0].text. Extracted from buildActionsSnapshot for
+S3776: each validation layer with its own name instead of one 29-line
+function.
+*/
 function parseManifestEnvelope(result) {
   if (!isPlainObject(result)) throw new Error("result is not an object");
   const content = Array.isArray(result.contents)
@@ -347,12 +347,12 @@ function validateManifestHeader(manifest) {
 }
 
 /**
- * One `{name, type}` pair as 2.7.2's typed required_params publish them.
- * `type` is tolerated as ABSENT: `admin.feature_set`'s `value` ships without
- * one (a feature-flag value is genuinely mixed-type), and rejecting the whole
- * catalog over an untyped param would trade one missing annotation for 851
- * frozen entries. The page simply renders the bare name in that case.
- */
+One `{name, type}` pair as 2.7.2's typed required_params publish them.
+`type` is tolerated as ABSENT: `admin.feature_set`'s `value` ships without
+one (a feature-flag value is genuinely mixed-type), and rejecting the whole
+catalog over an untyped param would trade one missing annotation for 851
+frozen entries. The page simply renders the bare name in that case.
+*/
 function isTypedParam(x) {
   return (
     isPlainObject(x) &&
@@ -362,10 +362,10 @@ function isTypedParam(x) {
 }
 
 /**
- * `required_params` is optional; when present, an array of `{name, type}`
- * objects (2.7.2 upgraded it from bare name strings, at this site's request —
- * the domain pages render the type next to each parameter).
- */
+`required_params` is optional; when present, an array of `{name, type}`
+objects (2.7.2 upgraded it from bare name strings, at this site's request —
+the domain pages render the type next to each parameter).
+*/
 function hasValidRequiredParams(entry) {
   if (entry.required_params === undefined) return true;
   return (
@@ -375,9 +375,9 @@ function hasValidRequiredParams(entry) {
 }
 
 /**
- * `required_params_any_of` is optional: an array of GROUPS, each a non-empty
- * array of `{name, type}` — "at least one of these groups must be satisfied".
- */
+`required_params_any_of` is optional: an array of GROUPS, each a non-empty
+array of `{name, type}` — "at least one of these groups must be satisfied".
+*/
 function hasValidAnyOfGroups(entry) {
   if (entry.required_params_any_of === undefined) return true;
   return (
@@ -433,13 +433,13 @@ function validateManifestEntries(manifest) {
 }
 
 /**
- * Validates the gitlab://tools manifest and reduces it to the snapshot's
- * contract: only the kind==="dynamic_action" entries, with the five fields
- * the search box needs, plus the per-domain count precomputed for the SSR.
- * `sourceVersion` ties the catalog to the discover release of the SAME
- * extraction. Throws when the shape does not add up (the caller degrades it
- * to soft).
- */
+Validates the gitlab://tools manifest and reduces it to the snapshot's
+contract: only the kind==="dynamic_action" entries, with the five fields
+the search box needs, plus the per-domain count precomputed for the SSR.
+`sourceVersion` ties the catalog to the discover release of the SAME
+extraction. Throws when the shape does not add up (the caller degrades it
+to soft).
+*/
 function buildActionsSnapshot(endpoint, result, sourceVersion, generatedAt) {
   const { manifest, resourceUri, ttlMs, cacheScope } =
     parseManifestEnvelope(result);
@@ -531,12 +531,12 @@ function serialize(snapshot) {
 }
 
 /**
- * Writes the snapshot only when it differs from the existing one IGNORING
- * meta.generatedAt: that way a build with no news does not dirty the git tree
- * and generatedAt documents the last real change. Atomic write: a temporary
- * file in the SAME directory (same filesystem ⇒ atomic rename) and a final
- * rename.
- */
+Writes the snapshot only when it differs from the existing one IGNORING
+meta.generatedAt: that way a build with no news does not dirty the git tree
+and generatedAt documents the last real change. Atomic write: a temporary
+file in the SAME directory (same filesystem ⇒ atomic rename) and a final
+rename.
+*/
 function writeIfChanged(target, snapshot) {
   const body = serialize(snapshot);
   let existing;
@@ -590,9 +590,9 @@ async function collectLibgenDiscover(pending, generatedAt) {
 }
 
 /**
- * gitlab · discover. Returns THIS pass's sourceVersion (which ties the
- * catalog to the release) or undefined when it degraded to soft.
- */
+gitlab · discover. Returns THIS pass's sourceVersion (which ties the
+catalog to the release) or undefined when it degraded to soft.
+*/
 async function collectGitlabDiscover(pending, endpoint, generatedAt) {
   try {
     const { raw, rpc } = await postRpc(
@@ -714,10 +714,10 @@ const isNonEmptyStringArray = (v) =>
   Array.isArray(v) && v.length > 0 && v.every(isNonEmptyString);
 
 /**
- * One permission line of an alternative: every permission, at one of the
- * boundaries. Throws on anything else, so an upstream change in shape stops
- * the snapshot instead of publishing half of it.
- */
+One permission line of an alternative: every permission, at one of the
+boundaries. Throws on anything else, so an upstream change in shape stops
+the snapshot instead of publishing half of it.
+*/
 function projectNeed(need) {
   if (
     !isPlainObject(need) ||
@@ -731,11 +731,11 @@ function projectNeed(need) {
 }
 
 /**
- * One alternative: a list of lines, a request the grant does not judge, or
- * an empty object, which is an alternative that needs no permission at all
- * (`repository.archive` since 3.2.0; the upstream table prints "no
- * permission").
- */
+One alternative: a list of lines, a request the grant does not judge, or
+an empty object, which is an alternative that needs no permission at all
+(`repository.archive` since 3.2.0; the upstream table prints "no
+permission").
+*/
 function projectAlternative(alt) {
   if (isPlainObject(alt) && alt.not_judged_by_grant === true) {
     return { not_judged_by_grant: true };
@@ -780,12 +780,12 @@ function projectEmptyWithout(p) {
 }
 
 /**
- * Every field a `fine_grained` block may carry, and how each is projected
- * when present and not empty. An unknown field stops the snapshot (softly,
- * like every other shape change): 3.3.0 added four, and an allowlist that
- * dropped what it did not know published every action of that release
- * without what "some calls also need" and what comes back empty.
- */
+Every field a `fine_grained` block may carry, and how each is projected
+when present and not empty. An unknown field stops the snapshot (softly,
+like every other shape change): 3.3.0 added four, and an allowlist that
+dropped what it did not know published every action of that release
+without what "some calls also need" and what comes back empty.
+*/
 const FINE_GRAINED_OPTIONAL = {
   denied_ways: (v) => v.map(projectDenial),
   optional_needs: (v) => v.map(projectNeed),
@@ -806,10 +806,10 @@ const FINE_GRAINED_FIELDS = new Set([
 ]);
 
 /**
- * The `fine_grained` block of one action, reduced to what the site renders,
- * in a fixed key order. Returns the projection and the GitLab release it is
- * judged at.
- */
+The `fine_grained` block of one action, reduced to what the site renders,
+in a fixed key order. Returns the projection and the GitLab release it is
+judged at.
+*/
 function projectFineGrained(block) {
   if (!isPlainObject(block) || !isNonEmptyString(block.gitlab_version)) {
     throw new Error("fine_grained: no block, or no gitlab_version");
@@ -861,10 +861,10 @@ async function readActionDetail(endpoint, id) {
 }
 
 /**
- * Every id's projection, read DETAIL_CONCURRENCY at a time. Each worker takes
- * the next id and chains itself, the same sliding window as
- * mapWithConcurrency.
- */
+Every id's projection, read DETAIL_CONCURRENCY at a time. Each worker takes
+the next id and chains itself, the same sliding window as
+mapWithConcurrency.
+*/
 async function readAllFineGrained(endpoint, ids) {
   const entries = {};
   const raws = [];
@@ -906,9 +906,9 @@ function fineGrainedIsCurrent(sourceVersion, ids) {
 }
 
 /**
- * gitlab · the fine-grained snapshot, for the ids of the manifest this pass
- * read. Soft failure on its own, like every other collector.
- */
+gitlab · the fine-grained snapshot, for the ids of the manifest this pass
+read. Soft failure on its own, like every other collector.
+*/
 async function collectGitlabFineGrained(pending, endpoint, generatedAt) {
   const actions = pending.find((p) =>
     p.target.endsWith("gitlab-actions.json"),
@@ -957,12 +957,12 @@ async function collectGitlabFineGrained(pending, endpoint, generatedAt) {
 }
 
 /**
- * Orchestrates the four extractions. Each one degrades to a soft failure on
- * its own (like sync-server-cards.sh: one MCP being down does not block the
- * other); only the anti-leak guard is a hard failure, and it runs BEFORE
- * anything is written. Flat on purpose (S3776): each phase lives in its own
- * named collect*.
- */
+Orchestrates the four extractions. Each one degrades to a soft failure on
+its own (like sync-server-cards.sh: one MCP being down does not block the
+other); only the anti-leak guard is a hard failure, and it runs BEFORE
+anything is written. Flat on purpose (S3776): each phase lives in its own
+named collect*.
+*/
 async function main() {
   fs.mkdirSync(SURFACE_DIR, { recursive: true });
   const generatedAt = nowIso();
