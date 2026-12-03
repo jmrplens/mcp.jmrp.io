@@ -70,6 +70,8 @@ All five break something **silently**: nothing fails, and you find out late.
 - **Form fields carry an absolute `font-size: 16px`, not `1rem`.** `base.css`
   applies `html { font-size: 90% }` below 900 px, so on mobile `1rem` is
   14.4 px — and below 16 px iOS Safari auto-zooms when the field is focused.
+  The two search fields outside the inspector carry it only under
+  `@media (any-pointer: coarse)`; with a mouse they stay at 14 px.
 
 - **Cloudflare caches 404s.** A new file keeps returning 404 on the domain even
   once the origin serves it. The deployment script purges the cache.
