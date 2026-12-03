@@ -26,7 +26,10 @@
   max-width: 28rem;
   padding: 0.5rem 0.75rem;
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
+
+  /* 16px absolute: below it iOS Safari zooms in on focus. Not 1rem, which
+     base.css makes 14.4px on mobile. See Inspector.css. */
+  font-size: 16px;
   color: var(--color-text);
   background: var(--color-bg-secondary);
   border: 1px solid var(--color-border);
