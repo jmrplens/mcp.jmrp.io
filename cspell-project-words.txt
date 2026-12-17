@@ -217,3 +217,15 @@ reauthentication
 scopings
 remediations
 cloudflareinsights
+Akismet
+appliable
+blockees
+CycloneDX
+GLQL
+MLflow
+PyPI
+Rego
+rerequest
+rubygem
+unexclude
+unverifying
