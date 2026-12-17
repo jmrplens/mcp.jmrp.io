@@ -630,13 +630,14 @@ export const servers: McpServer[] = [
         "Free hosted GitLab MCP: 700+ operations with your own gitlab.com token, never written to disk.",
     },
     nativeCard: true,
-    version: "3.8.0",
+    version: "3.9.0",
     // Measured 2026-09-10 against 3.0.0+4d73bc0. Same probe as libgen and,
     // unlike what the audit assumed, no token is needed: the version check
     // runs before authorization, so the bad-version POST comes back
     // unauthenticated as a JSON-RPC -32022 whose `data.supported` is this
     // list. Re-measured on 3.2.0+73f17e6 (2026-10-10), on 3.3.0 (2026-10-24),
-    // on 3.4.0 (2026-11-01) and on 3.8.0 (2026-12-03): unchanged.
+    // on 3.4.0 (2026-11-01), on 3.8.0 (2026-12-03) and on 3.9.0
+    // (2026-12-17): unchanged.
     supportedProtocolVersions: [
       "2026-07-28",
       "2025-11-25",
@@ -800,8 +801,8 @@ export const servers: McpServer[] = [
         "https://mcp.jmrp.io/.well-known/oauth-protected-resource/gitlab",
       // Measured on 3.1.0+17f13ba (2026-09-22), on the 3.1.0 release,
       // 3.1.0+6cf683b (2026-09-30), on 3.2.0+73f17e6 (2026-10-10), on 3.3.0
-      // (2026-10-24), on 3.4.0 (2026-11-01) and on 3.8.0 (2026-12-03):
-      // `["api"]`. See the type.
+      // (2026-10-24), on 3.4.0 (2026-11-01), on 3.8.0 (2026-12-03) and on
+      // 3.9.0 (2026-12-17): `["api"]`. See the type.
       advertisedScopes: ["api"],
       callbackPort: 8090,
       // The read-only application behind the inspector's sign-in button.
