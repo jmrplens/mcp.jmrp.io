@@ -2,10 +2,10 @@
   "meta": {
     "endpoint": "https://mcp.jmrp.io/gitlab/mcp",
     "uriTemplate": "gitlab://tools/{id}",
-    "sourceVersion": "3.8.0",
+    "sourceVersion": "3.9.0",
     "gitlabVersion": "19.6.1",
-    "actionCount": 980,
-    "generatedAt": "2026-11-26T08:20:38Z"
+    "actionCount": 1422,
+    "generatedAt": "2026-12-14T04:10:03Z"
   },
   "actions": {
     "access.approve_group": {
@@ -380,6 +380,38 @@
         }
       ]
     },
+    "access.invite_delete_group": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Invitation: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "access.invite_delete_project": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Invitation: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "access.invite_group": {
       "any_of": [
         {
@@ -435,6 +467,38 @@
             {
               "permissions": [
                 "Invitation: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "access.invite_update_group": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Invitation: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "access.invite_update_project": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Invitation: Update"
               ],
               "at": [
                 "project"
@@ -505,6 +569,13 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "access.token_exchange": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
         }
       ]
     },
@@ -691,6 +762,22 @@
             {
               "permissions": [
                 "Personal Access Token: Rotate"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "access.token_personal_self_associations": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Personal Access Token: Read"
               ],
               "at": [
                 "user"
@@ -1376,6 +1463,22 @@
         }
       ]
     },
+    "attestation.signing_certificate_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Attestation: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "audit_event.get_group": {
       "any_of": [
         {
@@ -1520,6 +1623,22 @@
         }
       ]
     },
+    "branch.exists": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Branch: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "branch.get": {
       "any_of": [
         {
@@ -1543,6 +1662,38 @@
             {
               "permissions": [
                 "Protected Branch: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "branch.legacy_protect": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Branch: Protect"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "branch.legacy_unprotect": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Branch: Protect"
               ],
               "at": [
                 "project"
@@ -1662,6 +1813,22 @@
         "element": "CiCatalogResource",
         "effect": "removed-items"
       }
+    },
+    "ci_catalog.publish": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Version: Publish"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "ci_variable.create": {
       "any_of": [
@@ -1919,6 +2086,187 @@
         }
       ]
     },
+    "compliance_policy.store_action_list": {
+      "denied": {
+        "cause": "rest-todo",
+        "element": "GET /security/policy_store/actions",
+        "effect": "refused"
+      }
+    },
+    "compliance_policy.store_group_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_group_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_group_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_group_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_group_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_organization_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Create"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_organization_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Delete"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_organization_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_organization_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_organization_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Update"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_rule_list": {
+      "denied": {
+        "cause": "rest-todo",
+        "element": "GET /security/policy_store/rules",
+        "effect": "refused"
+      }
+    },
+    "compliance_policy.store_trigger_list": {
+      "denied": {
+        "cause": "rest-todo",
+        "element": "GET /security/policy_store/triggers",
+        "effect": "refused"
+      }
+    },
     "compliance_policy.update": {
       "any_of": [
         {
@@ -2057,6 +2405,22 @@
         }
       ]
     },
+    "dependency.group_export_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Dependency List Export: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "dependency.list": {
       "any_of": [
         {
@@ -2073,6 +2437,22 @@
         }
       ]
     },
+    "dependency.project_export_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Dependency List Export: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "discover_project.resolve": {
       "any_of": [
         {
@@ -2080,6 +2460,22 @@
             {
               "permissions": [
                 "Project: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "dora_metrics.deployment_frequency": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Dora Metric: Read"
               ],
               "at": [
                 "project"
@@ -2121,6 +2517,294 @@
         }
       ]
     },
+    "duo.agent_audit_event_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "AI Agent Audit Event: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.agent_identity_register": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "AI Agent Identity: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.agent_session_complete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "AI Agent Session: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.agent_session_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "AI Agent Session: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.agent_session_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "AI Agent Session: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.chat_completion": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Chat Completion: Create"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.code_completion": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Code Suggestion Completion: Create"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.code_suggestions_enabled": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Code Suggestion Enabled Status: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.git_command": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Git Command: Create"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_agent_privilege_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Create"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_restart": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Restart"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_resume": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Resume"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_session_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_session_file_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_session_file_upload": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Update"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_tool_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "duo.workflow_trace": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Duo Workflow: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "environment.create": {
       "any_of": [
         {
@@ -2138,6 +2822,22 @@
       ]
     },
     "environment.delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Environment: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "environment.delete_review_apps": {
       "any_of": [
         {
           "needs": [
@@ -2708,6 +3408,38 @@
         }
       ]
     },
+    "feature_flags.feature_flag_settings_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Feature Flag: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "feature_flags.feature_flag_settings_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Feature Flag Settings: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "feature_flags.feature_flag_update": {
       "any_of": [
         {
@@ -2852,6 +3584,134 @@
         }
       ]
     },
+    "group.application_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.application_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.application_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.application_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.application_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.approval_rule_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.approval_rule_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.approval_rule_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.archive": {
       "any_of": [
         {
@@ -2859,6 +3719,22 @@
             {
               "permissions": [
                 "Group: Archive"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.avatar_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Avatar: Read"
               ],
               "at": [
                 "group"
@@ -2964,6 +3840,22 @@
         }
       ]
     },
+    "group.cert_cluster_discover": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Cluster: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.create": {
       "any_of": [
         {
@@ -3012,6 +3904,22 @@
         }
       ]
     },
+    "group.credential_list_resource_tokens": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Resource Access Token: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.credential_list_ssh_keys": {
       "any_of": [
         {
@@ -3044,6 +3952,54 @@
         }
       ]
     },
+    "group.credential_revoke_resource_token": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Resource Access Token: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.credential_rotate_pat": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Personal Access Token: Rotate"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.credential_rotate_resource_token": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Resource Access Token: Rotate"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.delete": {
       "any_of": [
         {
@@ -3051,6 +4007,134 @@
             {
               "permissions": [
                 "Group: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.emoji_epic_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.emoji_epic_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.emoji_epic_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.emoji_epic_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.emoji_epic_note_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.emoji_epic_note_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.emoji_epic_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.emoji_epic_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
               ],
               "at": [
                 "group"
@@ -3077,6 +4161,38 @@
       ]
     },
     "group.epic_board_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.epic_board_list_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.epic_board_list_list": {
       "any_of": [
         {
           "needs": [
@@ -3730,6 +4846,22 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.epic_discussion_resolve": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "group"
               ]
             }
           ]
@@ -4825,6 +5957,86 @@
         }
       ]
     },
+    "group.epic_related_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.epic_related_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.epic_related_link_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.epic_related_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.epic_todo_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Todo: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.epic_update": {
       "any_of": [
         {
@@ -5063,6 +6275,38 @@
         }
       ]
     },
+    "group.event_epic_state_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.event_epic_state_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.get": {
       "any_of": [
         {
@@ -5070,6 +6314,22 @@
             {
               "permissions": [
                 "Group: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.group_billable_member_indirect_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Read"
               ],
               "at": [
                 "group"
@@ -5367,6 +6627,22 @@
         }
       ]
     },
+    "group.group_label_delete_by_name": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Label: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.group_label_get": {
       "any_of": [
         {
@@ -5447,6 +6723,22 @@
         }
       ]
     },
+    "group.group_label_update_by_body": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Label: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.group_member_add": {
       "any_of": [
         {
@@ -5454,6 +6746,38 @@
             {
               "permissions": [
                 "Member: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.group_member_approve": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.group_member_approve_all": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Update"
               ],
               "at": [
                 "group"
@@ -5511,6 +6835,38 @@
         }
       ]
     },
+    "group.group_member_override_remove": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.group_member_override_set": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.group_member_remove": {
       "any_of": [
         {
@@ -5534,6 +6890,22 @@
             {
               "permissions": [
                 "Group: Share"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.group_member_state_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Update"
               ],
               "at": [
                 "group"
@@ -5703,6 +7075,38 @@
         }
       ]
     },
+    "group.group_pending_member_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.group_relations_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Export: Download"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.group_relations_list_status": {
       "any_of": [
         {
@@ -5774,6 +7178,38 @@
             {
               "permissions": [
                 "Markdown Upload: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.group_upload_download_by_id": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Markdown Upload: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.group_upload_download_by_secret": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Markdown Upload: Read"
               ],
               "at": [
                 "group"
@@ -5885,6 +7321,22 @@
           ],
           "at": [
             "group"
+          ]
+        }
+      ]
+    },
+    "group.hook_event_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Webhook: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
           ]
         }
       ]
@@ -6037,6 +7489,38 @@
         }
       ]
     },
+    "group.ldap_group_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "LDAP Group: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.ldap_group_list_for_provider": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "LDAP Group: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.ldap_link_add": {
       "any_of": [
         {
@@ -6054,6 +7538,22 @@
       ]
     },
     "group.ldap_link_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "LDAP Group Link: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.ldap_link_delete_by_cn": {
       "any_of": [
         {
           "needs": [
@@ -6159,6 +7659,22 @@
         }
       ]
     },
+    "group.member_direct_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.members": {
       "any_of": [
         {
@@ -6166,6 +7682,134 @@
             {
               "permissions": [
                 "Member: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.organization_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization: Create"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.organization_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization: Delete"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.organization_user_add": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization User: Create"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.organization_user_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.organization_user_remove": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization User: Delete"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.organization_user_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization User: Update"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.placeholder_reassignment_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Placeholder Reassignment: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.placeholder_reassignment_upload": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Placeholder Reassignment: Create"
               ],
               "at": [
                 "group"
@@ -6457,6 +8101,70 @@
         }
       ]
     },
+    "group.saml_identity_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "SAML Group Identity: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.saml_identity_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "SAML Group Identity: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.saml_identity_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "SAML Group Identity: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.saml_identity_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "SAML Group Identity: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.saml_link_add": {
       "any_of": [
         {
@@ -6547,6 +8255,22 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.secrets_manager_token_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Secrets Manager API JWT: Create"
+              ],
+              "at": [
+                "group"
               ]
             }
           ]
@@ -6825,6 +8549,22 @@
         }
       ]
     },
+    "group.subgroup_direct_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Group: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.subgroups": {
       "any_of": [
         {
@@ -6909,6 +8649,22 @@
               ],
               "at": [
                 "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.transfer_to_organization": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Group: Transfer"
+              ],
+              "at": [
+                "group"
               ]
             }
           ]
@@ -7059,6 +8815,102 @@
         }
       ]
     },
+    "group.wiki_note_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.wiki_note_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.wiki_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.wiki_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.wiki_note_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.wiki_upload_attachment": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Wiki: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group_scim.delete": {
       "any_of": [
         {
@@ -7187,6 +9039,22 @@
         }
       ]
     },
+    "issue.clone": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "issue.create": {
       "any_of": [
         {
@@ -7306,6 +9174,54 @@
             {
               "permissions": [
                 "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.discussion_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.discussion_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.discussion_resolve": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
               ],
               "at": [
                 "project"
@@ -7587,6 +9503,22 @@
         }
       ]
     },
+    "issue.event_issue_weight_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "issue.event_issue_weight_list": {
       "any_of": [
         {
@@ -7629,6 +9561,166 @@
               ],
               "at": [
                 "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_award_emoji_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_closing_mr_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_discussion_resolve": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_email_participant_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_feature_flag_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_linked_item_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_linked_resource_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_related_branch_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_related_mr_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.group_work_item_todo_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "group"
               ]
             }
           ]
@@ -7779,6 +9871,70 @@
         }
       ]
     },
+    "issue.metric_image_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Issuable Metric Image: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.metric_image_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Issuable Metric Image: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.metric_image_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Issuable Metric Image: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.metric_image_upload": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Issuable Metric Image: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "issue.move": {
       "any_of": [
         {
@@ -7821,6 +9977,431 @@
               ],
               "at": [
                 "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_award_emoji_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_child_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_child_reorder": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_closing_mr_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_note_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_note_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_note_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_discussion_resolve": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_email_participant_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_feature_flag_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_linked_item_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_linked_resource_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_note_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_note_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_note_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_related_branch_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_related_mr_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.namespace_work_item_todo_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
               ]
             }
           ]
@@ -8145,6 +10726,86 @@
         }
       ]
     },
+    "issue.user_agent_detail": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_award_emoji_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_child_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_child_reorder": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_closing_mr_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "issue.work_item_create": {
       "any_of": [
         {
@@ -8377,6 +11038,182 @@
         }
       ]
     },
+    "issue.work_item_discussion_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_discussion_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_discussion_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_discussion_note_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_discussion_note_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_discussion_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_discussion_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_discussion_note_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_discussion_resolve": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_email_participant_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_feature_flag_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "issue.work_item_get": {
       "any_of": [
         {
@@ -8568,6 +11405,38 @@
               "at": [
                 "project",
                 "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_linked_item_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_linked_resource_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
               ]
             }
           ]
@@ -8771,6 +11640,118 @@
         }
       ]
     },
+    "issue.work_item_note_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_note_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_note_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_related_branch_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_related_mr_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "issue.work_item_saved_view_create": {
       "any_of": [
         {
@@ -8940,6 +11921,22 @@
               "at": [
                 "project",
                 "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_todo_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
               ]
             }
           ]
@@ -9180,6 +12177,22 @@
       ]
     },
     "job.artifacts": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Job Artifact: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "job.artifacts_tree": {
       "any_of": [
         {
           "needs": [
@@ -9589,6 +12602,22 @@
         }
       ]
     },
+    "member_role.create_admin": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Admin Member Role: Create"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "member_role.create_group": {
       "any_of": [
         {
@@ -9621,6 +12650,22 @@
         }
       ]
     },
+    "member_role.delete_admin": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Admin Member Role: Delete"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "member_role.delete_group": {
       "any_of": [
         {
@@ -9644,6 +12689,22 @@
             {
               "permissions": [
                 "Member Role: Delete"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "member_role.list_admin": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Admin Member Role: Read"
               ],
               "at": [
                 "instance"
@@ -9749,6 +12810,22 @@
         }
       ]
     },
+    "merge_request.approval_rule_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request Approval Rule: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "merge_request.approval_rule_update": {
       "any_of": [
         {
@@ -9807,6 +12884,22 @@
               ],
               "at": [
                 "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "merge_request.approval_settings_mr_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Read"
+              ],
+              "at": [
+                "project"
               ]
             }
           ]
@@ -9877,6 +12970,22 @@
         }
       ]
     },
+    "merge_request.blockees_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "merge_request.cancel_auto_merge": {
       "any_of": [
         {
@@ -9907,6 +13016,22 @@
           ],
           "at": [
             "project"
+          ]
+        }
+      ]
+    },
+    "merge_request.code_review_analytics": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Code Review Analytics: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
           ]
         }
       ]
@@ -9976,6 +13101,22 @@
       ]
     },
     "merge_request.create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "merge_request.create_ci_config": {
       "any_of": [
         {
           "needs": [
@@ -10078,6 +13219,22 @@
             {
               "permissions": [
                 "Merge Request: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "merge_request.dependency_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request: Read"
               ],
               "at": [
                 "project"
@@ -10361,6 +13518,38 @@
         }
       ]
     },
+    "merge_request.legacy_approvals_required_set": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "merge_request.legacy_changes": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "merge_request.list": {
       "any_of": [
         {
@@ -10435,6 +13624,22 @@
         }
       ]
     },
+    "merge_request.merge_ref": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "merge_request.participants": {
       "any_of": [
         {
@@ -10495,6 +13700,32 @@
                 "project"
               ]
             }
+          ]
+        }
+      ]
+    },
+    "merge_request.rerequest_review": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Project: Read"
+          ],
+          "at": [
+            "project"
           ]
         }
       ]
@@ -10769,6 +14000,22 @@
         }
       ]
     },
+    "model_registry.mlflow_artifact_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "MLflow Artifact: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "mr_review.changes_get": {
       "any_of": [
         {
@@ -10882,6 +14129,38 @@
             {
               "permissions": [
                 "Merge Request: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mr_review.discussion_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mr_review.discussion_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Merge Request: Read"
               ],
               "at": [
                 "project"
@@ -11175,6 +14454,70 @@
         }
       ]
     },
+    "mr_review.suggestion_apply": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Suggestion: Apply"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "mr_review.suggestion_batch_apply": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Suggestion: Apply"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.command_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.context": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "orbit.dsl": {
       "any_of": [
         {
@@ -11185,6 +14528,30 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.exclude_group": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Setting: Update"
+              ],
+              "at": [
+                "instance"
+              ]
+            },
+            {
+              "permissions": [
+                "Group: Read"
+              ],
+              "at": [
+                "group"
               ]
             }
           ]
@@ -11263,7 +14630,88 @@
         }
       ]
     },
+    "orbit.grep": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read",
+                "Global Search: Use"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.instance_start_trial": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Trial: Start"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.named_query": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "orbit.query": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.query_templates": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.response_format": {
       "any_of": [
         {
           "needs": [
@@ -11289,6 +14737,78 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.skill_file": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.skill_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.skill_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.start_trial": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Trial: Start"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Group: Read"
+              ],
+              "at": [
+                "group"
               ]
             }
           ]
@@ -11327,6 +14847,301 @@
         }
       ]
     },
+    "orbit.unexclude_group": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Setting: Update"
+              ],
+              "at": [
+                "instance"
+              ]
+            },
+            {
+              "permissions": [
+                "Group: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Setting: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Group: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "orbit.update_settings": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Preference: Update"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Preference: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.cargo_crate_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.composer_archive_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.conan_package_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.conan_ping": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.conan_recipe_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.conan_v2_package_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.conan_v2_recipe_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.debian_distribution_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.debian_distribution_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.debian_distribution_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.debian_distribution_key_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.debian_distribution_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.debian_distribution_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.debian_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "package.delete": {
       "any_of": [
         {
@@ -11334,6 +15149,38 @@
             {
               "permissions": [
                 "Package: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.dependency_proxy_maven_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.dependency_proxy_npm_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
               ],
               "at": [
                 "project"
@@ -11375,6 +15222,22 @@
         }
       ]
     },
+    "package.file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "package.file_list": {
       "any_of": [
         {
@@ -11407,6 +15270,158 @@
         }
       ]
     },
+    "package.go_module_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.go_module_source_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_debian_distribution_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_debian_distribution_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_debian_distribution_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_debian_distribution_key_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_debian_distribution_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_debian_distribution_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Debian Distribution: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_debian_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "package.group_list": {
       "any_of": [
         {
@@ -11423,7 +15438,275 @@
         }
       ]
     },
+    "package.group_maven_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_nuget_index": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.group_nuget_symbol_file_download": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.group_nuget_v2_index": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.group_nuget_v2_metadata": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.group_pypi_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.group_terraform_module_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.helm_chart_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.instance_conan_package_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.instance_conan_ping": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.instance_conan_recipe_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.instance_maven_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "package.list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.maven_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.npm_tarball_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.nuget_index": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.nuget_package_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.nuget_symbol_file_download": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.nuget_v2_find_by_id": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.nuget_v2_index": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.nuget_v2_metadata": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.nuget_v2_package_get": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.nuget_v2_package_list": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
+    "package.pipeline_list": {
       "any_of": [
         {
           "needs": [
@@ -11550,6 +15833,22 @@
             {
               "permissions": [
                 "Package: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.pypi_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
               ],
               "at": [
                 "project"
@@ -11815,6 +16114,94 @@
         }
       ]
     },
+    "package.rpm_file_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.rubygem_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.terraform_module_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "package.terraform_module_version_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "pipeline.cancel": {
       "any_of": [
         {
@@ -11923,6 +16310,22 @@
               ],
               "at": [
                 "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "pipeline.list_mine": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Pipeline: Read"
+              ],
+              "at": [
+                "user"
               ]
             }
           ]
@@ -12108,6 +16511,22 @@
       ]
     },
     "pipeline.schedule_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Pipeline Schedule: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "pipeline.schedule_get_variable": {
       "any_of": [
         {
           "needs": [
@@ -12491,6 +16910,70 @@
         }
       ]
     },
+    "project.approval_setting_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.approval_setting_rule_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.approval_setting_rule_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.approval_setting_rule_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "project.archive": {
       "any_of": [
         {
@@ -12763,6 +17246,32 @@
         }
       ]
     },
+    "project.clear_runner_cache": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Runner: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Project: Read"
+          ],
+          "at": [
+            "project"
+          ]
+        }
+      ]
+    },
     "project.create": {
       "any_of": [
         {
@@ -12860,6 +17369,22 @@
             {
               "permissions": [
                 "Project: Share"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.dependency_firewall_enablement": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
               ],
               "at": [
                 "project"
@@ -12981,6 +17506,38 @@
         }
       ]
     },
+    "project.google_cloud_integration_script": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Integration: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.google_cloud_runner_script": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Integration: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "project.hook_add": {
       "any_of": [
         {
@@ -13067,6 +17624,38 @@
           ],
           "at": [
             "project"
+          ]
+        }
+      ]
+    },
+    "project.hook_event_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Webhook: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.hook_event_resend": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Webhook: Trigger"
+              ],
+              "at": [
+                "project"
+              ]
+            }
           ]
         }
       ]
@@ -13182,6 +17771,56 @@
               "at": [
                 "group",
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.import_from_s3": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Import: Create"
+              ],
+              "at": [
+                "group",
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.import_from_url": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Import: Create"
+              ],
+              "at": [
+                "group",
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.import_git": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Import: Create"
+              ],
+              "at": [
+                "project"
               ]
             }
           ]
@@ -13401,6 +18040,22 @@
               ],
               "at": [
                 "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.jira_connect_subscribe": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Jira Connect Subscription: Create"
+              ],
+              "at": [
                 "group"
               ]
             }
@@ -13730,6 +18385,22 @@
         }
       ]
     },
+    "project.member_direct_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Member: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "project.member_edit": {
       "any_of": [
         {
@@ -13758,6 +18429,32 @@
                 "project"
               ]
             }
+          ]
+        }
+      ]
+    },
+    "project.member_import": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional_needs": [
+        {
+          "permissions": [
+            "Project: Read"
+          ],
+          "at": [
+            "project"
           ]
         }
       ]
@@ -14074,6 +18771,22 @@
         }
       ]
     },
+    "project.pages_access": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "project.pages_domain_create": {
       "any_of": [
         {
@@ -14161,6 +18874,22 @@
             {
               "permissions": [
                 "Pages Domain: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.pages_domain_verify": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Pages Domain: Verify"
               ],
               "at": [
                 "project"
@@ -14334,6 +19063,102 @@
         }
       ]
     },
+    "project.relation_import": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Import: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.relation_import_status": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Import: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.relations_export_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Export: Download"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.relations_export_schedule": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Export: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.relations_export_status": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Export: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.repository_size_recalculate": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "project.repository_storage_get": {
       "any_of": [
         {
@@ -14357,6 +19182,22 @@
             {
               "permissions": [
                 "Project: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.secrets_manager_token_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Secrets Manager API JWT: Create"
               ],
               "at": [
                 "project"
@@ -14533,6 +19374,22 @@
             {
               "permissions": [
                 "Service Account: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.share_location_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
               ],
               "at": [
                 "project"
@@ -14738,6 +19595,22 @@
         }
       ]
     },
+    "project.transfer_location_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "project.unarchive": {
       "any_of": [
         {
@@ -14860,6 +19733,38 @@
         }
       ]
     },
+    "project.upload_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Markdown Upload: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.upload_download_by_secret": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Markdown Upload: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "project.upload_list": {
       "any_of": [
         {
@@ -14867,6 +19772,22 @@
             {
               "permissions": [
                 "Markdown Upload: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "release.asset_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Release: Read"
               ],
               "at": [
                 "project"
@@ -14899,6 +19820,22 @@
             {
               "permissions": [
                 "Release: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "release.evidence_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Release: Create"
               ],
               "at": [
                 "project"
@@ -15075,7 +20012,55 @@
         }
       ]
     },
+    "repository.archive_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Repository: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "repository.blob": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Repository: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "repository.blob_batch": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Repository: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "repository.changed_paths": {
       "any_of": [
         {
           "needs": [
@@ -15283,6 +20268,38 @@
         }
       ]
     },
+    "repository.commit_discussion_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Commit: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "repository.commit_discussion_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Commit: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "repository.commit_discussion_update_note": {
       "any_of": [
         {
@@ -15379,6 +20396,22 @@
         }
       ]
     },
+    "repository.commit_sequence": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Commit: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "repository.commit_signature": {
       "any_of": [
         {
@@ -15459,7 +20492,55 @@
         }
       ]
     },
+    "repository.diff_stats": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Repository: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "repository.diverging_commits": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Commit: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "repository.file_blame": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Repository: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "repository.file_blame_metadata": {
       "any_of": [
         {
           "needs": [
@@ -15623,6 +20704,22 @@
         }
       ]
     },
+    "repository.health": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Repository: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "repository.list_submodules": {
       "any_of": [
         {
@@ -15722,6 +20819,22 @@
         }
       ]
     },
+    "repository.snapshot_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Snapshot: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "repository.tree": {
       "any_of": [
         {
@@ -15751,6 +20864,13 @@
               ]
             }
           ]
+        }
+      ]
+    },
+    "repository.web_commit_public_key": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
         }
       ]
     },
@@ -16169,6 +21289,24 @@
         }
       ]
     },
+    "runner.projects": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Runner: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "runner.register": {
       "any_of": [
         {
@@ -16379,6 +21517,29 @@
         }
       ]
     },
+    "search.glql": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "GLQL: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "search.glql_schema": {
+      "any_of": [
+        {
+          "not_judged_by_grant": true
+        }
+      ]
+    },
     "search.issues": {
       "any_of": [
         {
@@ -16537,6 +21698,22 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "search.semantic_code": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Code: Read"
+              ],
+              "at": [
+                "project"
               ]
             }
           ]
@@ -16930,6 +22107,38 @@
         }
       ]
     },
+    "snippet.discussion_note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "snippet.discussion_note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "snippet.discussion_update_note": {
       "any_of": [
         {
@@ -17282,6 +22491,22 @@
         }
       ]
     },
+    "snippet.project_file_content": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Snippet: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "snippet.project_get": {
       "any_of": [
         {
@@ -17330,6 +22555,22 @@
         }
       ]
     },
+    "snippet.project_user_agent_detail": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Snippet: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "snippet.update": {
       "any_of": [
         {
@@ -17340,6 +22581,22 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "snippet.user_agent_detail": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Snippet: Read"
+              ],
+              "at": [
+                "instance"
               ]
             }
           ]
@@ -17738,6 +22995,86 @@
         }
       ]
     },
+    "user.application_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Create"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.application_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Delete"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.application_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.application_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.application_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "OAuth Application: Update"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "user.approve": {
       "any_of": [
         {
@@ -17840,6 +23177,22 @@
           ],
           "at": [
             "project"
+          ]
+        }
+      ]
+    },
+    "user.counts": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Counts: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
           ]
         }
       ]
@@ -18212,6 +23565,54 @@
           ],
           "at": [
             "project"
+          ]
+        }
+      ]
+    },
+    "user.follow": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Follow"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.followers": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Follower: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.following": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Following: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
           ]
         }
       ]
@@ -18664,6 +24065,70 @@
         }
       ]
     },
+    "user.preferences_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Preference: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.preferences_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Preference: Update"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.push_subscription_register": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Mobile Push Subscription: Create"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.push_subscription_unregister": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Mobile Push Subscription: Delete"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "user.reject": {
       "any_of": [
         {
@@ -18671,6 +24136,38 @@
             {
               "permissions": [
                 "User: Reject"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.revoke_gpg_key": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "GPG Key: Revoke"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.revoke_gpg_key_for_user": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "GPG Key: Revoke"
               ],
               "at": [
                 "instance"
@@ -18738,6 +24235,70 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.support_pin_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Support PIN: Create"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.support_pin_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Support PIN: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.support_pin_get_for_user": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Support PIN: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.support_pin_revoke_for_user": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Support PIN: Revoke"
+              ],
+              "at": [
+                "instance"
               ]
             }
           ]
@@ -18824,6 +24385,22 @@
         }
       ]
     },
+    "user.unfollow": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "User: Unfollow"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "user.update_service_account": {
       "any_of": [
         {
@@ -18840,6 +24417,22 @@
         }
       ]
     },
+    "user.update_status": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Status: Update"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "user.upload_avatar": {
       "any_of": [
         {
@@ -18850,6 +24443,1126 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.vscode_settings_delete_all": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "VSCode Setting: Delete"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.vscode_settings_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "VSCode Setting: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.vscode_settings_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "VSCode Setting: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.vscode_settings_manifest": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "VSCode Setting: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.vscode_settings_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "VSCode Setting: Update"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.cleanup_policy_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry Cleanup Policy: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.cleanup_policy_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry Cleanup Policy: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.cleanup_policy_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry Cleanup Policy: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.cleanup_policy_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry Cleanup Policy: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_cache_entry_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_cache_entry_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_purge_cache": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_upstream_add": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_upstream_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_upstream_move": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_registry_upstream_remove": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_upstream_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_upstream_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_upstream_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_upstream_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_upstream_purge_cache": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_upstream_test": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_upstream_test_url": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.container_upstream_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_cache_entry_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_cache_entry_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Package: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_local_upstream_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_local_upstream_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_local_upstream_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_local_upstream_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_purge_cache": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_upstream_add": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_upstream_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_upstream_move": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_registry_upstream_remove": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_purge_cache": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_test": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_test_stored": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_test_url": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.maven_upstream_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_cache_entry_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_cache_entry_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_purge_cache": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_upstream_add": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_upstream_move": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "virtual_registry.npm_registry_upstream_remove": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Virtual Registry: Delete"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.ai_detection_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Flag: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.archive_export_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Archive Export: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.archive_export_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Archive Export: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.archive_export_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Archive Export: Read"
+              ],
+              "at": [
+                "project"
               ]
             }
           ]
@@ -18982,6 +25695,22 @@
             {
               "permissions": [
                 "Merge Request: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.create_from_finding": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability: Create"
               ],
               "at": [
                 "project"
@@ -19126,6 +25855,86 @@
         }
       ]
     },
+    "vulnerability.export_download": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Export: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.export_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Export: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.export_group_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Export: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.export_instance_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Export: Create"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.export_project_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Export: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "vulnerability.get": {
       "any_of": [
         {
@@ -19244,6 +26053,54 @@
             {
               "permissions": [
                 "Merge Request: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.issue_link_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Issue Link: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.issue_link_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Issue Link: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.issue_link_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Issue Link: Read"
               ],
               "at": [
                 "project"
@@ -19379,6 +26236,102 @@
             {
               "permissions": [
                 "Merge Request: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.note_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Note: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.note_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Note: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Note: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Note: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.note_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Vulnerability Note: Update"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "vulnerability.occurrence_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "SBOM Occurrence: Read"
               ],
               "at": [
                 "project"
@@ -19665,6 +26618,22 @@
         }
       ]
     },
+    "vulnerability.sast_scan": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Security Scan: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "vulnerability.severity_count": {
       "denied": {
         "cause": "graphql-type-undeclared",
@@ -19727,6 +26696,86 @@
             {
               "permissions": [
                 "Wiki: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wiki.note_create": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wiki.note_delete": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Delete"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wiki.note_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wiki.note_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wiki.note_update": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Update"
               ],
               "at": [
                 "project"
