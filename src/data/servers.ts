@@ -630,14 +630,14 @@ export const servers: McpServer[] = [
         "Free hosted GitLab MCP: 700+ operations with your own gitlab.com token, never written to disk.",
     },
     nativeCard: true,
-    version: "3.9.0",
+    version: "3.10.1",
     // Measured 2026-09-10 against 3.0.0+4d73bc0. Same probe as libgen and,
     // unlike what the audit assumed, no token is needed: the version check
     // runs before authorization, so the bad-version POST comes back
     // unauthenticated as a JSON-RPC -32022 whose `data.supported` is this
     // list. Re-measured on 3.2.0+73f17e6 (2026-10-10), on 3.3.0 (2026-10-24),
-    // on 3.4.0 (2026-11-01), on 3.8.0 (2026-12-03) and on 3.9.0
-    // (2026-12-17): unchanged.
+    // on 3.4.0 (2026-11-01), on 3.8.0 (2026-12-03), on 3.9.0
+    // (2026-12-17) and on 3.10.1 (2026-12-21): unchanged.
     supportedProtocolVersions: [
       "2026-07-28",
       "2025-11-25",
@@ -759,8 +759,8 @@ export const servers: McpServer[] = [
             es: "El endpoint gitlab de mcp.jmrp.io es igualmente personal, sin SLA ni garantía de continuidad. Para algo crítico, levanta tu propia instancia: el servidor es open source y un único binario estático.",
           },
           {
-            en: "Each credential has its own budget on each of the three instances: 60 calls a second that reach GitLab, in bursts of up to 40, with listing the catalogue on a separate bucket that refills a tenth as fast. Past that, what you spend is gitlab.com's quota, under your own token.",
-            es: "Cada credencial tiene su propio presupuesto en cada una de las tres instancias: 60 llamadas por segundo que lleguen a GitLab, en ráfagas de hasta 40, y el listado del catálogo en un cubo aparte que se rellena diez veces más despacio. Por encima de eso, lo que gastas es la cuota de gitlab.com, con tu propio token.",
+            en: "Each credential has its own budget on each of the three instances: 10 calls a second that reach GitLab, in bursts of up to 40, with listing the catalogue on a separate bucket that refills a tenth as fast. Past that, what you spend is gitlab.com's quota, under your own token.",
+            es: "Cada credencial tiene su propio presupuesto en cada una de las tres instancias: 10 llamadas por segundo que lleguen a GitLab, en ráfagas de hasta 40, y el listado del catálogo en un cubo aparte que se rellena diez veces más despacio. Por encima de eso, lo que gastas es la cuota de gitlab.com, con tu propio token.",
           },
           // gitlab-mcp-server 3.1.0 (#897) made these budgets configurable and
           // added the distinct-token one; the figures are its defaults, which
@@ -786,11 +786,12 @@ export const servers: McpServer[] = [
     ],
     // Agrees with the `limits` notice above. It used to say the server added
     // no quota of its own, which was never true of this deployment: the flags
-    // pass --rate-limit-rps=60, charged per credential on every call that
-    // reaches GitLab, with the default burst of 40 (tenancy.ToolCallBurst).
+    // pass --rate-limit-rps=10 and --rate-limit-burst=40, charged per
+    // credential on every call that reaches GitLab. It was 60 until
+    // 2026-12-21: 3,600 a minute, above the 2,000 gitlab.com gives a user.
     rateLimit: {
-      en: "Each credential gets 60 calls a second to GitLab per instance, in bursts of up to 40, and repeated failed sign-ins block the address for a while. Beyond that, every call is spent against gitlab.com's limits, under your own token.",
-      es: "Cada credencial tiene 60 llamadas por segundo a GitLab por instancia, en ráfagas de hasta 40, y los accesos fallidos repetidos bloquean la dirección durante un tiempo. Por encima de eso, cada llamada se descuenta de los límites de gitlab.com, con tu propio token.",
+      en: "Each credential gets 10 calls a second to GitLab per instance, in bursts of up to 40, and repeated failed sign-ins block the address for a while. Beyond that, every call is spent against gitlab.com's limits, under your own token.",
+      es: "Cada credencial tiene 10 llamadas por segundo a GitLab por instancia, en ráfagas de hasta 40, y los accesos fallidos repetidos bloquean la dirección durante un tiempo. Por encima de eso, cada llamada se descuenta de los límites de gitlab.com, con tu propio token.",
     },
     oauth: {
       clientId:
@@ -801,8 +802,8 @@ export const servers: McpServer[] = [
         "https://mcp.jmrp.io/.well-known/oauth-protected-resource/gitlab",
       // Measured on 3.1.0+17f13ba (2026-09-22), on the 3.1.0 release,
       // 3.1.0+6cf683b (2026-09-30), on 3.2.0+73f17e6 (2026-10-10), on 3.3.0
-      // (2026-10-24), on 3.4.0 (2026-11-01), on 3.8.0 (2026-12-03) and on
-      // 3.9.0 (2026-12-17): `["api"]`. See the type.
+      // (2026-10-24), on 3.4.0 (2026-11-01), on 3.8.0 (2026-12-03), on
+      // 3.9.0 (2026-12-17) and on 3.10.1 (2026-12-21): `["api"]`. See the type.
       advertisedScopes: ["api"],
       callbackPort: 8090,
       // The read-only application behind the inspector's sign-in button.
