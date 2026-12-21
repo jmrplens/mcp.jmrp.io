@@ -50,7 +50,7 @@ is the path for headless and CI use.
 
 ## Development
 
-Requires Node 24 and pnpm.
+Requires Node 26 and pnpm.
 
 ```bash
 pnpm install

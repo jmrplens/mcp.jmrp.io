@@ -54,15 +54,18 @@ try {
   console.warn(`[Verify] Warning: Failed to load .env file: ${message}`);
 }
 
+/** The escape character every ANSI sequence starts with. */
+const ESC = "\u{1B}";
+
 // ANSI colors for pretty output
 const colors = {
-  reset: "\u{1B}[0m",
-  bright: "\u{1B}[1m",
-  green: "\u{1B}[32m",
-  yellow: "\u{1B}[33m",
-  red: "\u{1B}[31m",
-  cyan: "\u{1B}[36m",
-  magenta: "\u{1B}[35m",
+  reset: `${ESC}[0m`,
+  bright: `${ESC}[1m`,
+  green: `${ESC}[32m`,
+  yellow: `${ESC}[33m`,
+  red: `${ESC}[31m`,
+  cyan: `${ESC}[36m`,
+  magenta: `${ESC}[35m`,
 };
 
 /**

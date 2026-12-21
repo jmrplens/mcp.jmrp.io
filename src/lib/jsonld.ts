@@ -1359,6 +1359,11 @@ function noticeAnswer(notice: McpNotice, lang: Lang): string {
     .replaceAll("`", "");
 }
 
+/** U+2028, valid in JSON but a line break to some parsers. */
+const LINE_SEPARATOR = "\u{2028}";
+/** U+2029, the same case as {@link LINE_SEPARATOR}. */
+const PARAGRAPH_SEPARATOR = "\u{2029}";
+
 /**
 Serializes an object for embedding in `<script type="application/ld+json">`.
 
@@ -1377,6 +1382,6 @@ export function safeJsonLd(data: unknown): string {
     .replaceAll("<", String.raw`\u003c`)
     .replaceAll(">", String.raw`\u003e`)
     .replaceAll("&", String.raw`\u0026`)
-    .replaceAll("\u{2028}", String.raw`\u2028`)
-    .replaceAll("\u{2029}", String.raw`\u2029`);
+    .replaceAll(LINE_SEPARATOR, String.raw`\u2028`)
+    .replaceAll(PARAGRAPH_SEPARATOR, String.raw`\u2029`);
 }
