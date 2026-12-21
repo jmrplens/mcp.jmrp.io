@@ -297,6 +297,9 @@ test("the brake cuts a burst: fifteen clicks are not fifteen requests", async ({
   const sent = await stubMcp(page, () => ({ json: TOOLS_LIST }));
   await page.goto("/inspector/");
 
+  // Every click's status, not only the last one's: one click in each 400 ms
+  // gap is let through, so whether the fifteenth is refused is luck.
+  const seen: string[] = [];
   for (let i = 0; i < 15; i++) {
     // Both of these are the test, not sloppiness: `force` because a click
     // may land while the button is briefly disabled mid-flight, and the fixed
@@ -306,8 +309,9 @@ test("the brake cuts a burst: fifteen clicks are not fifteen requests", async ({
     await loadButton(page).click({ force: true });
     // eslint-disable-next-line playwright/no-wait-for-timeout
     await page.waitForTimeout(120);
+    seen.push(await status(page).innerText());
   }
-  await expect(status(page)).toContainText("Slow down");
+  expect(seen.join("\n")).toContain("Slow down");
   expect(sent.length).toBeLessThan(15);
 });
 
