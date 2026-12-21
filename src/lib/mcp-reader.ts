@@ -40,6 +40,9 @@ function text(
   return typeof value === "string" && value !== "" ? value : undefined;
 }
 
+/** Invisible, and enough to stop a run of backticks from being one. */
+const ZERO_WIDTH_SPACE = "\u{200B}";
+
 /**
 A fenced code block that its own content cannot close.
 
@@ -50,7 +53,11 @@ between the first two backticks. It looks the same and no longer matches.
 function fence(body: string, lang = ""): string {
   const safe = body
     .split("\n")
-    .map((line) => line.replace(/^(\s*)```/, "$1`\u{200B}``"))
+    .map((line) =>
+      line.replace(/^\s*```/, (fenceStart) =>
+        fenceStart.replace("`", () => `\`${ZERO_WIDTH_SPACE}`),
+      ),
+    )
     .join("\n");
   return `\`\`\`${lang}\n${safe}\n\`\`\``;
 }

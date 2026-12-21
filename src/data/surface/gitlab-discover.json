@@ -3,13 +3,13 @@
     "endpoint": "https://mcp.jmrp.io/gitlab/mcp",
     "method": "server/discover",
     "protocolVersion": "2026-07-28",
-    "generatedAt": "2026-12-14T04:10:03Z"
+    "generatedAt": "2026-12-21T21:13:42Z"
   },
   "serverInfo": {
     "name": "gitlab-mcp-server",
     "title": "GitLab MCP Server",
     "description": "Model Context Protocol server for GitLab: projects, issues, merge requests, pipelines, repositories, releases, groups, and admin workflows over the GitLab REST and GraphQL APIs.",
-    "version": "3.9.0",
+    "version": "3.10.1",
     "websiteUrl": "https://docs.jmrp.io/gitlab-mcp-server/"
   },
   "supportedVersions": [

@@ -693,7 +693,8 @@ async function collectGitlabActions(
 // it is one resources/read per action — 977 on 3.3.0 — paced by the
 // server's own limit on resources/read (-42900), which lets a burst through
 // and then refuses until it refills. Measured: about 13 s for 768 actions
-// (2026-10-10), 16.5 s for 977 (2026-10-24), four in flight.
+// (2026-10-10), 16.5 s for 977 (2026-10-24), four in flight; 139.5 s for 1,429
+// (2026-12-21), once the deployment went from 60 calls a second to 10.
 //
 // The block only changes with a release, so the details are read again only
 // when the committed snapshot is from another sourceVersion or covers a

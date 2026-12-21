@@ -2,10 +2,10 @@
   "meta": {
     "endpoint": "https://mcp.jmrp.io/gitlab/mcp",
     "uriTemplate": "gitlab://tools/{id}",
-    "sourceVersion": "3.9.0",
-    "gitlabVersion": "19.6.1",
-    "actionCount": 1422,
-    "generatedAt": "2026-12-14T04:10:03Z"
+    "sourceVersion": "3.10.1",
+    "gitlabVersion": "19.7.0",
+    "actionCount": 1429,
+    "generatedAt": "2026-12-21T21:13:42Z"
   },
   "actions": {
     "access.approve_group": {
@@ -1762,11 +1762,177 @@
       ]
     },
     "branch.rule_list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "BranchRule",
-        "effect": "removed-items"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            },
+            {
+              "permissions": [
+                "Branch Rule: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "project { branchRules { nodes { branchProtection } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Protected Branch: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { branchProtection { pushAccessLevels } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Protected Branch: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { branchProtection { pushAccessLevels { nodes { deployKey } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Deploy Key: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { branchProtection { mergeAccessLevels } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Protected Branch: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { branchProtection { pushAccessLevels { nodes { group } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Group: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { branchProtection { mergeAccessLevels { nodes { group } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Group: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { branchProtection { unprotectAccessLevels } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Protected Branch: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { branchProtection { unprotectAccessLevels { nodes { group } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Group: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { approvalRules { nodes } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Approval Rule: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { approvalRules { nodes { eligibleApprovers { nodes } } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { branchRules { nodes { externalStatusChecks { nodes } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "External Status Check: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "branch.unprotect": {
       "any_of": [
@@ -1800,19 +1966,154 @@
         }
       ]
     },
+    "ci_catalog.bundled_component_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Bundled Resource: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ci_catalog.bundled_component_list": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Bundled Resource: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "ci_catalog.bundled_version_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Bundled Resource: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "ci_catalog.get": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "CiCatalogResource",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Resource: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "ciCatalogResource { versions }",
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Resource: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "ciCatalogResource { versions { nodes { author } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "ciCatalogResource { versions { nodes { commit } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Code: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "ciCatalogResource { latestVersion }",
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Resource: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "ci_catalog.list": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "CiCatalogResource",
-        "effect": "removed-items"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Resource: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "ciCatalogResources { nodes { versions } }",
+          "needs": [
+            {
+              "permissions": [
+                "Catalog Resource: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "ci_catalog.publish": {
       "any_of": [
@@ -2087,11 +2388,20 @@
       ]
     },
     "compliance_policy.store_action_list": {
-      "denied": {
-        "cause": "rest-todo",
-        "element": "GET /security/policy_store/actions",
-        "effect": "refused"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "compliance_policy.store_group_create": {
       "any_of": [
@@ -2254,18 +2564,52 @@
       ]
     },
     "compliance_policy.store_rule_list": {
-      "denied": {
-        "cause": "rest-todo",
-        "element": "GET /security/policy_store/rules",
-        "effect": "refused"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "compliance_policy.store_tool_call_snapshot": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Policy Store Policy: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "compliance_policy.store_trigger_list": {
-      "denied": {
-        "cause": "rest-todo",
-        "element": "GET /security/policy_store/triggers",
-        "effect": "refused"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "compliance_policy.update": {
       "any_of": [
@@ -2475,7 +2819,7 @@
           "needs": [
             {
               "permissions": [
-                "Dora Metric: Read"
+                "DORA Metric: Read"
               ],
               "at": [
                 "project"
@@ -2491,7 +2835,7 @@
           "needs": [
             {
               "permissions": [
-                "Dora Metric: Read"
+                "DORA Metric: Read"
               ],
               "at": [
                 "group"
@@ -2507,7 +2851,7 @@
           "needs": [
             {
               "permissions": [
-                "Dora Metric: Read"
+                "DORA Metric: Read"
               ],
               "at": [
                 "project"
@@ -4662,6 +5006,20 @@
       ],
       "empty_without": [
         {
+          "selection": "namespace { workItem { widgets } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
           "selection": "namespace { workItem { widgets { discussions { nodes } } } }",
           "needs": [
             {
@@ -4770,6 +5128,20 @@
         }
       ],
       "empty_without": [
+        {
+          "selection": "namespace { workItem { widgets } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
         {
           "selection": "namespace { workItem { widgets { discussions { nodes } } } }",
           "needs": [
@@ -5212,6 +5584,20 @@
       ],
       "empty_without": [
         {
+          "selection": "namespace { workItem { widgets } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
           "selection": "namespace { workItem { widgets { children { nodes } } } }",
           "needs": [
             {
@@ -5234,6 +5620,20 @@
               ],
               "at": [
                 "user"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "namespace { workItem { widgets { children { nodes { widgets } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
               ]
             }
           ]
@@ -5291,6 +5691,20 @@
       ],
       "empty_without": [
         {
+          "selection": "workItem { widgets }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
           "selection": "workItem { widgets { parent } }",
           "needs": [
             {
@@ -5343,6 +5757,20 @@
       ],
       "empty_without": [
         {
+          "selection": "namespace { workItem { widgets } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
           "selection": "namespace { workItem { widgets { children { nodes } } } }",
           "needs": [
             {
@@ -5370,11 +5798,39 @@
           ]
         },
         {
+          "selection": "namespace { workItem { widgets { children { nodes { widgets } } } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
           "selection": "namespace { workItem { widgets { children { nodes { widgets { labels { nodes } } } } } } }",
           "needs": [
             {
               "permissions": [
                 "Label: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "workItem { widgets }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
               ],
               "at": [
                 "project",
@@ -5726,6 +6182,20 @@
       ],
       "empty_without": [
         {
+          "selection": "namespace { workItem { widgets } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
+        {
           "selection": "namespace { workItem { widgets { discussions { nodes } } } }",
           "needs": [
             {
@@ -5821,6 +6291,20 @@
         }
       ],
       "empty_without": [
+        {
+          "selection": "namespace { workItem { widgets } }",
+          "needs": [
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        },
         {
           "selection": "namespace { workItem { widgets { discussions { nodes } } } }",
           "needs": [
@@ -7691,6 +8175,22 @@
         }
       ]
     },
+    "group.organization_artifact_central_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization: Read"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "group.organization_create": {
       "any_of": [
         {
@@ -7730,6 +8230,22 @@
             {
               "permissions": [
                 "Organization User: Create"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "group.organization_user_get": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Organization: Read"
               ],
               "at": [
                 "instance"
@@ -10800,6 +11316,42 @@
               ],
               "at": [
                 "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "issue.work_item_convert": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Namespace: Read"
+              ],
+              "at": [
+                "project",
+                "group",
+                "user"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Read"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Work Item: Update"
+              ],
+              "at": [
+                "project",
+                "group"
               ]
             }
           ]
@@ -14534,30 +15086,6 @@
         }
       ]
     },
-    "orbit.exclude_group": {
-      "any_of": [
-        {
-          "needs": [
-            {
-              "permissions": [
-                "Orbit Setting: Update"
-              ],
-              "at": [
-                "instance"
-              ]
-            },
-            {
-              "permissions": [
-                "Group: Read"
-              ],
-              "at": [
-                "group"
-              ]
-            }
-          ]
-        }
-      ]
-    },
     "orbit.graph_status": {
       "any_of": [
         {
@@ -14628,6 +15156,112 @@
             }
           ]
         }
+      ],
+      "empty_without": [
+        {
+          "selection": "groups { nodes { orbit { access } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Setting: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "groups { nodes { orbit { trial } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Trial: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "projects { nodes { orbit { access } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Setting: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "projects { nodes { orbit { trial } } }",
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Trial: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "group { orbit { access } }",
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Setting: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "group { orbit { trial } }",
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Trial: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { orbit { access } }",
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Setting: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        },
+        {
+          "selection": "project { orbit { trial } }",
+          "needs": [
+            {
+              "permissions": [
+                "Orbit Trial: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
       ]
     },
     "orbit.grep": {
@@ -14641,22 +15275,6 @@
               ],
               "at": [
                 "user"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "orbit.instance_start_trial": {
-      "any_of": [
-        {
-          "needs": [
-            {
-              "permissions": [
-                "Orbit Trial: Start"
-              ],
-              "at": [
-                "instance"
               ]
             }
           ]
@@ -14841,30 +15459,6 @@
               ],
               "at": [
                 "user"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    "orbit.unexclude_group": {
-      "any_of": [
-        {
-          "needs": [
-            {
-              "permissions": [
-                "Orbit Setting: Update"
-              ],
-              "at": [
-                "instance"
-              ]
-            },
-            {
-              "permissions": [
-                "Group: Read"
-              ],
-              "at": [
-                "group"
               ]
             }
           ]
@@ -16332,6 +16926,45 @@
         }
       ]
     },
+    "pipeline.list_with_user": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            },
+            {
+              "permissions": [
+                "Pipeline: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "project { pipelines { nodes { user } } }",
+          "needs": [
+            {
+              "permissions": [
+                "User: Read"
+              ],
+              "at": [
+                "user"
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "pipeline.resource_group_current_job": {
       "any_of": [
         {
@@ -17395,6 +18028,22 @@
       ]
     },
     "project.dependency_firewall_evaluate": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Dependency Firewall Evaluation: Create"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "project.dependency_firewall_evaluate_cache": {
       "any_of": [
         {
           "needs": [
@@ -21824,11 +22473,28 @@
       }
     },
     "security_attribute.create": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "SecurityAttribute",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Security Attribute: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Security Attribute: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "security_attribute.delete": {
       "any_of": [
@@ -21863,18 +22529,67 @@
       ]
     },
     "security_attribute.update": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "SecurityAttribute",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Security Attribute: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Security Attribute: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "security_category.create": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "SecurityCategory",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Security Attribute: Create"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Security Attribute: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "securityCategoryCreate { securityCategory { securityAttributes } }",
+          "needs": [
+            {
+              "permissions": [
+                "Security Attribute: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "security_category.delete": {
       "any_of": [
@@ -21893,11 +22608,43 @@
       ]
     },
     "security_category.update": {
-      "denied": {
-        "cause": "graphql-payload-undeclared",
-        "element": "SecurityCategory",
-        "effect": "committed-then-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Security Attribute: Update"
+              ],
+              "at": [
+                "group"
+              ]
+            },
+            {
+              "permissions": [
+                "Security Attribute: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ],
+      "empty_without": [
+        {
+          "selection": "securityCategoryUpdate { securityCategory { securityAttributes } }",
+          "needs": [
+            {
+              "permissions": [
+                "Security Attribute: Read"
+              ],
+              "at": [
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "security_finding.list": {
       "denied": {
@@ -21907,25 +22654,71 @@
       }
     },
     "security_scan_profile.attach": {
-      "denied": {
-        "cause": "graphql-mutation-undeclared",
-        "element": "securityScanProfileAttach",
-        "effect": "refused"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Security Scan Profiles: Apply"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "security_scan_profile.detach": {
-      "denied": {
-        "cause": "graphql-mutation-undeclared",
-        "element": "securityScanProfileDetach",
-        "effect": "refused"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Security Scan Profiles: Apply"
+              ],
+              "at": [
+                "project",
+                "group"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "security_scan_profile.list_project_statuses": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "ScanProfileProjectStatus",
-        "effect": "list-null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            },
+            {
+              "permissions": [
+                "Security Scan Profiles: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            },
+            {
+              "permissions": [
+                "Security Scan Profiles: Read"
+              ],
+              "at": [
+                "group",
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "server.health_check": {
       "any_of": [
@@ -23428,6 +24221,22 @@
             {
               "permissions": [
                 "Identity: Delete"
+              ],
+              "at": [
+                "instance"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "user.delete_phone_number": {
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Phone Number Validation: Delete"
               ],
               "at": [
                 "instance"
@@ -25594,7 +26403,6 @@
       ],
       "always_empty": [
         "vulnerabilityConfirm { vulnerability { findingTokenStatus } }",
-        "vulnerabilityConfirm { vulnerability { location { kubernetesResource } } }",
         "vulnerabilityConfirm { vulnerability { issueLinks { nodes } } }"
       ],
       "empty_without": [
@@ -25745,7 +26553,6 @@
       ],
       "always_empty": [
         "vulnerabilityDismiss { vulnerability { findingTokenStatus } }",
-        "vulnerabilityDismiss { vulnerability { location { kubernetesResource } } }",
         "vulnerabilityDismiss { vulnerability { issueLinks { nodes } } }"
       ],
       "empty_without": [
@@ -25952,7 +26759,6 @@
       ],
       "always_empty": [
         "vulnerability { findingTokenStatus }",
-        "vulnerability { location { kubernetesResource } }",
         "vulnerability { issueLinks { nodes } }"
       ],
       "empty_without": [
@@ -26135,7 +26941,6 @@
       ],
       "always_empty": [
         "project { vulnerabilities { nodes { findingTokenStatus } } }",
-        "project { vulnerabilities { nodes { location { kubernetesResource } } } }",
         "project { vulnerabilities { nodes { issueLinks { nodes } } } }"
       ],
       "empty_without": [
@@ -26373,7 +27178,6 @@
       ],
       "always_empty": [
         "vulnerabilityResolve { vulnerability { findingTokenStatus } }",
-        "vulnerabilityResolve { vulnerability { location { kubernetesResource } } }",
         "vulnerabilityResolve { vulnerability { issueLinks { nodes } } }"
       ],
       "empty_without": [
@@ -26508,7 +27312,6 @@
       ],
       "always_empty": [
         "vulnerabilityRevertToDetected { vulnerability { findingTokenStatus } }",
-        "vulnerabilityRevertToDetected { vulnerability { location { kubernetesResource } } }",
         "vulnerabilityRevertToDetected { vulnerability { issueLinks { nodes } } }"
       ],
       "empty_without": [
@@ -26635,11 +27438,28 @@
       ]
     },
     "vulnerability.severity_count": {
-      "denied": {
-        "cause": "graphql-type-undeclared",
-        "element": "VulnerabilitySeveritiesCount",
-        "effect": "null"
-      }
+      "any_of": [
+        {
+          "needs": [
+            {
+              "permissions": [
+                "Project: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            },
+            {
+              "permissions": [
+                "Security Dashboard: Read"
+              ],
+              "at": [
+                "project"
+              ]
+            }
+          ]
+        }
+      ]
     },
     "wiki.create": {
       "any_of": [

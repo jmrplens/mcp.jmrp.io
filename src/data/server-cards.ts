@@ -652,7 +652,7 @@ export function summarizeServerCardDocument(
         // Defensive, not evidence-based: every prompt in both cards has at
         // least one argument today, but nothing guarantees a future prompt
         // keeps it that way, and `[]` is the honest reading of "none declared".
-        arguments: args ?? [],
+        arguments: Array.isArray(args) ? args : [],
         icons: filterIcons(icons),
       }),
     ),

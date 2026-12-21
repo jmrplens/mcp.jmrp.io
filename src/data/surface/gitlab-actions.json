@@ -4,9 +4,9 @@
     "resourceUri": "gitlab://tools",
     "surface": "dynamic",
     "uriTemplate": "gitlab://tools/{id}",
-    "sourceVersion": "3.9.0",
-    "entryCount": 1423,
-    "actionCount": 1422,
+    "sourceVersion": "3.10.1",
+    "entryCount": 1430,
+    "actionCount": 1429,
     "visibleTools": [
       {
         "name": "gitlab_execute_action",
@@ -23,7 +23,7 @@
     ],
     "ttlMs": 300000,
     "cacheScope": "private",
-    "generatedAt": "2026-12-14T04:10:03Z"
+    "generatedAt": "2026-12-21T21:13:42Z"
   },
   "domains": [
     {
@@ -58,9 +58,9 @@
     },
     {
       "domain": "ci_catalog",
-      "count": 3,
+      "count": 6,
       "destructiveCount": 0,
-      "readOnlyCount": 2
+      "readOnlyCount": 5
     },
     {
       "domain": "ci_variable",
@@ -70,9 +70,9 @@
     },
     {
       "domain": "compliance_policy",
-      "count": 15,
+      "count": 16,
       "destructiveCount": 2,
-      "readOnlyCount": 8
+      "readOnlyCount": 9
     },
     {
       "domain": "custom_emoji",
@@ -124,9 +124,9 @@
     },
     {
       "domain": "group",
-      "count": 230,
+      "count": 232,
       "destructiveCount": 57,
-      "readOnlyCount": 100
+      "readOnlyCount": 102
     },
     {
       "domain": "group_scim",
@@ -142,8 +142,8 @@
     },
     {
       "domain": "issue",
-      "count": 141,
-      "destructiveCount": 14,
+      "count": 142,
+      "destructiveCount": 15,
       "readOnlyCount": 84
     },
     {
@@ -184,8 +184,8 @@
     },
     {
       "domain": "orbit",
-      "count": 21,
-      "destructiveCount": 5,
+      "count": 18,
+      "destructiveCount": 2,
       "readOnlyCount": 15
     },
     {
@@ -196,15 +196,15 @@
     },
     {
       "domain": "pipeline",
-      "count": 36,
+      "count": 37,
       "destructiveCount": 6,
-      "readOnlyCount": 18
+      "readOnlyCount": 19
     },
     {
       "domain": "project",
-      "count": 175,
+      "count": 176,
       "destructiveCount": 38,
-      "readOnlyCount": 74
+      "readOnlyCount": 75
     },
     {
       "domain": "release",
@@ -280,8 +280,8 @@
     },
     {
       "domain": "user",
-      "count": 102,
-      "destructiveCount": 25,
+      "count": 103,
+      "destructiveCount": 26,
       "readOnlyCount": 48
     },
     {
@@ -484,7 +484,7 @@
       "domain": "access",
       "destructive": false,
       "read_only": true,
-      "description": "List a project's SSH deploy keys with ordering and pagination. Returns: deploy keys with id, title, fingerprint, can_push, expiry, and pagination metadata. See also: access.deploy_key_get, access.deploy_key_add, access.deploy_key_enable.",
+      "description": "List a project's SSH deploy keys with pagination. Returns: deploy keys with id, title, fingerprint, can_push, expiry, and pagination metadata. See also: access.deploy_key_get, access.deploy_key_add, access.deploy_key_enable.",
       "required_params": [
         {
           "name": "project_id",
@@ -498,7 +498,7 @@
       "domain": "access",
       "destructive": false,
       "read_only": true,
-      "description": "List the deploy keys across a user's projects (admin only) with ordering and pagination. Returns: deploy keys with id, title, fingerprint, can_push, expiry, and pagination metadata. See also: access.deploy_key_list_project, access.deploy_key_get, user.get.",
+      "description": "List the deploy keys across a user's projects (admin only) with pagination. Returns: deploy keys with id, title, fingerprint, can_push, expiry, and pagination metadata. See also: access.deploy_key_list_project, access.deploy_key_get, user.get.",
       "required_params": [
         {
           "name": "user_id",
@@ -914,7 +914,7 @@
       "domain": "access",
       "destructive": false,
       "read_only": false,
-      "description": "Exchange this request's credential for a short-lived JWT of one modular service's audience. Returns: the access token, its type, issued token type and granted lifetime in seconds. See also: access.token_personal_self_associations.",
+      "description": "Exchange this request's credential for a short-lived JWT of one modular service's audience. Returns: the access token, its type, issued token type, granted lifetime in seconds and, for an audience bound to a resource, the granted scope. See also: access.token_personal_self_associations.",
       "required_params": [
         {
           "name": "audience",
@@ -1682,7 +1682,7 @@
       "domain": "branch",
       "destructive": false,
       "read_only": true,
-      "description": "List protected branches and wildcard rules for a project with optional search, ordering, and offset pagination. Returns: protected rules with push/merge/unprotect access-level arrays and pagination metadata. See also: branch.get_protected, branch.protect, branch.update_protected.",
+      "description": "List protected branches and wildcard rules for a project with optional search and offset pagination. Returns: protected rules with push/merge/unprotect access-level arrays and pagination metadata. See also: branch.get_protected, branch.protect, branch.update_protected.",
       "required_params": [
         {
           "name": "project_id",
@@ -1755,6 +1755,62 @@
         {
           "name": "project_id",
           "type": "string|integer"
+        }
+      ]
+    },
+    {
+      "id": "ci_catalog.bundled_component_get",
+      "title": "CI Catalog Bundled Component Get",
+      "domain": "ci_catalog",
+      "destructive": false,
+      "read_only": true,
+      "description": "Get one bundled CI/CD Catalog component. Returns: its server, project path, version, name, SHA-256, spec and content. See also: ci_catalog.bundled_component_list, ci_catalog.bundled_version_get.",
+      "required_params": [
+        {
+          "name": "full_path",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "semver",
+          "type": "string"
+        },
+        {
+          "name": "server_fqdn",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "id": "ci_catalog.bundled_component_list",
+      "title": "CI Catalog Bundled Component List",
+      "domain": "ci_catalog",
+      "destructive": false,
+      "read_only": true,
+      "description": "List the bundled CI/CD Catalog components. Returns: each component's server, project path, version, name and SHA-256, with keyset pagination. See also: ci_catalog.bundled_component_get, ci_catalog.bundled_version_get, ci_catalog.list."
+    },
+    {
+      "id": "ci_catalog.bundled_version_get",
+      "title": "CI Catalog Bundled Version Get",
+      "domain": "ci_catalog",
+      "destructive": false,
+      "read_only": true,
+      "description": "Get one bundled version of a GitLab-maintained CI/CD Catalog resource. Returns: its server, project path, name, description, version, release date and README. See also: ci_catalog.bundled_component_list, ci_catalog.bundled_component_get.",
+      "required_params": [
+        {
+          "name": "full_path",
+          "type": "string"
+        },
+        {
+          "name": "semver",
+          "type": "string"
+        },
+        {
+          "name": "server_fqdn",
+          "type": "string"
         }
       ]
     },
@@ -1914,7 +1970,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": true,
-      "description": "List a group's CI/CD variables with order_by, sort, and offset pagination. Returns: each variable's key, value, type, protected/masked/hidden/raw flags, environment scope, description, and pagination metadata. See also: ci_variable.group_get, ci_variable.group_create, ci_variable.group_update.",
+      "description": "List a group's CI/CD variables with offset pagination. Returns: each variable's key, value, type, protected/masked/hidden/raw flags, environment scope, description, and pagination metadata. See also: ci_variable.group_get, ci_variable.group_create, ci_variable.group_update.",
       "required_params": [
         {
           "name": "group_id",
@@ -1992,7 +2048,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": true,
-      "description": "List instance-level CI/CD variables with order_by, sort, and offset pagination (admin-only). Returns: each variable's key, value (raw even when masked, because masking redacts CI job logs, not this API), type, protected/masked/raw flags, description, and pagination metadata. See also: ci_variable.instance_get, ci_variable.instance_create, ci_variable.instance_update, ci_variable.instance_delete."
+      "description": "List instance-level CI/CD variables with offset pagination (admin-only). Returns: each variable's key, value (raw even when masked, because masking redacts CI job logs, not this API), type, protected/masked/raw flags, description, and pagination metadata. See also: ci_variable.instance_get, ci_variable.instance_create, ci_variable.instance_update, ci_variable.instance_delete."
     },
     {
       "id": "ci_variable.instance_update",
@@ -2014,7 +2070,7 @@
       "domain": "ci_variable",
       "destructive": false,
       "read_only": true,
-      "description": "List a project's CI/CD variables with order_by, sort, and offset pagination. Returns: each variable's key, type, protected/masked/hidden/raw flags, environment scope, description, and pagination metadata. See also: ci_variable.get, ci_variable.create, ci_variable.update.",
+      "description": "List a project's CI/CD variables with offset pagination. Returns: each variable's key, type, protected/masked/hidden/raw flags, environment scope, description, and pagination metadata. See also: ci_variable.get, ci_variable.create, ci_variable.update.",
       "required_params": [
         {
           "name": "project_id",
@@ -2365,6 +2421,20 @@
       "description": "List the rule kinds a policy store security policy can be built from. Returns: each rule kind's id and name. See also: compliance_policy.store_trigger_list, compliance_policy.store_action_list."
     },
     {
+      "id": "compliance_policy.store_tool_call_snapshot",
+      "title": "Compliance Policy Store Tool Call Snapshot",
+      "domain": "compliance_policy",
+      "destructive": false,
+      "read_only": true,
+      "description": "Read the AI agent tool call policies enforced on a project as patterns (Ultimate, experiment). Returns: each policy with its action, message and rules, and the rules only GitLab evaluates. See also: compliance_policy.store_group_list, compliance_policy.store_rule_list.",
+      "required_params": [
+        {
+          "name": "project_id",
+          "type": "string|integer"
+        }
+      ]
+    },
+    {
       "id": "compliance_policy.store_trigger_list",
       "title": "Compliance Policy Store Trigger List",
       "domain": "compliance_policy",
@@ -2512,7 +2582,7 @@
       "domain": "dependency",
       "destructive": false,
       "read_only": false,
-      "description": "Export a project's dependency list as a JSON object, CSV or CycloneDX 1.6 SBOM (Ultimate). export_type cyclonedx_1_6_json needs GitLab 17.11. Creation is async: poll dependency.export_get until has_finished is true, and stop and report the failure if its status is failed. On GitLab 17.9 the read answers an unfinished export without its status and a failed export never finishes, so bound the poll there and report the outcome as unknown once the bound passes. Returns: the export's ID, status, type and download URL. See also: dependency.export_get, dependency.export_download.",
+      "description": "Export a project's dependency list as a JSON object, CSV or CycloneDX 1.6 SBOM (Ultimate). export_type cyclonedx_1_6_json needs GitLab 17.11, and from 19.7 separate_component_group_and_name writes its component groups as a field of their own. Creation is async: poll dependency.export_get until has_finished is true, and stop and report the failure if its status is failed. On GitLab 17.9 the read answers an unfinished export without its status and a failed export never finishes, so bound the poll there and report the outcome as unknown once the bound passes. Returns: the export's ID, status, type and download URL. See also: dependency.export_get, dependency.export_download.",
       "required_params": [
         {
           "name": "project_id",
@@ -3234,7 +3304,7 @@
       "domain": "environment",
       "destructive": false,
       "read_only": true,
-      "description": "List protected environments in a project with order_by/sort and offset pagination. Returns: protected environments with their deploy access levels, required approval count, approval rules, and pagination metadata. See also: environment.protected_get, environment.protected_protect, environment.list.",
+      "description": "List protected environments in a project with offset pagination. Returns: protected environments with their deploy access levels, required approval count, approval rules, and pagination metadata. See also: environment.protected_get, environment.protected_protect, environment.list.",
       "required_params": [
         {
           "name": "project_id",
@@ -3570,7 +3640,7 @@
       "domain": "feature_flags",
       "destructive": false,
       "read_only": true,
-      "description": "List feature flags in a project with optional scope filter, ordering, and pagination. Returns: matching feature flags with active state, version, scopes, strategies, and pagination metadata. See also: feature_flags.feature_flag_get, feature_flags.feature_flag_create.",
+      "description": "List feature flags in a project with optional scope filter and pagination. Returns: matching feature flags with active state, version, scopes, strategies, and pagination metadata. See also: feature_flags.feature_flag_get, feature_flags.feature_flag_create.",
       "required_params": [
         {
           "name": "project_id",
@@ -3692,7 +3762,7 @@
       "domain": "feature_flags",
       "destructive": false,
       "read_only": true,
-      "description": "List feature flag user lists for a project with search, ordering, and offset pagination. Returns: each list's id, iid, project_id, name, user_xids, created_at, updated_at, plus pagination metadata. See also: feature_flags.ff_user_list_get, feature_flags.ff_user_list_create.",
+      "description": "List feature flag user lists for a project with search and offset pagination. Returns: each list's id, iid, project_id, name, user_xids, created_at, updated_at, plus pagination metadata. See also: feature_flags.ff_user_list_get, feature_flags.ff_user_list_create.",
       "required_params": [
         {
           "name": "project_id",
@@ -6655,6 +6725,20 @@
       ]
     },
     {
+      "id": "group.organization_artifact_central_get",
+      "title": "Group Organization Artifact Central Get",
+      "domain": "group",
+      "destructive": false,
+      "read_only": true,
+      "description": "Get the Artifact Central of a GitLab organization (Premium, GitLab 19.7 or later). Returns: its id, slug, status and creation time. See also: group.organization_user_list.",
+      "required_params": [
+        {
+          "name": "organization_id",
+          "type": "integer"
+        }
+      ]
+    },
+    {
       "id": "group.organization_create",
       "title": "Group Organization Create",
       "domain": "group",
@@ -6692,15 +6776,43 @@
       "domain": "group",
       "destructive": false,
       "read_only": false,
-      "description": "Add a user to a GitLab organization. Returns: the user's id, username, bot flag and access level. See also: group.organization_user_list.",
+      "description": "Add a user to a GitLab organization. Returns: the user's user_id, username, bot flag and access level. See also: group.organization_user_list.",
+      "required_params": [
+        {
+          "name": "organization_id",
+          "type": "integer"
+        }
+      ],
+      "required_params_any_of": [
+        [
+          {
+            "name": "user_id",
+            "type": "integer"
+          }
+        ],
+        [
+          {
+            "name": "username",
+            "type": "string"
+          }
+        ]
+      ]
+    },
+    {
+      "id": "group.organization_user_get",
+      "title": "Group Organization User Get",
+      "domain": "group",
+      "destructive": false,
+      "read_only": true,
+      "description": "Get one user of a GitLab organization (GitLab 19.7 or later). Returns: the user's user_id, username, bot flag and access level. See also: group.organization_user_list, group.organization_user_update.",
       "required_params": [
         {
           "name": "organization_id",
           "type": "integer"
         },
         {
-          "name": "username",
-          "type": "string"
+          "name": "user_id",
+          "type": "string|integer"
         }
       ]
     },
@@ -6710,7 +6822,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List the users of a GitLab organization. Returns: each user's id, username, bot flag and access level, with pagination by next_page_token. See also: group.organization_user_update, group.organization_user_add.",
+      "description": "List the users of a GitLab organization. Returns: each user's user_id, username, bot flag and access level, with pagination by next_page_token. See also: group.organization_user_get, group.organization_user_update, group.organization_user_add.",
       "required_params": [
         {
           "name": "organization_id",
@@ -6732,7 +6844,7 @@
         },
         {
           "name": "user_id",
-          "type": "integer"
+          "type": "string|integer"
         }
       ]
     },
@@ -6742,7 +6854,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": false,
-      "description": "Update a user's access level in a GitLab organization. Returns: the user's id, username, bot flag and new access level. See also: group.organization_user_list, group.organization_user_remove.",
+      "description": "Update a user's access level in a GitLab organization. Returns: the user's user_id, username, bot flag and new access level. See also: group.organization_user_list, group.organization_user_remove.",
       "required_params": [
         {
           "name": "access_level",
@@ -6754,7 +6866,7 @@
         },
         {
           "name": "user_id",
-          "type": "integer"
+          "type": "string|integer"
         }
       ]
     },
@@ -6910,7 +7022,7 @@
       "domain": "group",
       "destructive": false,
       "read_only": true,
-      "description": "List group-level protected environments with order_by/sort and offset pagination. Returns: group protected environments with their deploy access levels, required approval count, approval rules, and pagination metadata. See also: group.protected_env_get, group.protected_env_protect, group.get.",
+      "description": "List group-level protected environments with offset pagination. Returns: group protected environments with their deploy access levels, required approval count, approval rules, and pagination metadata. See also: group.protected_env_get, group.protected_env_protect, group.get.",
       "required_params": [
         {
           "name": "group_id",
@@ -8230,7 +8342,7 @@
       "domain": "issue",
       "destructive": false,
       "read_only": true,
-      "description": "List discussion threads on an issue with ordering and offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state) and pagination metadata. See also: issue.discussion_get, issue.discussion_create, issue.get, issue.note_list.",
+      "description": "List discussion threads on an issue with offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state) and pagination metadata. See also: issue.discussion_get, issue.discussion_create, issue.get, issue.note_list.",
       "required_params": [
         {
           "name": "issue_iid",
@@ -9233,7 +9345,7 @@
       "domain": "issue",
       "destructive": false,
       "read_only": true,
-      "description": "List MRs related to this issue. Returns: related merge requests with state, author, and branches. See also: issue.get, issue.mrs_closing.",
+      "description": "List MRs related to this issue. Returns: related merge requests with state, author, branches, diff refs, pipelines and whether the caller can merge each. See also: issue.get, issue.mrs_closing.",
       "required_params": [
         {
           "name": "issue_iid",
@@ -10210,6 +10322,28 @@
         {
           "name": "work_item_iid",
           "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "issue.work_item_convert",
+      "title": "Convert Work Item",
+      "domain": "issue",
+      "destructive": true,
+      "read_only": false,
+      "description": "Change the type of a work item by namespace path and IID. Returns: the work item with id, iid, its new type, state, title, web URL and lock version. Values the new type has no widget for are removed. Experimental. See also: issue.work_item_type_list, issue.work_item_get, issue.work_item_update.",
+      "required_params": [
+        {
+          "name": "full_path",
+          "type": "string"
+        },
+        {
+          "name": "work_item_iid",
+          "type": "integer"
+        },
+        {
+          "name": "work_item_type_id",
+          "type": "string"
         }
       ]
     },
@@ -12985,7 +13119,7 @@
       "domain": "mr_review",
       "destructive": false,
       "read_only": true,
-      "description": "List discussion threads on a merge request with ordering and offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state, diff position) and pagination metadata. See also: mr_review.discussion_get, mr_review.discussion_create, merge_request.get, mr_review.note_list.",
+      "description": "List discussion threads on a merge request with offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state, diff position) and pagination metadata. See also: mr_review.discussion_get, mr_review.discussion_create, merge_request.get, mr_review.note_list.",
       "required_params": [
         {
           "name": "merge_request_iid",
@@ -13496,20 +13630,6 @@
       "description": "Read the GitLab Orbit (Knowledge Graph) query language GitLab.com compiles queries in, GQL, as Orbit's query command describes it: its grammar and the JSON Schema of its input, or the same as compact text."
     },
     {
-      "id": "orbit.exclude_group",
-      "title": "Orbit Exclude Group",
-      "domain": "orbit",
-      "destructive": true,
-      "read_only": false,
-      "description": "Exclude a top-level group from GitLab Orbit (Knowledge Graph) automatic indexing by group_path. It stops Orbit indexing the whole group, so it is confirmed first, and needs an administrator. orbit.unexclude_group lifts the exclusion.",
-      "required_params": [
-        {
-          "name": "group_path",
-          "type": "string"
-        }
-      ]
-    },
-    {
       "id": "orbit.graph_status",
       "title": "Orbit Graph Status",
       "domain": "orbit",
@@ -13550,14 +13670,6 @@
           }
         ]
       ]
-    },
-    {
-      "id": "orbit.instance_start_trial",
-      "title": "Orbit Instance Start Trial",
-      "domain": "orbit",
-      "destructive": true,
-      "read_only": false,
-      "description": "Start a self-managed or Dedicated instance's GitLab Orbit (Knowledge Graph) trial. GitLab serves this mutation from GitLab.com's API, so it is offered only against GitLab.com, not a self-managed instance's own API. Beyond the destructive-action confirmation it takes no parameters, is metered in Orbit credits, and needs an administrator; on GitLab.com a group starts its own trial with orbit.start_trial."
     },
     {
       "id": "orbit.named_query",
@@ -13680,20 +13792,6 @@
       "destructive": false,
       "read_only": true,
       "description": "List the tools GitLab's Orbit (Knowledge Graph) MCP endpoint serves and the input schema of each: list_commands and invoke_command, whose commands orbit.command_list describes with the action of this server that runs each."
-    },
-    {
-      "id": "orbit.unexclude_group",
-      "title": "Orbit Unexclude Group",
-      "domain": "orbit",
-      "destructive": true,
-      "read_only": false,
-      "description": "Lift a top-level group's exclusion from GitLab Orbit (Knowledge Graph) automatic indexing by group_path. It resumes Orbit indexing of the whole group, which draws its Orbit credits, so it is confirmed first, and needs an administrator. orbit.exclude_group excludes a group, and orbit.graph_status reports its indexing.",
-      "required_params": [
-        {
-          "name": "group_path",
-          "type": "string"
-        }
-      ]
     },
     {
       "id": "orbit.update",
@@ -15594,6 +15692,20 @@
       "description": "List the pipelines the authenticated user triggered across projects, newest first. Returns: pipeline IDs, projects, statuses, sources, refs, timing and detailed status, with a next_page_token. See also: pipeline.list, pipeline.get, job.list_project."
     },
     {
+      "id": "pipeline.list_with_user",
+      "title": "Pipeline List With User",
+      "domain": "pipeline",
+      "destructive": false,
+      "read_only": true,
+      "description": "List a project's pipelines with the user who triggered each one. Returns: pipeline IDs, names, statuses, sources, refs, SHAs, timing and the user, with page cursors. See also: pipeline.list, pipeline.list_mine, pipeline.get.",
+      "required_params": [
+        {
+          "name": "project_path",
+          "type": "string"
+        }
+      ]
+    },
+    {
       "id": "pipeline.resource_group_current_job",
       "title": "Resource Group Current Job",
       "domain": "pipeline",
@@ -16814,6 +16926,24 @@
       ]
     },
     {
+      "id": "project.dependency_firewall_evaluate_cache",
+      "title": "Project Dependency Firewall Evaluate Cache",
+      "domain": "project",
+      "destructive": false,
+      "read_only": true,
+      "description": "Evaluate up to 1000 package coordinates against a project's Dependency Firewall policies (Premium, experimental). Returns: the strictest outcome, how many packages were evaluated and each one a policy warned about or blocked. See also: project.dependency_firewall_evaluate.",
+      "required_params": [
+        {
+          "name": "packages",
+          "type": "array"
+        },
+        {
+          "name": "project_id",
+          "type": "string|integer"
+        }
+      ]
+    },
+    {
       "id": "project.download_avatar",
       "title": "Project Download Avatar",
       "domain": "project",
@@ -17941,7 +18071,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": true,
-      "description": "List a project's members (direct plus inherited from parent groups). Returns: each member's id, username, name, state, access level, member role, created_by, seat usage, and web URL. Supports query/user_ids/show_seat_info filtering, order_by/sort, and offset pagination. See also: project.member_get, project.member_add, project.get.",
+      "description": "List a project's members (direct plus inherited from parent groups). Returns: each member's id, username, name, state, access level, member role, created_by, seat usage, and web URL. Supports query/user_ids/show_seat_info filtering and offset pagination. See also: project.member_get, project.member_add, project.get.",
       "required_params": [
         {
           "name": "project_id",
@@ -18027,7 +18157,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": true,
-      "description": "List issues assigned to a single milestone with ordering and pagination. Returns: assigned issues with IID, project, title, state, labels, author, assignees, confidentiality, weight, due date, web URL, timestamps, and pagination metadata. See also: project.milestone_get, project.milestone_merge_requests, issue.list.",
+      "description": "List issues assigned to a single milestone with pagination. Returns: assigned issues with IID, project, title, state, labels, author, assignees, confidentiality, weight, due date, web URL, timestamps, and pagination metadata. See also: project.milestone_get, project.milestone_merge_requests, issue.list.",
       "required_params": [
         {
           "name": "milestone_iid",
@@ -18059,7 +18189,7 @@
       "domain": "project",
       "destructive": false,
       "read_only": true,
-      "description": "List merge requests assigned to a single milestone with ordering and pagination. Returns: assigned merge requests with IID, project, title, state, draft flag, merge status, source/target branches, labels, author, assignees, reviewers, web URL, timestamps, and pagination metadata. See also: project.milestone_get, project.milestone_issues, merge_request.list.",
+      "description": "List merge requests assigned to a single milestone with pagination. Returns: assigned merge requests with IID, project, title, state, draft flag, merge status, source/target branches, labels, author, assignees, reviewers, web URL, timestamps, and pagination metadata. See also: project.milestone_get, project.milestone_issues, merge_request.list.",
       "required_params": [
         {
           "name": "milestone_iid",
@@ -19779,7 +19909,7 @@
       "domain": "repository",
       "destructive": false,
       "read_only": true,
-      "description": "List discussion threads on a commit with ordering and offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state, diff position) and pagination metadata. See also: repository.commit_discussion_get, repository.commit_discussion_create, repository.commit_get.",
+      "description": "List discussion threads on a commit with offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state, diff position) and pagination metadata. See also: repository.commit_discussion_get, repository.commit_discussion_create, repository.commit_get.",
       "required_params": [
         {
           "name": "commit_sha",
@@ -21662,7 +21792,7 @@
       "domain": "snippet",
       "destructive": false,
       "read_only": true,
-      "description": "List discussion threads on a project snippet with ordering and offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state) and pagination metadata. See also: snippet.discussion_get, snippet.discussion_create, snippet.project_get, snippet.note_list.",
+      "description": "List discussion threads on a project snippet with offset pagination. Returns: discussion threads with their notes (author, body, system flag, resolvable state) and pagination metadata. See also: snippet.discussion_get, snippet.discussion_create, snippet.project_get, snippet.note_list.",
       "required_params": [
         {
           "name": "project_id",
@@ -22522,7 +22652,7 @@
       "domain": "template",
       "destructive": false,
       "read_only": true,
-      "description": "List available .gitignore templates with order_by, sort, and offset pagination. Returns: each template's key and name, plus pagination metadata. See also: template.gitignore_get, repository.file_create."
+      "description": "List available .gitignore templates with offset pagination. Returns: each template's key and name, plus pagination metadata. See also: template.gitignore_get, repository.file_create."
     },
     {
       "id": "template.license_get",
@@ -22544,7 +22674,7 @@
       "domain": "template",
       "destructive": false,
       "read_only": true,
-      "description": "List available license templates with an optional popular filter, order_by/sort, and offset pagination. Returns: each template's key, name, nickname, featured flag, source/HTML URLs, description, conditions, permissions, limitations, and content, with pagination metadata. See also: template.license_get, repository.file_create."
+      "description": "List available license templates with an optional popular filter and offset pagination. Returns: each template's key, name, nickname, featured flag, source/HTML URLs, description, conditions, permissions, limitations, and content, with pagination metadata. See also: template.license_get, repository.file_create."
     },
     {
       "id": "template.lint",
@@ -22606,7 +22736,7 @@
       "domain": "template",
       "destructive": false,
       "read_only": true,
-      "description": "List project templates of a given template_type with optional id/type filters, order_by/sort, and offset pagination. Returns: each template's key, name, nickname, popularity, and source/HTML URLs. See also: template.project_template_get, project.create.",
+      "description": "List project templates of a given template_type with optional id/type filters and offset pagination. Returns: each template's key, name, nickname, popularity, and source/HTML URLs. See also: template.project_template_get, project.create.",
       "required_params": [
         {
           "name": "project_id",
@@ -22750,7 +22880,7 @@
       "domain": "user",
       "destructive": false,
       "read_only": false,
-      "description": "Create an OAuth application for the current user. Returns: its ID, OAuth client ID, client secret, name, callback URL and scopes. See also: user.application_list, user.application_update.",
+      "description": "Create an OAuth application for the current user. Returns: its ID, OAuth client ID, client secret, name, callback URL, scopes and, when declared, its granular scopes and any warning about them. See also: user.application_list, user.application_update.",
       "required_params": [
         {
           "name": "name",
@@ -23164,6 +23294,20 @@
           "name": "provider",
           "type": "string"
         },
+        {
+          "name": "user_id",
+          "type": "integer"
+        }
+      ]
+    },
+    {
+      "id": "user.delete_phone_number",
+      "title": "User Delete Phone Number",
+      "domain": "user",
+      "destructive": true,
+      "read_only": false,
+      "description": "Delete a user's verified phone number (GitLab.com administrators only). Returns: a confirmation naming the user. See also: user.get.",
+      "required_params": [
         {
           "name": "user_id",
           "type": "integer"
@@ -23687,7 +23831,7 @@
       "domain": "user",
       "destructive": false,
       "read_only": false,
-      "description": "Register a mobile device for push notifications. Returns: the subscription's ID and creation time. See also: user.push_subscription_unregister, user.preferences_update.",
+      "description": "Register a mobile device for push notifications. Returns: the subscription's ID, its creation time and whether GitLab holds a content key for the device. See also: user.push_subscription_unregister, user.preferences_update.",
       "required_params": [
         {
           "name": "device_token",

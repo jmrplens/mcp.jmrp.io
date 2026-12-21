@@ -271,6 +271,9 @@ const serverSubItems = servers.map((server) => ({
   name: server.name,
   icon: safeIcon(getServerCard(server.id)?.serverInfo?.icons)?.src,
 }));
+
+/** The heavy right-pointing chevron of the terminal prompt mark. */
+const PROMPT_MARK = "❯";
 ---
 
 <!doctype html>
@@ -650,7 +653,7 @@ const serverSubItems = servers.map((server) => ({
           rel="home"
         >
           <span class="brand-path">{breadcrumb}</span>
-          <span class="brand-prompt">&#10095;</span>
+          <span class="brand-prompt">{PROMPT_MARK}</span>
           <span class="brand-name">mcp</span>
           <span
             class="brand-cursor"
